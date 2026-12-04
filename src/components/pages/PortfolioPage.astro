@@ -84,6 +84,8 @@ const picture = piece && portfolioPreviewImage(piece);
     padding-top: 3.4rem;
     --kraft: #c4a274;
     --kraft-dark: #b8956a;
+    /* One shade under --kraft-dark, for the back tab on a dark folder; ink on it is about 4.65:1. */
+    --kraft-darker: #b08e64;
   }
 
   /* A folder: its tabs, then its kraft body. The body overlaps the one above, with a fine contact line
@@ -161,15 +163,59 @@ const picture = piece && portfolioPreviewImage(piece);
       -4px -2px 8px -5px rgba(0, 0, 0, 0.25),
       4px -2px 8px -5px rgba(0, 0, 0, 0.25);
   }
-  :global(.folder-tab--open) { --tilt: 220px; }
+  :global(.folder-tab--open) { --tilt: 220px; z-index: 1; }
+  /* Where the open tab overlaps the back tab, its edge has a contact line and a shadow, as a folder's
+     top edge does, but lighter and tighter, since the back tab is just behind it (the lead's change,
+     2026-12-04): 1px at 14% ink and 4px 0 6px -3px at 26%, against the folder's 16% and 0 -6px 12px -4px
+     at 28%, on the back tab's side only. */
+  :global(.folder--left .folder-tab--open::before) {
+    box-shadow:
+      0 -1px 0 rgba(0, 0, 0, 0.16),
+      0 -5px 10px -4px rgba(0, 0, 0, 0.28),
+      -4px -2px 8px -5px rgba(0, 0, 0, 0.25),
+      1px 0 0 rgba(0, 0, 0, 0.14),
+      4px 0 6px -3px rgba(0, 0, 0, 0.26);
+  }
+  :global(.folder--right .folder-tab--open::before) {
+    box-shadow:
+      0 -1px 0 rgba(0, 0, 0, 0.16),
+      0 -5px 10px -4px rgba(0, 0, 0, 0.28),
+      4px -2px 8px -5px rgba(0, 0, 0, 0.25),
+      -1px 0 0 rgba(0, 0, 0, 0.14),
+      -4px 0 6px -3px rgba(0, 0, 0, 0.26);
+  }
   :global(.folder-tab--index) {
-    /* The back tab: the folder's title, in the highlighter pink of the old Index label, light enough
-       for ink at any size (4.5:1). It may wrap, as the open tab does, so a long title fits a phone. */
-    --tab-bg: #e88ab9;
+    /* The back tab: the folder's title, on its own kraft a shade darker, tucked behind the open tab so
+       it reads as the folder's tab behind the subfolder's (the lead's change, 2026-12-04). Ink on it is
+       at least 4.5:1. It may wrap, as the open tab does, so a long title fits a phone. */
+    --tab-bg: var(--kraft-dark);
+    --tuck: 0.9rem;
     flex: 0 1 auto;
     font-size: 1.1rem;
-    padding: 0.35rem 1rem 0.3rem;
+    padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
+    margin-left: calc(-0.6rem - var(--tuck));
     text-decoration: none;
+  }
+  :global(.folder--right .folder-tab--index) {
+    padding: 0.35rem calc(1rem + var(--tuck)) 0.3rem 1rem;
+    margin-left: 0;
+    margin-right: calc(-0.6rem - var(--tuck));
+  }
+  :global(.folder-section:nth-child(even) .folder-tab--index) { --tab-bg: var(--kraft-darker); }
+  /* The back tab belongs to the folder behind, so the open folder's top edge (its contact line and
+     upward shadow) runs across the back tab's foot, as it does across the folder above. The back tab
+     sits on that edge rather than 0.05rem into it. */
+  :global(.folder-tab--index) { margin-bottom: 0.05rem; }
+  :global(.folder-tab--index::after) {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.16) 0 1px, rgba(0, 0, 0, 0.18) 1px, rgba(0, 0, 0, 0) 6px);
   }
   :global(.folder-tab--index:focus-visible) { outline: 2px solid var(--color-dark-purple, #4a4063); outline-offset: 2px; }
 

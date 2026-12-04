@@ -6,7 +6,7 @@ derived-from:
   - story-portfolio-folders-open-a-subfolder: 5ed224b1ccb6
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
   - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 0ac3ab7cd169
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: c63241bdba00
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#context-of-use: 38883e5abc09
   - persona-artist#goals: f3044c738f84
@@ -87,7 +87,7 @@ Screenshots of the fixture build's Portfolio in Preview, with the option's style
 
 ## Accessibility
 
-- Contrast is unchanged: ink on the kraft is about 6:1 and ink on INDEX's pink about 5.9:1, both above 4.5:1, the bar for text this size (1.35rem and 1.1rem are under WCAG's large-text size).
+- Contrast is unchanged: ink on the kraft is about 6:1 and ink on the back tab's darker kraft at least 4.6:1 (it was INDEX's pink, about 5.9:1, until 2026-12-04), both above 4.5:1, the bar for text this size (1.35rem and 1.1rem are under WCAG's large-text size).
 - Targets: the arrows stay 44 pixels; INDEX is about 30 pixels tall; subfolder thumbnails and pieces are 240 pixels.
 - Region names, announcements and focus are unchanged.
 

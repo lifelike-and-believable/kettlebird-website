@@ -58,7 +58,7 @@ Earlier (2026-11-08):
 - **The Portfolio as folders, with subfolders** (epic-portfolio-folders, design-portfolio-folders, docs/specs/portfolio-folders.md), from Star's own concept:
   - each section is a kraft file folder with a tab on its own side, slightly slanted with rounded corners, stacked with a soft shadow;
   - pieces show whole, at 9/16 of the row's width (at most 480 pixels then, 240 since 2026-11-09), not as square crops; the filter buttons are gone;
-  - Star gathers pieces into subfolders in the editor (Art, Subfolders), such as one fandom in Fan Work; each shows as a grid of its newest pieces, opens in its folder as "Fan Work: Murderbot" with a pink INDEX tab back, and has its own address;
+  - Star gathers pieces into subfolders in the editor (Art, Subfolders), such as one fandom in Fan Work; each shows as a grid of its newest pieces, opens in its folder as "Fan Work: Murderbot" with the folder's own tab behind it to go back, and has its own address;
   - full screen turns through the open subfolder's pieces, or the folder's loose ones.
 - **Story text on a white sheet** (design-story-text-frame, docs/specs/story-text-frame.md): the text of a story or chapter sits on plain white with a soft shadow, keeping its reading width.
 - **The sheet comes out of a typewriter** (design-story-typewriter, docs/specs/story-typewriter.md): a 1950s office typewriter with a KETTLEBIRD nameplate under the sheet follows the reader at the bottom of the screen, so the story scrolls up out of it, and rests under the last line; phones too. The drawing is a stand-in until Star's artwork comes.
