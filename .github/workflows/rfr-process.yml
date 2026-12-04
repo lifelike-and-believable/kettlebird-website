@@ -12,6 +12,14 @@ on:
   push:
     branches: [main]
 
+# One run per pull request. Opening a pull request with its tier label fires `opened` and `labeled`
+# together, and each push, label or review starts the whole check again, mutation testing included
+# (about 25 minutes). A newer event cancels the run it supersedes, so only the latest one finishes.
+# Pushes to main each get their own group (the run id), so every commit there is still checked.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
 jobs:
   process:
     # @main follows rules-for-robots as it changes. For stable CI, pin this and rules-ref below to
