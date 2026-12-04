@@ -3,7 +3,7 @@ id: design-organised-editor
 status: approved
 derived-from:
   - story-content-editing-organised-editor: 854514008232
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#skills-and-tools: 4e28d5374320
   - persona-artist#context-of-use: 8e0657e823c9
 ---

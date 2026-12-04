@@ -1,5 +1,5 @@
 ---
-id: design-cms
+id: discovery-cms
 status: approved
 derived-from:
   - requirements-content-editing#REQ-content-editing-1: dedad51c8978
@@ -13,7 +13,7 @@ derived-from:
 
 # Which CMS Star edits in
 
-<!-- docs/design/cms.md. Concept decision 6: compare Sanity with alternatives before building more
+<!-- docs/product/discovery/cms.md. Concept decision 6: compare Sanity with alternatives before building more
 on it. A cross-cutting decision rather than one feature's design; story designs (series pages,
 publishing, panel correction) build on it. Checked 2026-11-01. -->
 

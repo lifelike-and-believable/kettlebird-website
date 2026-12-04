@@ -4,9 +4,9 @@ status: approved
 summary: "Starting a comic, adding chapters and pages, and publishing them."
 derived-from:
   - design-help-links#the-help-page: 9b6650022c9f
-  - design-comic-publish-pages: 9225936f631c
+  - design-comic-publish-pages: 95c6beb99b35
   - story-comic-reader-publish-pages: c43f60cc7f9f
-  - design-comic-start-reading#what-star-enters: f8ef076087b9
+  - design-comic-start-reading#what-star-enters: d3049bb16424
   - design-organised-editor#sections-and-fields: 20d25885468d
   - design-comic-spread-and-flip#flow-star: 8a29fdafa90d
   - design-comic-spread-and-flip#what-star-enters: 16e88bf6624e

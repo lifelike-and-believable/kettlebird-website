@@ -2,6 +2,7 @@
 id: design-home-tiles-and-icon
 status: approved
 derived-from:
+  - story-site-home-tiles-and-icon: ae1613c4eab6
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65
   - persona-fan#context-of-use: 38883e5abc09

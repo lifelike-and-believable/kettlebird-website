@@ -67,7 +67,7 @@ Source names the story criterion (S1 = start-reading, S2 = turn-pages, by bullet
 
 - APIs used: Astro 5 `getStaticPaths` with nested dynamic routes (installed `astro` 5.16); `@sanity/client` `fetch` and `@sanity/image-url` (installed); Sanity schema `defineType`/`defineField` (studio `sanity` 5.x); Playwright 1.63.0 (the version installed with this environment's browsers, and the one rules-for-robots' tutorial runner is tested with); Vitest 5.
 - Assumptions that could be wrong:
-  - The site builds with no Sanity content, so tests use fixtures; confirmed by the empty dataset (design-cms).
+  - The site builds with no Sanity content, so tests use fixtures; confirmed by the empty dataset (discovery-cms).
   - Screen readers in browse mode keep arrow keys, so the arrow-key handler doesn't interfere; to be checked in story 4's manual screen reader pass.
 
 ## Non-functional requirements

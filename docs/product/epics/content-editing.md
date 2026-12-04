@@ -5,7 +5,7 @@ derived-from:
   - requirements-content-editing#REQ-content-editing-1: dedad51c8978
   - requirements-content-editing#REQ-content-editing-2: 70bd4a6ac30a
   - requirements-content-editing#REQ-content-editing-3: ff2249e7189e
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#goals: f3044c738f84
   - persona-artist#skills-and-tools: 4e28d5374320
   - persona-artist#frustrations: ef88538c418e
@@ -13,7 +13,7 @@ derived-from:
 
 # Star runs the site
 
-<!-- docs/product/epics/content-editing.md. From design-cms ("Consequences for the work"). -->
+<!-- docs/product/epics/content-editing.md. From discovery-cms ("Consequences for the work"). -->
 
 ## Outcome
 
@@ -38,7 +38,7 @@ Each is written as its own story file, and approved, before work on it starts. W
 ## Dependencies
 
 - **Before story 1 ships:** nothing; it can start at once.
-- **Before Star is invited (story 2):** the print-resolution sample upload in design-cms, so Star's upload guidance is known.
+- **Before Star is invited (story 2):** the print-resolution sample upload in discovery-cms, so Star's upload guidance is known.
 - **Comic publishing** (story 5 of epic-comic-reader) uses stories 2, 3, and 6.
 
 ## Out of scope

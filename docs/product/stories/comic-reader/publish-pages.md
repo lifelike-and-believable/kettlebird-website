@@ -5,7 +5,7 @@ derived-from:
   - epic-comic-reader#outcome: b4076be3edb8
   - requirements-content-editing#REQ-content-editing-1: dedad51c8978
   - requirements-comics#REQ-comics-3: 1c122b12d909
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#goals: f3044c738f84
   - persona-artist#frustrations: ef88538c418e
 ---

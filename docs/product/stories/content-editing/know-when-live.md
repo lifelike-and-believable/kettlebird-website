@@ -3,7 +3,7 @@ id: story-content-editing-know-when-live
 status: approved
 derived-from:
   - epic-content-editing#outcome: ce75baca7267
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#goals: f3044c738f84
   - persona-artist#frustrations: ef88538c418e
 ---

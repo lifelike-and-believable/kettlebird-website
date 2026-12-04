@@ -3,7 +3,7 @@ id: design-sign-in
 status: approved
 derived-from:
   - story-content-editing-sign-in: b9687632b3e1
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#skills-and-tools: 4e28d5374320
   - persona-artist#frustrations: ef88538c418e
 ---
@@ -16,7 +16,7 @@ render.mjs). Star's getting-started guide is written from this. -->
 
 ## Personas
 
-- persona-artist: Star can use a web editor but not Git, a terminal, or code (#skills-and-tools), and Star shouldn't have to know how the site is put together (design-cms). So there is one address to remember, on Star's own site; one email to accept; and nothing to install or configure. Accepting the invitation does create a Sanity account, the one thing Star does on another service; the design keeps it to that single step.
+- persona-artist: Star can use a web editor but not Git, a terminal, or code (#skills-and-tools), and Star shouldn't have to know how the site is put together (discovery-cms). So there is one address to remember, on Star's own site; one email to accept; and nothing to install or configure. Accepting the invitation does create a Sanity account, the one thing Star does on another service; the design keeps it to that single step.
 
 ## How the editor is served
 
