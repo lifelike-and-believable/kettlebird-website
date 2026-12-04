@@ -1,5 +1,16 @@
 ---
+id: spec-content-editing-sign-in
 status: implemented
+derived-from:
+  - design-sign-in#how-the-editor-is-served: 83fcc0a2bddc
+  - design-sign-in#layout: 5c5debd13966
+  - design-sign-in#mock-ups: 916ac9eed590
+  - design-sign-in#states-and-errors: 9004383a3971
+  - docs-getting-started#sign-in: 5172e19a51ff
+  - docs-getting-started#accept-your-invitation: cfb482a17505
+  - docs-getting-started#using-the-editor: 26de1d8a801b
+  - story-content-editing-sign-in: b9687632b3e1
+  - story-content-editing-organised-editor: 854514008232
 tests-commit:
   - 7ed9b82beae4543280dea80674a1a0740e997fba
 ---
@@ -19,18 +30,18 @@ Star has no editor to sign in to: the Studio only runs on a developer's computer
 
 ## Acceptance criteria
 
-Source: S1.n is the story's nth criterion; design and docs sections as named.
+Source: the sections of the guide (docs-getting-started) that describe each behaviour, or the stories (story-content-editing-sign-in, story-content-editing-organised-editor) where no guide does; the design sections they come from (design-sign-in) are in derived-from.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
 | AC-1 | The deployed site's build also builds the editor into `dist/studio`, with `/studio` as its base path, so `/studio` on the site opens it. | command: `npm run build:site`, then `dist/studio/index.html` exists (CI build job); manual: the tutorial | S1.1; design-sign-in#how-the-editor-is-served |
-| AC-2 | Any address under `/studio` that isn't a file opens the editor (a bookmarked document path keeps working). | test: unit "site headers and routing" (the rewrite in `vercel.json`); manual | design-sign-in#how-the-editor-is-served |
-| AC-3 | The editor's title is **Kettlebird Creations**, on the sign-in screen, at the top left, and in the browser tab before signing in. | test: unit "editor settings"; command: the CI build job checks `dist/studio/index.html`'s title; manual | design-sign-in#layout; docs-getting-started#sign-in |
-| AC-4 | The sign-in screen offers only **Google** and **E-mail / password**; any other provider Sanity offers (GitHub) is left out. | test: unit "editor settings"; manual | design-sign-in#how-the-editor-is-served; docs-getting-started#accept-your-invitation |
-| AC-5 | Responses under `/studio` tell search engines not to index them (`X-Robots-Tag: noindex, nofollow`). | test: unit "site headers and routing" | design-sign-in#how-the-editor-is-served |
-| AC-6 | No page of the site can be framed by another site; the site may frame its own pages (`X-Frame-Options: SAMEORIGIN` and `Content-Security-Policy: frame-ancestors 'self'`). | test: unit "site headers and routing" | design-sign-in#how-the-editor-is-served |
-| AC-7 | No public page links to `/studio`: not the header, the footer, or any page. | test: unit "no link to the editor" (scans the built site) | S1.6; design-sign-in#layout |
-| AC-8 | The editor has no tools beyond the content editor (the Vision query tool is removed), so Star sees only what the mock-ups show. | test: unit "editor settings" | design-sign-in#mock-ups (mock-up 4); persona walkthrough of docs-getting-started |
+| AC-2 | Any address under `/studio` that isn't a file opens the editor (a bookmarked document path keeps working). | test: unit "site headers and routing" (the rewrite in `vercel.json`); manual | docs-getting-started#sign-in |
+| AC-3 | The editor's title is **Kettlebird Creations**, on the sign-in screen, at the top left, and in the browser tab before signing in. | test: unit "editor settings"; command: the CI build job checks `dist/studio/index.html`'s title; manual | docs-getting-started#sign-in |
+| AC-4 | The sign-in screen offers only **Google** and **E-mail / password**; any other provider Sanity offers (GitHub) is left out. | test: unit "editor settings"; manual | docs-getting-started#accept-your-invitation, docs-getting-started#sign-in |
+| AC-5 | Responses under `/studio` tell search engines not to index them (`X-Robots-Tag: noindex, nofollow`). | test: unit "site headers and routing" | story-content-editing-sign-in |
+| AC-6 | No page of the site can be framed by another site; the site may frame its own pages (`X-Frame-Options: SAMEORIGIN` and `Content-Security-Policy: frame-ancestors 'self'`). | test: unit "site headers and routing" | story-content-editing-sign-in |
+| AC-7 | No public page links to `/studio`: not the header, the footer, or any page. | test: unit "no link to the editor" (scans the built site) | docs-getting-started#using-the-editor |
+| AC-8 | The editor has no tools beyond the content editor (the Vision query tool is removed), so Star sees only what the mock-ups show. | test: unit "editor settings" | docs-getting-started#using-the-editor, story-content-editing-organised-editor |
 | AC-9 | Signing in, staying signed in until **Sign out**, and a non-member seeing no content behave as the design describes. | manual: tutorial `docs/tutorials/signing-in.md` | S1.2, S1.3, S1.4; design-sign-in#states-and-errors |
 
 ## Scope

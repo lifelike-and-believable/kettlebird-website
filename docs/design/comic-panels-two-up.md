@@ -2,6 +2,8 @@
 id: design-comic-panels-two-up
 status: approved
 derived-from:
+  - story-comic-reader-flip-and-panels-read-panel-by-panel: 0cd610fa0545
+  - story-comic-reader-flip-and-panels-two-page-spread: 3bd1fa1fe9f5
   - design-comic-panels#decisions: ace7e1b001af
   - design-comic-panels#flow-a-fan: c81bc4915a90
   - design-comic-panels#the-panel-view-reader: f40b7f9e2817

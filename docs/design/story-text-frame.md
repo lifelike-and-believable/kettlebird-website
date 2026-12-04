@@ -2,6 +2,7 @@
 id: design-story-text-frame
 status: approved
 derived-from:
+  - story-story-reader-read-a-story: 033d16540d7d
   - design-story-reader#layout: 97cf455208c8
   - design-story-import#mock-ups: 35f30fa64392
   - design-story-mature-content#the-change: 23eafbff95f4

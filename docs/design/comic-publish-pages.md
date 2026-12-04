@@ -3,8 +3,8 @@ id: design-comic-publish-pages
 status: approved
 derived-from:
   - story-comic-reader-publish-pages: c43f60cc7f9f
-  - design-comic-start-reading#what-star-enters: f8ef076087b9
-  - design-cms#decision: 889c200357ba
+  - design-comic-start-reading#what-star-enters: d3049bb16424
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#skills-and-tools: 4e28d5374320
   - persona-artist#frustrations: ef88538c418e
 ---
@@ -64,7 +64,7 @@ Low-fidelity: the real screens are Sanity Studio's own components, arranged and 
 
 - **Upload fails** (connection lost): that thumbnail shows "Didn't upload" with **Try again**; the other pages are unaffected (mock-up 7).
 - **Not an image:** the thumbnail says "This isn't an image file" with **Remove** (mock-up 7).
-- **Print-resolution originals:** Star uploads the file as it is and never resizes or exports anything. If the print-resolution sample check (design-cms) shows the image service can't take very large files, the editor makes a screen-size copy automatically during upload and keeps the original; Star sees nothing different. No message ever asks Star to resize.
+- **Print-resolution originals:** Star uploads the file as it is and never resizes or exports anything. If the print-resolution sample check (discovery-cms) shows the image service can't take very large files, the editor makes a screen-size copy automatically during upload and keeps the original; Star sees nothing different. No message ever asks Star to resize.
 - **Missing alt text:** a yellow "Alt text" mark on the thumbnail; the count in the **Pages** header; in the page panel, "Add alt text so people using screen readers can follow the story. You can still publish."; and a reminder line in the publish dialog. The chapter can still be published.
 - **Chapter with no pages:** can be saved and published; it stays hidden from visitors (design-comic-start-reading), and the series' chapter list shows "0 pages · hidden from readers".
 - **Two chapters with the same number:** the editor won't publish, and says "Chapter 2 already exists in this series. Choose another number." (mock-up 8).
@@ -93,4 +93,4 @@ A walkthrough for persona-artist (2026-11-01), which opened each mock-up, found 
 ## Open questions
 
 1. Should the editor stop Star publishing a page with no alt text after a grace period, rather than only warning? The content-editing requirements leave this open.
-2. Do print-resolution TIFF files upload and display? Checked with the sample upload (design-cms); if not, the automatic copy above covers it.
+2. Do print-resolution TIFF files upload and display? Checked with the sample upload (discovery-cms); if not, the automatic copy above covers it.

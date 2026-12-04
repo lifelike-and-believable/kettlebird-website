@@ -3,7 +3,7 @@ id: design-help-links
 status: approved
 derived-from:
   - story-content-editing-help-links: 34bd0da8a86a
-  - design-sign-in: e414f49976a1
+  - design-sign-in: c37d6b732895
   - design-organised-editor: b6c698ee62eb
   - design-preview: dc01c995c1e6
   - design-know-when-live: b7f62b452b90

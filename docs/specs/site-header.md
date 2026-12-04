@@ -1,5 +1,18 @@
 ---
+id: spec-site-header
 status: implemented
+derived-from:
+  - design-phone-header#the-problem: 79a2d7c8f530
+  - design-phone-header#the-change-option-a-recommended: cb0b361cdefb
+  - design-phone-header#laptops-and-wider-above-768-px: c70562ceb816
+  - design-phone-header#layout: 54fff53393ae
+  - design-phone-header#accessibility: e97556733d1a
+  - design-phone-header#at-every-width: c2f90e1d90af
+  - design-comic-start-reading#layout: b2ee001b16a0
+  - requirements-site#REQ-site-1: 2952fc870a66
+  - story-site-shorter-header: 42b29fe4ab9f
+  - docs-viewing-artwork#find-a-piece: d768bb63e241
+  - docs-reading-comics#start-a-comic: 5469a681fb3f
 tests-commit:
   - 3a9b98404db3819c9b4c0a2f3d3fce8273bccead
 unlocks:
@@ -23,17 +36,17 @@ The site header has a fixed minimum height of 300 px at every width: 36 to 41% o
 
 ## Acceptance criteria
 
-Source: design-phone-header sections as named.
+Source: story-site-shorter-header, as no guide describes the header, with the guide sections that use its menu and the series page (docs-viewing-artwork#find-a-piece, docs-reading-comics#start-a-comic) where they apply; the design sections the criteria come from (design-phone-header: the problem, the change, laptops and wider, at every width, layout, accessibility; design-comic-start-reading: layout) and REQ-site-1 are in derived-from.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | On 360 × 740, 390 × 844 and 768 × 1024 screens, the header of the home, comics, portfolio, about and series pages is no taller than 130 px. | test: e2e "phone height" | #the-problem, #the-change-option-a-recommended |
-| AC-2 | On a 1280 × 800 screen, the same pages' header is no taller than 250 px, the title is 88 px (today's `clamp(3.5rem, 8vw, 5.5rem)`), and the subtitle and the links are on one row. | test: e2e "laptop" | #laptops-and-wider-above-768-px |
-| AC-3 | Up to 768 px wide, the title and the menu button are on the same row, the subtitle is under the title, the title links to `/`, and the button is 44 × 44 px. | test: e2e "phone layout" | #the-change-option-a-recommended, #layout |
-| AC-4 | The menu button opens and closes the menu, setting `aria-expanded`, and the menu panel starts directly under the header. | test: e2e "menu" | #the-change-option-a-recommended; REQ-site-1 |
-| AC-5 | With the root font size at 200%, on 390 px and 320 px wide screens, nothing in the header reaches past the screen (so the header causes no sideways scrolling) and the menu button is fully on screen. | test: e2e "enlarged text" | #accessibility |
-| AC-6 | At every width the header has no background of its own; the torn paper is drawn on a layer that reaches 2.2vw below the header, bottom-aligned and centred, at least 160% of the screen's width (`auto max(30vw, 100%)`), and lets clicks through, so the paper reaches the header's top edge, the tear is its bottom edge, and the tear dips toward both edges on every screen. | test: e2e "paper layer"; manual: look at a phone and a laptop | #at-every-width |
-| AC-7 | On a 360 × 640 screen, a series page's cover is no taller than a third of the screen and taller than a fifth, and **Start reading** is visible without scrolling. | test: e2e "series cover"; the existing comic-reader AC-15 test | #layout; design-comic-start-reading#layout |
+| AC-1 | On 360 × 740, 390 × 844 and 768 × 1024 screens, the header of the home, comics, portfolio, about and series pages is no taller than 130 px. | test: e2e "phone height" | story-site-shorter-header |
+| AC-2 | On a 1280 × 800 screen, the same pages' header is no taller than 250 px, the title is 88 px (today's `clamp(3.5rem, 8vw, 5.5rem)`), and the subtitle and the links are on one row. | test: e2e "laptop" | story-site-shorter-header |
+| AC-3 | Up to 768 px wide, the title and the menu button are on the same row, the subtitle is under the title, the title links to `/`, and the button is 44 × 44 px. | test: e2e "phone layout" | story-site-shorter-header |
+| AC-4 | The menu button opens and closes the menu, setting `aria-expanded`, and the menu panel starts directly under the header. | test: e2e "menu" | story-site-shorter-header, docs-viewing-artwork#find-a-piece, docs-reading-comics#start-a-comic |
+| AC-5 | With the root font size at 200%, on 390 px and 320 px wide screens, nothing in the header reaches past the screen (so the header causes no sideways scrolling) and the menu button is fully on screen. | test: e2e "enlarged text" | story-site-shorter-header |
+| AC-6 | At every width the header has no background of its own; the torn paper is drawn on a layer that reaches 2.2vw below the header, bottom-aligned and centred, at least 160% of the screen's width (`auto max(30vw, 100%)`), and lets clicks through, so the paper reaches the header's top edge, the tear is its bottom edge, and the tear dips toward both edges on every screen. | test: e2e "paper layer"; manual: look at a phone and a laptop | story-site-shorter-header |
+| AC-7 | On a 360 × 640 screen, a series page's cover is no taller than a third of the screen and taller than a fifth, and **Start reading** is visible without scrolling. | test: e2e "series cover"; the existing comic-reader AC-15 test | story-site-shorter-header, docs-reading-comics#start-a-comic |
 
 ## Scope
 

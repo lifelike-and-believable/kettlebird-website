@@ -2,7 +2,7 @@
 id: docs-reading-comics
 status: approved
 derived-from:
-  - design-comic-start-reading: 829c750345ab
+  - design-comic-start-reading: 30a530f187b0
   - design-comic-turn-pages: 7a603d6d8f84
   - story-comic-reader-start-reading: f51774d257cd
   - story-comic-reader-turn-pages: 8d3e174e5578
@@ -40,6 +40,8 @@ derived-from:
 <!-- docs/user/reading-comics.md. For fans (persona-fan). The behaviour fans should expect from the
 comic reader, stories 1 to 4, 6 and 7, and flip-and-panels stories 1 and 2. Whether this
 also becomes a help page on the site is not decided by any story yet. -->
+
+Try it: [Read a comic from the start into its second chapter](../tutorials/reading-comics.md)
 
 ## Start a comic
 

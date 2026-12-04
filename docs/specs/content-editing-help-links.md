@@ -1,5 +1,15 @@
 ---
+id: spec-content-editing-help-links
 status: implemented
+derived-from:
+  - design-help-links#how-it-works: 08300f98b698
+  - design-help-links#the-help-page: 9b6650022c9f
+  - design-help-links#states-and-errors: 87eb5e47ae2f
+  - design-help-links#accessibility: 99376de6af30
+  - design-help-links#in-the-editor: 772a769b3240
+  - design-help-links#for-the-spec-to-check: 1752fc77c0fe
+  - docs-getting-started#using-the-editor: 26de1d8a801b
+  - story-content-editing-help-links: 34bd0da8a86a
 tests-commit:
   - dfa2995c439320069212242f4c58bc51010a6245
 unlocks:
@@ -25,21 +35,21 @@ Star's guides are files in the code repository, which Star doesn't use, so they 
 
 ## Acceptance criteria
 
-Source: S7.n is the story's nth criterion; design and docs sections as named.
+Source: the section of the guide (docs-getting-started) that describes each behaviour, or the story (story-content-editing-help-links) where no guide does; the design sections they come from (design-help-links) are in derived-from.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | The six guides (getting-started, editing-your-site, publishing-comics, site-settings, previewing, going-live) are built from `docs/user/<name>.md` into `/help/<name>`, in that order, ahead of time like the rest of the public site. `reading-comics.md` isn't built. | test: unit "guides"; e2e "help pages" | S7.1; design-help-links#how-it-works |
-| AC-2 | A help page has the site's header and footer; "Help for your site's editor" and **All help** (to `/help`) above the guide and **All help** again at the end; the guide's title as the only `h1`; **On this page**, a navigation landmark of that name listing its `##` sections as links; then the guide's text. Front matter and comments in the file don't appear, in the page or its source. | test: unit "rendering"; e2e "help pages" | S7.1; design-help-links#the-help-page |
-| AC-3 | `/help` lists the six guides in that order, each a link with its title and its `summary` from the file's front matter. | test: unit "guides"; e2e "help pages" | design-help-links#the-help-page |
-| AC-4 | Section ids are made as GitHub makes them (github-slugger), so `site-settings.md#open-or-close-commissions` and every link already in the guides work. A link to another guide (`x.md`, `x.md#y`) becomes `/help/x` (`/help/x#y`). A link to a guide that isn't built, or to a section that doesn't exist, fails the build with the guide, the link and the reason. | test: unit "links" | S7.3; design-help-links#how-it-works, #states-and-errors |
-| AC-5 | A table is wrapped in a box that scrolls sideways within itself, takes focus with Tab (`tabindex="0"`), shows its focus, and is a region named by its header cells ("What you see, what it means, what to do"). At 360 px wide the page doesn't scroll sideways; at 200% text it still reads. | test: unit "rendering"; e2e "help pages on a phone" | S7.1, S7.8; design-help-links#the-help-page, #accessibility |
-| AC-6 | Help pages carry `<meta name="robots" content="noindex">` and, from `vercel.json`, `X-Robots-Tag: noindex, nofollow` on `/help` and `/help/…`. No page outside `/help` links to `/help`, and no help page links to `/studio` (the editor's address stays text). | test: unit "headers", "no public link"; e2e "help pages" | S7.2; design-help-links#how-it-works |
-| AC-7 | The help pages have no serious or critical axe issues. | test: e2e "accessibility" | S7.8; design-help-links#accessibility |
-| AC-8 | The editor's top bar has **Help**, a button with the word "Help" at every width, just left of the live status. It opens a menu of the six guides by title, then **All help**; each item is a link to `/help/…` that opens in a new tab (`target="_blank"`, `rel="noopener"`), named "<title> (opens in a new tab)". Arrow keys move through the menu and Escape closes it, returning focus to **Help** (Sanity UI's `MenuButton`). | test: unit "help menu"; manual (tutorial) | S7.5, S7.7, S7.8; design-help-links#help-in-the-top-bar |
-| AC-9 | Each of the ten item types has, at the top left of the item on **Preview**'s line, a link "Help: <heading> ↗" to the design's section, opening in a new tab, named "Help: <heading> (opens in a new tab)", with the arrow hidden from screen readers. It wraps beside **Hide preview** when the form is narrow; the preview pane has none. | test: unit "item help"; manual (tutorial) | S7.6, S7.7, S7.8; design-help-links#help-at-the-top-of-each-item |
-| AC-10 | Every address in the **Help** menu and every item's link names a built guide and an existing section, or the site's build fails. | test: unit "item help"; command: `npm run build` | design-help-links#states-and-errors, #for-the-spec-to-check |
-| AC-12 | Every guide in `docs/user/` is either one of the help pages (in `GUIDE_NAMES` and the **Help** menu, with a `summary`) or listed as a fans' guide (`FAN_GUIDES`: `reading-comics`); a new guide that is neither fails the tests. | test: unit "every guide is in the help" | design-help-links#states-and-errors (amended) |
+| AC-1 | The six guides (getting-started, editing-your-site, publishing-comics, site-settings, previewing, going-live) are built from `docs/user/<name>.md` into `/help/<name>`, in that order, ahead of time like the rest of the public site. `reading-comics.md` isn't built. | test: unit "guides"; e2e "help pages" | docs-getting-started#using-the-editor, story-content-editing-help-links |
+| AC-2 | A help page has the site's header and footer; "Help for your site's editor" and **All help** (to `/help`) above the guide and **All help** again at the end; the guide's title as the only `h1`; **On this page**, a navigation landmark of that name listing its `##` sections as links; then the guide's text. Front matter and comments in the file don't appear, in the page or its source. | test: unit "rendering"; e2e "help pages" | docs-getting-started#using-the-editor, story-content-editing-help-links |
+| AC-3 | `/help` lists the six guides in that order, each a link with its title and its `summary` from the file's front matter. | test: unit "guides"; e2e "help pages" | docs-getting-started#using-the-editor |
+| AC-4 | Section ids are made as GitHub makes them (github-slugger), so `site-settings.md#open-or-close-commissions` and every link already in the guides work. A link to another guide (`x.md`, `x.md#y`) becomes `/help/x` (`/help/x#y`). A link to a guide that isn't built, or to a section that doesn't exist, fails the build with the guide, the link and the reason. | test: unit "links" | story-content-editing-help-links |
+| AC-5 | A table is wrapped in a box that scrolls sideways within itself, takes focus with Tab (`tabindex="0"`), shows its focus, and is a region named by its header cells ("What you see, what it means, what to do"). At 360 px wide the page doesn't scroll sideways; at 200% text it still reads. | test: unit "rendering"; e2e "help pages on a phone" | story-content-editing-help-links |
+| AC-6 | Help pages carry `<meta name="robots" content="noindex">` and, from `vercel.json`, `X-Robots-Tag: noindex, nofollow` on `/help` and `/help/…`. No page outside `/help` links to `/help`, and no help page links to `/studio` (the editor's address stays text). | test: unit "headers", "no public link"; e2e "help pages" | story-content-editing-help-links |
+| AC-7 | The help pages have no serious or critical axe issues. | test: e2e "accessibility" | story-content-editing-help-links |
+| AC-8 | The editor's top bar has **Help**, a button with the word "Help" at every width, just left of the live status. It opens a menu of the six guides by title, then **All help**; each item is a link to `/help/…` that opens in a new tab (`target="_blank"`, `rel="noopener"`), named "<title> (opens in a new tab)". Arrow keys move through the menu and Escape closes it, returning focus to **Help** (Sanity UI's `MenuButton`). | test: unit "help menu"; manual (tutorial) | docs-getting-started#using-the-editor |
+| AC-9 | Each of the ten item types has, at the top left of the item on **Preview**'s line, a link "Help: <heading> ↗" to the design's section, opening in a new tab, named "Help: <heading> (opens in a new tab)", with the arrow hidden from screen readers. It wraps beside **Hide preview** when the form is narrow; the preview pane has none. | test: unit "item help"; manual (tutorial) | docs-getting-started#using-the-editor |
+| AC-10 | Every address in the **Help** menu and every item's link names a built guide and an existing section, or the site's build fails. | test: unit "item help"; command: `npm run build` | story-content-editing-help-links |
+| AC-12 | Every guide in `docs/user/` is either one of the help pages (in `GUIDE_NAMES` and the **Help** menu, with a `summary`) or listed as a fans' guide (`FAN_GUIDES`: `reading-comics`); a new guide that is neither fails the tests. | test: unit "every guide is in the help" | story-content-editing-help-links |
 | AC-11 | A manual tutorial (`docs/tutorials/help-links.md`, `runner: manual`) walks through **Help**, an item's link, and a help page on a phone. | manual: the lead or Star | docs-getting-started |
 
 ## Scope

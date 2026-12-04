@@ -2,6 +2,8 @@
 id: design-arrows
 status: approved
 derived-from:
+  - story-comic-reader-play-controls: 62a27f4a8594
+  - story-portfolio-full-screen-move-between-pieces-full-screen: 496c24c72cca
   - requirements-site#REQ-site-4: 5970ab67a115
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65

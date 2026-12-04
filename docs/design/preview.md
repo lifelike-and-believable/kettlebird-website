@@ -3,12 +3,12 @@ id: design-preview
 status: approved
 derived-from:
   - story-content-editing-preview: be2784e6f165
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - design-organised-editor: b6c698ee62eb
-  - design-comic-publish-pages: 9225936f631c
+  - design-comic-publish-pages: 95c6beb99b35
   - design-site-settings: 7dcee340872e
   - design-know-when-live: b7f62b452b90
-  - design-sign-in: e414f49976a1
+  - design-sign-in: c37d6b732895
   - persona-fan#goals: 2b047e4cae5d
   - persona-artist#frustrations: ef88538c418e
 ---
