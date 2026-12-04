@@ -208,6 +208,17 @@
         margin-left: 0;
         margin-right: calc(-0.6rem - var(--tuck));
       }
+      /* The open folder's top edge runs across the back tab's foot. */
+      .tab.index::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 9px;
+        z-index: -1;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.16) 0 1px, rgba(0, 0, 0, 0.18) 1px, rgba(0, 0, 0, 0) 9px);
+      }
       .folder:nth-child(even) .tab.index {
         --tab-bg: var(--kraft-darker);
       }

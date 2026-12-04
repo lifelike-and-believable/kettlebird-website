@@ -202,6 +202,21 @@ const picture = piece && portfolioPreviewImage(piece);
     margin-right: calc(-0.6rem - var(--tuck));
   }
   :global(.folder-section:nth-child(even) .folder-tab--index) { --tab-bg: var(--kraft-darker); }
+  /* The back tab belongs to the folder behind, so the open folder's top edge (its contact line and
+     upward shadow) runs across the back tab's foot, as it does across the folder above. The back tab
+     sits on that edge rather than 0.05rem into it. */
+  :global(.folder-tab--index) { margin-bottom: 0.05rem; }
+  :global(.folder-tab--index::after) {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.16) 0 1px, rgba(0, 0, 0, 0.18) 1px, rgba(0, 0, 0, 0) 9px);
+  }
   :global(.folder-tab--index:focus-visible) { outline: 2px solid var(--color-dark-purple, #4a4063); outline-offset: 2px; }
 
   /* ── The row (AC-3, AC-5) ─────────────────────────────────── */
