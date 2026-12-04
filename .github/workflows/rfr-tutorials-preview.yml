@@ -13,6 +13,11 @@ on:
 
 jobs:
   tutorials:
+    # One run per branch's preview: a newer deployment of the same branch cancels the older run.
+    # On the job, not the workflow, so skipped events (production, failed deploys) cancel nothing.
+    concurrency:
+      group: tutorials-preview-${{ github.event.deployment.ref }}
+      cancel-in-progress: true
     # Successful deployments that are not production.
     if: github.event.deployment_status.state == 'success' && !contains(github.event.deployment.environment, 'Production') && !contains(github.event.deployment.environment, 'production')
     uses: lifelike-and-believable/rules-for-robots/.github/workflows/rfr-tutorials-preview.yml@main

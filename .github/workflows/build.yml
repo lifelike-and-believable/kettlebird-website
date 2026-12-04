@@ -10,6 +10,12 @@ on:
       - main
       - develop
 
+# One run per pull request: a newer push cancels the run for the commit it replaces. Pushes to main
+# and develop each get their own group (the run id), so every commit there still builds in full.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
