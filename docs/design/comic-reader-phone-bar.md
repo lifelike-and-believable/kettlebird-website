@@ -2,6 +2,8 @@
 id: design-comic-reader-phone-bar
 status: approved
 derived-from:
+  - story-comic-reader-play-controls: 62a27f4a8594
+  - story-comic-reader-flip-and-panels-read-panel-by-panel: 0cd610fa0545
   - design-comic-sheet-and-controls#layout: ee5c53db8ba2
   - design-comic-sheet-and-controls#accessibility: a6dfd125f599
   - design-comic-panels#layout: 363dd8be8473

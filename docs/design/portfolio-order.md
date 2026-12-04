@@ -2,6 +2,8 @@
 id: design-portfolio-order
 status: approved
 derived-from:
+  - story-portfolio-folders-put-pieces-in-subfolders: a33252fee277
+  - story-portfolio-folders-open-a-subfolder: 5ed224b1ccb6
   - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 0ac3ab7cd169
   - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: ef46f6f9e121
   - persona-artist#goals: f3044c738f84

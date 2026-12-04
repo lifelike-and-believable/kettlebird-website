@@ -2,6 +2,8 @@
 id: design-portfolio-size
 status: approved
 derived-from:
+  - story-portfolio-folders-browse-the-folders: a8fb25e025c8
+  - story-portfolio-folders-open-a-subfolder: 5ed224b1ccb6
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
   - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
   - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 0ac3ab7cd169

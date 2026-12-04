@@ -2,6 +2,8 @@
 id: design-comic-page-width
 status: approved
 derived-from:
+  - story-comic-reader-flip-and-panels-comic-settings: 91b08e4f2d65
+  - story-comic-reader-flip-and-panels-two-page-spread: 3bd1fa1fe9f5
   - design-comic-spread-and-flip#settings-per-comic: 64a1be41076a
   - design-comic-sheet-and-controls#layout: ee5c53db8ba2
   - persona-artist#goals: f3044c738f84

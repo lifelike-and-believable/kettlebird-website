@@ -41,6 +41,8 @@ derived-from:
 comic reader, stories 1 to 4, 6 and 7, and flip-and-panels stories 1 and 2. Whether this
 also becomes a help page on the site is not decided by any story yet. -->
 
+Try it: [Read a comic from the start into its second chapter](../tutorials/reading-comics.md)
+
 ## Start a comic
 
 1. Open **Comics** from the menu at the top of any page.
