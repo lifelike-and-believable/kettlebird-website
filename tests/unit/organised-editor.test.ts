@@ -98,7 +98,7 @@ const EXPECTED: Record<ItemType, [string, string, string][]> = {
   ],
   // portfolio-folders AC-18, AC-19.
   portfolioSubfolder: [
-    ['name', 'Name (required)', "Shown under its thumbnail, and on the section's tab after the section's name when it's open (\"Fan Work: Murderbot\")."],
+    ['name', 'Name (required)', "Shown under its thumbnail, and on the section's tab when it's open, with the section's name on the pink tab beside it."],
     ['slug', 'Web address (required)', 'Made from the name. Leave it as it is once people may have shared links to it.'],
     ['section', 'Section (required)', "The Portfolio section it's in. Set when you make it; to move pieces to another section, make a subfolder there."],
     // portfolio-order AC-6, AC-7: Grid size follows the subfolder's order, which follows it.

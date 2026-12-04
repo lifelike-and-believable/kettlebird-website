@@ -100,7 +100,7 @@ For a **Link**, copy the address from your browser's address bar while you're on
 
 Add only your own profiles here: the links also tell search engines which profiles are yours.
 
-The Ko-fi button is called "Ko-fi ☕" everywhere once you publish this item. Today the about page calls it "Support on Ko-fi ☕", so that's the one change you'll see the first time you publish, even if you changed nothing else.
+The Ko-fi button starts out called "Ko-fi", the same everywhere. If you published this item while it was still "Ko-fi ☕", your button keeps the coffee cup until you change its **Name** here and publish.
 
 The buttons' colours go green, yellow, orange and pink in order, then start again, so every link gets one, however many you have. With no links at all, the home page's row of buttons and the footer's **Connect** heading are left out.
 

@@ -45,8 +45,8 @@ describe('portfolio-folders#AC-1 AC-5 AC-8 the page', () => {
     // Featured holds the piece loose.
     expect(within(region('Featured')).getByRole('button', { name: 'View Station' })).toBeTruthy();
     expect(within(region('Fan Work')).queryByRole('button', { name: 'View Station' })).toBeNull();
-    // No INDEX at the top level.
-    expect(screen.queryByRole('link', { name: /^Index/ })).toBeNull();
+    // No back tab at the top level.
+    expect(screen.queryByRole('link', { name: /^Back to/ })).toBeNull();
   });
   it("shows a row that fits with both arrows that can't be used", () => {
     render(<GalleryGrid items={items} subfolders={subfolders} />);
@@ -72,7 +72,10 @@ describe('portfolio-folders#AC-9 AC-10 AC-11 open and close', () => {
     expect(within(open).getAllByRole('button', { name: /^View / }).map((b) => b.getAttribute('aria-label'))).toEqual([
       'View Station', 'View Night Shift', 'View Feed', 'View Tea',
     ]);
-    expect(within(open).getByRole('link', { name: 'Index: back to Fan Work' }).getAttribute('href')).toBe('/portfolio');
+    expect(within(open).getByRole('link', { name: 'Back to Fan Work' }).getAttribute('href')).toBe('/portfolio');
+    // The open tab reads the subfolder's name alone; the back tab beside it, the folder's title.
+    expect(open.querySelector('.folder-label')?.textContent).toBe('Murderbot');
+    expect(within(open).getByRole('link', { name: 'Back to Fan Work' }).textContent).toBe('Fan Work');
     expect(screen.getByRole('status').textContent).toBe('Fan Work: Murderbot, 4 pieces.');
     expect(document.activeElement?.getAttribute('aria-label')).toBe('View Station');
     expect(push).toHaveBeenCalledTimes(1);
@@ -80,7 +83,7 @@ describe('portfolio-folders#AC-9 AC-10 AC-11 open and close', () => {
     // The other folders are unchanged.
     expect(region('Featured')).toBeTruthy();
   });
-  it('INDEX goes back to the top level, with focus on the thumbnail', async () => {
+  it('the back tab goes back to the top level, with focus on the thumbnail', async () => {
     const user = userEvent.setup();
     const back = vi.spyOn(window.history, 'back').mockImplementation(() => {
       window.history.replaceState(null, '', '/portfolio');
@@ -88,7 +91,7 @@ describe('portfolio-folders#AC-9 AC-10 AC-11 open and close', () => {
     });
     render(<GalleryGrid items={items} subfolders={subfolders} />);
     await user.click(screen.getByRole('link', { name: 'Murderbot, 4 pieces' }));
-    await user.click(screen.getByRole('link', { name: 'Index: back to Fan Work' }));
+    await user.click(screen.getByRole('link', { name: 'Back to Fan Work' }));
     expect(back).toHaveBeenCalledTimes(1);
     expect(region('Fan Work')).toBeTruthy();
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Murderbot, 4 pieces');
@@ -104,14 +107,14 @@ describe('portfolio-folders#AC-9 AC-10 AC-11 open and close', () => {
 });
 
 describe('portfolio-folders#AC-12 AC-13 history', () => {
-  it('opened at its address, INDEX replaces the entry with the Portfolio', async () => {
+  it('opened at its address, the back tab replaces the entry with the Portfolio', async () => {
     window.history.replaceState(null, '', '/portfolio/fan-work/murderbot');
     const user = userEvent.setup();
     const back = vi.spyOn(window.history, 'back');
     const replace = vi.spyOn(window.history, 'replaceState');
     render(<GalleryGrid items={items} subfolders={subfolders} openSubfolder="mb" />);
     expect(region('Fan Work: Murderbot')).toBeTruthy();
-    await user.click(screen.getByRole('link', { name: 'Index: back to Fan Work' }));
+    await user.click(screen.getByRole('link', { name: 'Back to Fan Work' }));
     expect(back).not.toHaveBeenCalled();
     expect(replace).toHaveBeenCalled();
     expect(window.location.pathname).toBe('/portfolio');

@@ -46,7 +46,7 @@ Your series, newest first, each with its status. Choose a series to see its deta
 
 ## Subfolders
 
-A subfolder gathers pieces inside one section of your portfolio, such as one fandom in Fan Work or one client in Past Clients. On the Portfolio it shows as one thumbnail: a grid of its first pieces with its name under it. Choosing it shows only its pieces, the section's tab reads like "Fan Work: Murderbot", and a pink **INDEX** tab goes back to the whole section. Each subfolder has its own web address, so people can share it.
+A subfolder gathers pieces inside one section of your portfolio, such as one fandom in Fan Work or one client in Past Clients. On the Portfolio it shows as one thumbnail: a grid of its first pieces with its name under it. Choosing it shows only its pieces, the section's tab reads its name, like "Murderbot", and a pink tab beside it with the section's name, like "Fan Work", goes back to the whole section. Each subfolder has its own web address, so people can share it.
 
 To make one:
 
@@ -55,7 +55,7 @@ To make one:
 
 | Field | What it's for |
 |---|---|
-| **Name** (required) | Shown under its thumbnail, and on the section's tab after the section's name when it's open ("Fan Work: Murderbot"). |
+| **Name** (required) | Shown under its thumbnail, and on the section's tab when it's open, with the section's name on the pink tab beside it. |
 | **Web address** (required) | Made from the name. Leave it as it is once people may have shared links to it. |
 | **Section** (required) | The Portfolio section it's in. Set when you make it; to move pieces to another section, make a subfolder there. |
 | **Grid size** | How many of its pieces its thumbnail shows, starting from the first in its order: 2 × 2, 3 × 3 or 4 × 4. Under it, the editor says how many pieces it has. Computers show at most 3 × 3, phones 2 × 2. |

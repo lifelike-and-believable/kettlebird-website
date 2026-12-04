@@ -148,7 +148,7 @@ export const STARTING_VALUES: Record<string, Record<string, unknown>> = {
       { name: 'Bluesky', url: 'https://bsky.app/profile/kettlebird.bsky.social' },
       { name: 'Tumblr', url: 'https://kettle-bird.tumblr.com' },
       { name: 'Instagram', url: 'https://www.instagram.com/kettlebirdart' },
-      { name: 'Ko-fi ☕', url: 'https://ko-fi.com/kettlebirdart' },
+      { name: 'Ko-fi', url: 'https://ko-fi.com/kettlebirdart' },
     ],
   },
 };

@@ -405,11 +405,11 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
               >
                 <div className="folder-tabs">
                   <span className={`folder-tab folder-label${openName ? ' folder-tab--open' : ''}`} data-cat={folder.value} {...(openId ? { 'data-sub-open': openId } : {})}>
-                    {label}
+                    {openName ?? folder.title}
                   </span>
                   {openId && (
-                    <a className="folder-tab folder-tab--index" href="/portfolio" aria-label={`Index: back to ${folder.title}`} onClick={index(openId)}>
-                      INDEX
+                    <a className="folder-tab folder-tab--index" href="/portfolio" aria-label={`Back to ${folder.title}`} onClick={index(openId)}>
+                      {folder.title}
                     </a>
                   )}
                 </div>

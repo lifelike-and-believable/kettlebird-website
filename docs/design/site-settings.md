@@ -79,7 +79,7 @@ Low-fidelity. Mock-ups 1 to 4 are the editor (Sanity Studio). Mock-ups 5 to 8 ar
 
 All text is plain text: no bold or italics. Blank lines make new paragraphs. Text made only of spaces counts as empty.
 
-**Starting values.** Each item starts with what the site shows today: the four social links, the contact email, and the four quick facts (pronouns, based in, makes, loves). Publishing an item unchanged changes nothing visitors see, with one exception. The Ko-fi button is called "Ko-fi ☕" in the footer and "Support on Ko-fi ☕" on the about page today; from now on it uses its one **Name**, "Ko-fi ☕", everywhere. The quick facts still need Star's confirmation (design-clear-placeholders, open question 1), so the getting-started guide asks Star to check them first.
+**Starting values.** Each item starts with what the site shows today: the four social links, the contact email, and the four quick facts (pronouns, based in, makes, loves). Publishing an item unchanged changes nothing visitors see, with one exception. The Ko-fi button is called "Ko-fi ☕" in the footer and "Support on Ko-fi ☕" on the about page today; from now on it uses its one **Name**, "Ko-fi ☕", everywhere. **Since 2026-12-04 (the lead's change):** the starting name is "Ko-fi", without the coffee cup; a published item keeps the name Star gave it. The quick facts still need Star's confirmation (design-clear-placeholders, open question 1), so the getting-started guide asks Star to check them first.
 
 ## What changes on the site
 

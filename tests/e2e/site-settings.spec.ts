@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 
 const EMAIL = 'mailto:kettlebirdillustration@gmail.com';
-const NAMES = ['Bluesky', 'Tumblr', 'Instagram', 'Ko-fi ☕'];
+const NAMES = ['Bluesky', 'Tumblr', 'Instagram', 'Ko-fi'];
 
 test('content-editing-site-settings#AC-7 commissions open by default', async ({ page }) => {
   await page.goto('/commissions');
@@ -19,7 +19,7 @@ test('content-editing-site-settings#AC-10 links follow the one list everywhere',
     expect(names.map((n) => n.trim()), path).toEqual(NAMES);
   }
   await page.goto('/about');
-  await expect(page.getByRole('main').getByRole('link', { name: 'Ko-fi ☕', exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Ko-fi', exact: true })).toBeVisible();
   await expect(page.getByText('Support on Ko-fi')).toHaveCount(0);
 });
 

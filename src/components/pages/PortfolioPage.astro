@@ -163,9 +163,10 @@ const picture = piece && portfolioPreviewImage(piece);
   }
   :global(.folder-tab--open) { --tilt: 220px; }
   :global(.folder-tab--index) {
-    /* The highlighter pink of today's Index label, light enough for ink at any size (4.5:1). */
+    /* The back tab: the folder's title, in the highlighter pink of the old Index label, light enough
+       for ink at any size (4.5:1). It may wrap, as the open tab does, so a long title fits a phone. */
     --tab-bg: #e88ab9;
-    flex: none;
+    flex: 0 1 auto;
     font-size: 1.1rem;
     padding: 0.35rem 1rem 0.3rem;
     text-decoration: none;

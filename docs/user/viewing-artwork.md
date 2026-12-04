@@ -29,8 +29,8 @@ derived-from:
 
 Some folders gather pieces into subfolders, such as one fandom in Fan Work. A subfolder shows as one square of its first pieces with its name under it.
 
-1. Choose a subfolder. The folder shows only its pieces, and its tab reads like "Fan Work: Murderbot". Its pieces run newest first, or from the oldest where Star has chosen that, so a story reads from its start.
-2. To go back to the whole folder, choose the pink **INDEX** tab beside it, or your browser's Back button.
+1. Choose a subfolder. The folder shows only its pieces, and its tab reads the subfolder's name, like "Murderbot". Its pieces run newest first, or from the oldest where Star has chosen that, so a story reads from its start.
+2. To go back to the whole folder, choose the pink tab beside it, with the folder's name (like "Fan Work"), or your browser's Back button.
 
 Each subfolder has its own address, so you can share it or bookmark it; it opens the Portfolio with that subfolder open. Only one subfolder is open at a time.
 

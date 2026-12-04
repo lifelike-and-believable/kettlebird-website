@@ -31,7 +31,7 @@ You'll close and reopen commissions, fill in the about page and the home page, a
 6. **Home page**: write a sentence in **Artist text** and **Publish**. The home page shows it under the social links, with the portrait beside it.
 7. **Contact and social links**: the rows read like "Instagram · https://www.instagram.com/kettlebirdart". Choose "+ Add a link", name it "Test", and type "test page" as its **Link**. The link says "This isn't a web address. Copy the link from your browser's address bar; it starts with https:// (or http://)." and the box at the top says "Fix this before publishing:" with "Test: the link isn't a web address". Change the link to `https://example.com`.
 8. Drag "Test" to the top by its dotted grip (⠿), then use the keyboard to move it down one (focus the grip, then use the arrow keys as Sanity shows). **Publish**. On the site, the home page row, every page's footer and the about page list "Test" second, and the colours still go green, yellow, orange, pink, green.
-9. Remove "Test" and **Publish**. The Ko-fi button reads "Ko-fi ☕" in all three places.
+9. Remove "Test" and **Publish**. The Ko-fi button reads "Ko-fi" in all three places.
 10. Put things back: empty **Artist text**, the bio and the portrait (or keep them, if Star wants them), and **Publish** each item. Commissions should be **Open**.
 
 ## What you found

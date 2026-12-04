@@ -140,7 +140,7 @@ export const subfolderTitle = (name: string, folderTitle: string) => `${name} ·
 export const subfolderDescription = (name: string, folderTitle: string, count: number) =>
   `Star's ${name} pieces, in ${folderTitle}: ${piecesCount(count)}.`;
 
-/** AC-13: INDEX goes back when the entry before is the top level; otherwise replaces. */
+/** AC-13: the back tab goes back when the entry before is the top level; otherwise replaces. */
 export const indexAction = (previousIsTop: boolean): 'back' | 'replace' => (previousIsTop ? 'back' : 'replace');
 
 /** AC-5: whether each arrow can scroll, allowing a pixel of rounding. */
