@@ -10,7 +10,7 @@ derived-from:
   - design-organised-editor#layout: 39a5a7b648dc
   - design-organised-editor#states-and-errors: 1685ced558b7
   - story-content-editing-organised-editor: 854514008232
-  - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: ef46f6f9e121
+  - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: d8f06941b3ba
 ---
 
 # Editing your art, writing, shop and commissions
