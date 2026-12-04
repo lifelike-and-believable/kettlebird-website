@@ -164,6 +164,26 @@ const picture = piece && portfolioPreviewImage(piece);
       4px -2px 8px -5px rgba(0, 0, 0, 0.25);
   }
   :global(.folder-tab--open) { --tilt: 220px; z-index: 1; }
+  /* Where the open tab overlaps the back tab, its edge has a contact line and a shadow, as a folder's
+     top edge does, but lighter and tighter, since the back tab is just behind it (the lead's change,
+     2026-12-04): 1px at 14% ink and 5px 0 8px -3px at 26%, against the folder's 16% and 0 -6px 12px -4px
+     at 28%, on the back tab's side only. */
+  :global(.folder--left .folder-tab--open::before) {
+    box-shadow:
+      0 -1px 0 rgba(0, 0, 0, 0.16),
+      0 -5px 10px -4px rgba(0, 0, 0, 0.28),
+      -4px -2px 8px -5px rgba(0, 0, 0, 0.25),
+      1px 0 0 rgba(0, 0, 0, 0.14),
+      5px 0 8px -3px rgba(0, 0, 0, 0.26);
+  }
+  :global(.folder--right .folder-tab--open::before) {
+    box-shadow:
+      0 -1px 0 rgba(0, 0, 0, 0.16),
+      0 -5px 10px -4px rgba(0, 0, 0, 0.28),
+      4px -2px 8px -5px rgba(0, 0, 0, 0.25),
+      -1px 0 0 rgba(0, 0, 0, 0.14),
+      -5px 0 8px -3px rgba(0, 0, 0, 0.26);
+  }
   :global(.folder-tab--index) {
     /* The back tab: the folder's title, on its own kraft a shade darker, tucked behind the open tab so
        it reads as the folder's tab behind the subfolder's (the lead's change, 2026-12-04). Ink on it is
