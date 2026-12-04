@@ -11,6 +11,9 @@ unlocks:
   - tests/e2e/portfolio-folders.spec.ts: the back link is named "Back to Past Clients" and reads the folder's title, in place of INDEX (AC-9, amended 2026-12-04).
   - tests/unit/portfolio-folders-editor.test.ts: the Name's help says the section's name is on the pink tab beside it (AC-18), and the fans' guide explains that tab in place of INDEX (AC-25), both amended 2026-12-04.
   - tests/unit/organised-editor.test.ts: the subfolder's Name help is the amended text (AC-18, amended 2026-12-04).
+  - tests/unit/portfolio-folders-editor.test.ts: the Name's help and the fans' guide call the back tab the folder's tab behind it, not the pink tab, since it is now the folder's own kraft (AC-18, AC-25, amended again 2026-12-04).
+  - tests/unit/organised-editor.test.ts: the subfolder's Name help says "the folder's tab behind it" in place of "the pink tab beside it" (AC-18, amended again 2026-12-04).
+  - tests/e2e/portfolio-folders.spec.ts: the subfolders test checks the back tab is a shade of the folder's kraft and sits behind the open tab (AC-9, amended again 2026-12-04).
 ---
 
 # The portfolio as folders, with subfolders
@@ -21,7 +24,10 @@ story-portfolio-folders-put-pieces-in-subfolders (epic-portfolio-folders), from 
 carousel's arrows gain the "can't be used" state), portfolio-full-screen AC-8 (the turn order and count, now
 by folder or subfolder) and REQ-portfolio-1 to -3. A plan-feature spec without an id.
 Amended 2026-12-04 at the lead's request: an open subfolder's tab reads its name alone, and the pink tab
-beside it reads the folder's title in place of INDEX (AC-9, AC-10, AC-12, AC-13, AC-18, AC-25). -->
+beside it reads the folder's title in place of INDEX (AC-9, AC-10, AC-12, AC-13, AC-18, AC-25).
+Amended again 2026-12-04 at the lead's request: the back tab is no longer pink. It is the folder's own kraft, a
+shade darker, and the open tab overlaps it, so it reads as the folder's tab behind the subfolder's (AC-9, AC-18,
+AC-25). -->
 
 ## Problem
 
@@ -54,7 +60,7 @@ Source: design-portfolio-folders sections as named. "Folder" is a Portfolio sect
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
 | AC-8 | A subfolder with at least one published piece shows in its folder's row as a link: a square at the row's height holding a grid of its newest pieces (`gridCells`: its grid size squared, the newest first; on a phone at most 2 × 2), each cropped square around its hotspot (the centre if none), with paper-coloured empty cells when it has fewer pieces; under it, its name, and on a phone "Name · count". The link's name is "Murderbot, 4 pieces" and its grid pictures have `alt=""`. A subfolder with no published pieces doesn't show. | test: unit "grid"; e2e "subfolders" | #subfolders-mock-ups-2-3-5-and-12 |
-| AC-9 | Choosing a subfolder shows its pieces in its folder's row in place of the top level, scrolled to the start; the tab reads the subfolder's name, "Murderbot"; a pink link reading the folder's title, "Fan Work", named "Back to Fan Work", shows beside it on the tab's inner side (the back tab). The region's name is "Fan Work: Murderbot" (`tabLabel`), so it still says where you are. (Amended 2026-12-04: the tab read "Fan Work: Murderbot" and the link **INDEX**.) Only that folder changes, and the page doesn't scroll. | test: unit "tab"; component "open and close"; e2e "subfolders" | #subfolders-mock-ups-2-3-5-and-12 |
+| AC-9 | Choosing a subfolder shows its pieces in its folder's row in place of the top level, scrolled to the start; the tab reads the subfolder's name, "Murderbot"; a link reading the folder's title, "Fan Work", named "Back to Fan Work", shows beside it on the tab's inner side (the back tab), on the folder's kraft a shade darker than the open tab's, with the open tab overlapping it so it sits behind. The region's name is "Fan Work: Murderbot" (`tabLabel`), so it still says where you are. (Amended 2026-12-04: the tab read "Fan Work: Murderbot" and the link **INDEX**; later that day the back tab went from pink to the folder's kraft.) Only that folder changes, and the page doesn't scroll. | test: unit "tab"; component "open and close"; e2e "subfolders" | #subfolders-mock-ups-2-3-5-and-12 |
 | AC-10 | Opening a subfolder announces "Fan Work: Murderbot, 4 pieces." (polite) and moves focus to its first piece. The back tab shows the folder's top level, scrolled to the subfolder's thumbnail, and puts focus on it. At the top level there's no back tab. | test: component "open and close"; e2e "subfolders" | #accessibility |
 | AC-11 | One subfolder is open at a time: opening one in another folder returns the first folder to its top level. | test: component "open and close" | #subfolders-mock-ups-2-3-5-and-12 |
 | AC-12 | Each subfolder has an address, `/portfolio/<folder part>/<its web address>`, built ahead of time (`subfolderPaths`). It shows the Portfolio with that subfolder open, scrolled to its folder; without scripts, a subfolder's thumbnail is a link to its address and the back tab a link to `/portfolio`. A subfolder with no published pieces, or an address that isn't one, is **Page not found**. | test: unit "addresses"; e2e "addresses" | #subfolders-mock-ups-2-3-5-and-12 |
@@ -114,7 +120,7 @@ Source: design-portfolio-folders sections as named. "Folder" is a Portfolio sect
 
 - The fixture build stays empty; history is tested in jsdom against `window.history`, and the built pages through `subfolderPaths`.
 - `featured` (the hidden switch) stays ignored, as site-search decided.
-- The back tab (**INDEX** until 2026-12-04) is `#e88ab9`, a lighter highlighter pink than the mock-ups' `#d9579b`: ink on `#d9579b` is about 3.6:1, enough only for large text, and on a phone **INDEX** is 1.1rem. Ink on `#e88ab9` is about 5.9:1.
+- The back tab (**INDEX** until 2026-12-04) is the folder's kraft one shade darker: `--kraft-dark` (`#b8956a`) on a light folder, `#b08e64` on a dark one, so it reads as behind the open tab. It was highlighter pink (`#e88ab9`) until the lead's change of 2026-12-04: a tab of another colour read as something else, not the folder behind. The darker shade stops at `#b08e64` because ink on it is about 4.65:1, just above the 4.5:1 that 1.1rem text needs; ink on `#b8956a` is about 5.1:1.
 - The tabs are in the page's flow, their first line over the folder above; a tab that wraps (at 200% text, or a long name on a phone) pushes its own folder down. Placed absolutely, a tall tab covered the folder above and took its clicks.
 - The editor's parts (a subfolder's Section once published, the Grid size line, a piece's Subfolders choice and the note when unticking a section, the publish tidy-up and the delete confirmation) build, and their words and rules are unit tested; they're checked by hand in the editor, which the tests can't sign in to.
 - Existing tests that name the filter bar, the 500 × 500 thumbnails, `openedSection` or a turn order through a section's subfoldered pieces are unlocked and listed here with the reason.
