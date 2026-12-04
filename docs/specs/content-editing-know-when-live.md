@@ -1,5 +1,16 @@
 ---
+id: spec-content-editing-know-when-live
 status: implemented
+derived-from:
+  - design-know-when-live#how-it-works: 77244fbbe928
+  - design-know-when-live#flow: 97e0aab80d39
+  - design-know-when-live#states-and-errors: 63669b250f5a
+  - design-know-when-live#layout: 42269756f09c
+  - docs-going-live#after-you-publish: e371c330f270
+  - docs-going-live#what-the-status-can-say: 304a28d99a6c
+  - docs-editing-your-site#remove-something: f11ed0fde606
+  - docs-going-live#publishing-several-things: c0109320afc8
+  - docs-going-live#where-view-on-site-goes: 5e3ba2185523
 tests-commit:
   - 487c4b0486ec2cb6f5fc8131012edb836cbdfb76
 unlocks:
@@ -22,19 +33,19 @@ Publishing in the editor changes Sanity, but the site is built ahead of time, so
 
 ## Acceptance criteria
 
-Source: S6.n is the story's nth criterion; design and docs sections as named.
+Source: the sections of the guides (docs-going-live, docs-editing-your-site) that describe each behaviour; the design sections they come from (design-know-when-live: how it works, flow, layout, states and errors) are in derived-from.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
 | AC-1 | Publishing, unpublishing or deleting a published item starts a site build, with no other step: a Sanity webhook calls a Vercel deploy hook for those changes, and never for drafts. | manual: the lead's setup (below), then `docs/tutorials/going-live.md` | S6.1; design-know-when-live#how-it-works |
-| AC-2 | Each production build reads Sanity's live API (not its cache) and publishes `/build-info.json` with `contentReadAt` (Sanity's clock, taken before any content is read) and `builtAt`; the file is served with `Cache-Control: no-store`. | test: unit "build info" (the integration, the header, the live client); command: CI build checks the file exists | S6.3; design-know-when-live#how-it-works |
-| AC-3 | Deleting or unpublishing an item records the time on a hidden `siteStatus` item (`lastRemoval`), so the latest change, deletions included, can be read from the public dataset. | test: unit "latest change"; manual | design-know-when-live#how-it-works (see Risks and decisions) |
-| AC-4 | The editor's top bar shows, on every screen, the state of the latest change, worked out from Sanity and `/build-info.json`: "Updating the site…" (with "(N changes)" when more than one is waiting), "Still updating, taking longer than usual…" after 5 minutes, "Didn't go live" after 15, "Live · 2:41 pm" with **View on site**, "Removed from the site · 2:41 pm", or "Can't check the site right now". It checks again every 15 seconds and never shows Live without seeing the site's file. | test: unit "live status"; manual | S6.2, S6.3; design-know-when-live#flow, #states-and-errors; docs-going-live |
-| AC-5 | Times read "2:41 pm" today, "Yesterday, 2:41 pm", or "31 Oct, 2:41 pm", in Star's time zone. | test: unit "times" | design-know-when-live#layout |
-| AC-6 | **View on site** opens, in a new tab, the page of the latest change: a chapter's first page, a series' page, the portfolio, the writing page, the shop, or the commissions page. | test: unit "view on site" | design-know-when-live#layout; docs-going-live#where-view-on-site-goes |
-| AC-7 | **Didn't go live** opens the explanation: "Your change is saved, but the site didn't update. The person who looks after the site is told automatically and will fix it. You don't need to do anything, and you can keep working; publishing more is fine. Wait until this says Live before telling people it's up." It closes with **Close** or Escape. | test: unit "live status"; manual | S6.4; design-know-when-live#states-and-errors |
-| AC-8 | After **Publish**, a note says "Published. Updating the site; the status at the top right says when it's live." | test: unit "live status" (the wording); manual | design-know-when-live#flow |
-| AC-9 | Every 15 minutes, a scheduled workflow compares the latest change with the live site's `/build-info.json`. If the site is more than 15 minutes behind, it opens one issue labelled `site-not-live` (which emails the lead) with the times and a link to Vercel's deployments; when the site catches up, it closes it. | test: unit "behind check"; command: the workflow's own run | S6.4; design-know-when-live#how-it-works |
+| AC-2 | Each production build reads Sanity's live API (not its cache) and publishes `/build-info.json` with `contentReadAt` (Sanity's clock, taken before any content is read) and `builtAt`; the file is served with `Cache-Control: no-store`. | test: unit "build info" (the integration, the header, the live client); command: CI build checks the file exists | docs-going-live#after-you-publish, docs-going-live#what-the-status-can-say |
+| AC-3 | Deleting or unpublishing an item records the time on a hidden `siteStatus` item (`lastRemoval`), so the latest change, deletions included, can be read from the public dataset. | test: unit "latest change"; manual | docs-going-live#what-the-status-can-say, docs-editing-your-site#remove-something |
+| AC-4 | The editor's top bar shows, on every screen, the state of the latest change, worked out from Sanity and `/build-info.json`: "Updating the site…" (with "(N changes)" when more than one is waiting), "Still updating, taking longer than usual…" after 5 minutes, "Didn't go live" after 15, "Live · 2:41 pm" with **View on site**, "Removed from the site · 2:41 pm", or "Can't check the site right now". It checks again every 15 seconds and never shows Live without seeing the site's file. | test: unit "live status"; manual | docs-going-live#after-you-publish, docs-going-live#publishing-several-things, docs-going-live#what-the-status-can-say |
+| AC-5 | Times read "2:41 pm" today, "Yesterday, 2:41 pm", or "31 Oct, 2:41 pm", in Star's time zone. | test: unit "times" | docs-going-live#after-you-publish |
+| AC-6 | **View on site** opens, in a new tab, the page of the latest change: a chapter's first page, a series' page, the portfolio, the writing page, the shop, or the commissions page. | test: unit "view on site" | docs-going-live#where-view-on-site-goes |
+| AC-7 | **Didn't go live** opens the explanation: "Your change is saved, but the site didn't update. The person who looks after the site is told automatically and will fix it. You don't need to do anything, and you can keep working; publishing more is fine. Wait until this says Live before telling people it's up." It closes with **Close** or Escape. | test: unit "live status"; manual | docs-going-live#what-the-status-can-say |
+| AC-8 | After **Publish**, a note says "Published. Updating the site; the status at the top right says when it's live." | test: unit "live status" (the wording); manual | docs-going-live#after-you-publish |
+| AC-9 | Every 15 minutes, a scheduled workflow compares the latest change with the live site's `/build-info.json`. If the site is more than 15 minutes behind, it opens one issue labelled `site-not-live` (which emails the lead) with the times and a link to Vercel's deployments; when the site catches up, it closes it. | test: unit "behind check"; command: the workflow's own run | docs-going-live#what-the-status-can-say |
 | AC-10 | Several changes in a row all reach the site: Vercel queues a deploy hook called during a build, and the status waits for a build that read the content after the latest change. | manual: `docs/tutorials/going-live.md` | S6.5; design-know-when-live#states-and-errors |
 
 ## Scope

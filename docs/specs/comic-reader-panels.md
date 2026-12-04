@@ -1,5 +1,19 @@
 ---
+id: spec-comic-reader-panels
 status: implemented
+derived-from:
+  - design-comic-panels#how-it-works: cce393bb0002
+  - design-comic-panels#flow-star: e225a835bdb6
+  - design-comic-panels#states-and-errors: 065f4c45926d
+  - design-comic-panels#what-star-enters: 309998a120e2
+  - design-comic-panels#accessibility: 939d94d8c7e4
+  - design-comic-panels#flow-a-fan: c81bc4915a90
+  - design-comic-panels#the-panel-view-reader: f40b7f9e2817
+  - design-comic-panels#layout: 363dd8be8473
+  - design-comic-panels#page-addresses: b7d5c220f482
+  - design-comic-panels-two-up#the-change: 3f70bc117b19
+  - docs-publishing-comics#panels: 4ce6152321f7
+  - docs-reading-comics#read-panel-by-panel: 19e71627f881
 tests-commit: a20fcf5ce30fd48961ab263d0ad924b0861416ca
 unlocks:
   - tests/e2e/comic-panels-edges.spec.ts (new): a screenshot of the build showed that on a comic's newest page, Next (unusable for pages) couldn't step through the page's remaining panels. Added; the criteria are unchanged.
@@ -31,43 +45,43 @@ On a phone, a comic page's small panels and lettering mean pinching and zooming.
 
 ## Acceptance criteria
 
-Source: S3.n, S4.n and S5.n are the stories' nth criteria; design and docs sections as named.
+Source: the sections of the guides (docs-publishing-comics, docs-reading-comics) that describe each behaviour; the design sections they come from (design-comic-panels, and design-comic-panels-two-up#the-change) are in derived-from, and the stories' criteria (S3.n, S4.n, S5.n) in the guides'.
 
 ### Panels on a page
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | A page stores its panels (`panels`, each `x`, `y`, `width`, `height` in percent of the picture, in reading order) and who set them (`panelsBy`: `site` or `star`; missing means never looked at). A page with `panelsBy: site` and no panels was found to have none; with `star` and none, Star chose to show it whole. The site reads both; a page with no usable panels reads whole. | test: unit "page panels" | S4.3, S5.3; design-comic-panels#how-it-works |
+| AC-1 | A page stores its panels (`panels`, each `x`, `y`, `width`, `height` in percent of the picture, in reading order) and who set them (`panelsBy`: `site` or `star`; missing means never looked at). A page with `panelsBy: site` and no panels was found to have none; with `star` and none, Star chose to show it whole. The site reads both; a page with no usable panels reads whole. | test: unit "page panels" | docs-publishing-comics#panels, docs-reading-comics#read-panel-by-panel |
 
 ### Finding panels (story 4)
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-2 | `findPanels` takes a small copy of a page (pixels, width, height) and cuts it recursively: into rows wherever a light gutter (at least 0.6% of the page's height, at least 97% of its pixels near the page's background) runs right across a piece, then into columns wherever one runs right down it, until no piece splits; outer margins are trimmed. Panels come out in the order of the cuts: top to bottom, and left to right within a row. A tall panel beside two stacked ones is three panels. | test: unit "finding panels" | S4.2; design-comic-panels#how-it-works |
-| AC-3 | No usable panels (none, one covering most of the page, more than 12, or any under 3% of the page) gives an empty list: the page shows whole. A picture that can't be read gives "failed". | test: unit "finding panels" | S4.3 |
-| AC-4 | In the editor, panels are found on each page as it uploads (a few pages at a time), only for pages Star hasn't set (`panelsBy` not `star`), and saved with `panelsBy: site`. The tile says "Finding panels…", then "5 panels", "Shown whole" or "Couldn't look for panels". A replaced picture's panels are found again if they were the site's; Star's are kept, with "The picture changed. Check that your panels still match." | test: unit "editor words"; manual: tutorial-publishing-comics | S4.1, S4.4; design-comic-panels#flow-star, #states-and-errors |
-| AC-5 | **Publish** reads "Finding panels on 3 pages…" and can't be pressed while panels are being found, for at most 20 seconds from the first; then it works again. A page published without its panels says "Panels found after publishing. Publish again to use them." when they're found. | test: unit "publishing waits" | S4.5; design-comic-panels#how-it-works |
-| AC-6 | A chapter with pages never looked at says "12 pages have no panels yet. Find them, then check them before you publish." with **Find panels**, then "Finding panels: 4 of 12 done." while it works. | test: unit "editor words" | S4.1; design-comic-panels#how-it-works |
+| AC-2 | `findPanels` takes a small copy of a page (pixels, width, height) and cuts it recursively: into rows wherever a light gutter (at least 0.6% of the page's height, at least 97% of its pixels near the page's background) runs right across a piece, then into columns wherever one runs right down it, until no piece splits; outer margins are trimmed. Panels come out in the order of the cuts: top to bottom, and left to right within a row. A tall panel beside two stacked ones is three panels. | test: unit "finding panels" | docs-publishing-comics#panels |
+| AC-3 | No usable panels (none, one covering most of the page, more than 12, or any under 3% of the page) gives an empty list: the page shows whole. A picture that can't be read gives "failed". | test: unit "finding panels" | docs-publishing-comics#panels |
+| AC-4 | In the editor, panels are found on each page as it uploads (a few pages at a time), only for pages Star hasn't set (`panelsBy` not `star`), and saved with `panelsBy: site`. The tile says "Finding panels…", then "5 panels", "Shown whole" or "Couldn't look for panels". A replaced picture's panels are found again if they were the site's; Star's are kept, with "The picture changed. Check that your panels still match." | test: unit "editor words"; manual: tutorial-publishing-comics | docs-publishing-comics#panels |
+| AC-5 | **Publish** reads "Finding panels on 3 pages…" and can't be pressed while panels are being found, for at most 20 seconds from the first; then it works again. A page published without its panels says "Panels found after publishing. Publish again to use them." when they're found. | test: unit "publishing waits" | docs-publishing-comics#panels |
+| AC-6 | A chapter with pages never looked at says "12 pages have no panels yet. Find them, then check them before you publish." with **Find panels**, then "Finding panels: 4 of 12 done." while it works. | test: unit "editor words" | docs-publishing-comics#panels |
 
 ### Correcting panels (story 5)
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-7 | The page panel's **Panels** section, under **Two-page spread**, draws the picture with each panel as a numbered box and the design's status line: "5 panels, found by the site. Check that they match your page." (with **They're right**), "5 panels, set by you.", "Finding panels…", "No panels found: this page shows whole. Draw panels on it if it has some.", "Shown whole: panel by panel shows this page as one.", "Couldn't look for panels on this page. Draw them, or leave it whole." | test: unit "editor words" | S5.1; design-comic-panels#what-star-enters |
-| AC-8 | Every change is a step of a pure panel editor: move (dragged or by arrow keys, 1%), resize (handles, or Shift with an arrow key: Right and Down grow, Left and Up shrink), draw (a drag on the picture; a box under 3% of the page isn't kept, with "That box was too small to be a panel."), **Add panel** (a box in the middle), **Remove** (and Delete), **Earlier** and **Later** (and [ and ]), **Set the reading order** (click or Enter on each box; **Finish order** keeps the rest after in their old order; **Cancel** or Escape undoes it), **Show this page whole**, **They're right**, and **Undo** (Ctrl+Z, ⌘Z) back to when the page was opened. Boxes stay inside the picture. Any change or **They're right** sets `panelsBy: star`. **Find panels again** is offered only while `panelsBy` is `site`. **Set the reading order** and **Show this page whole** can't be used with no boxes. | test: unit "panel editor" | S5.2, S5.3, S5.6; design-comic-panels#flow-star, #accessibility |
-| AC-9 | Each box is a button named "Panel 2 of 5" (", selected" when selected), in reading order, and a polite status line says what changed ("Panel 2 moved earlier. Now panel 1 of 5."). | test: unit "panel editor" | S5.6; design-comic-panels#accessibility |
-| AC-10 | Changes are saved like any other edit and go live when the chapter is published; finding panels never changes a page whose `panelsBy` is `star`. | test: unit "editor words" (the rule); manual: tutorial-publishing-comics | S5.5, S4.4 |
+| AC-7 | The page panel's **Panels** section, under **Two-page spread**, draws the picture with each panel as a numbered box and the design's status line: "5 panels, found by the site. Check that they match your page." (with **They're right**), "5 panels, set by you.", "Finding panels…", "No panels found: this page shows whole. Draw panels on it if it has some.", "Shown whole: panel by panel shows this page as one.", "Couldn't look for panels on this page. Draw them, or leave it whole." | test: unit "editor words" | docs-publishing-comics#panels |
+| AC-8 | Every change is a step of a pure panel editor: move (dragged or by arrow keys, 1%), resize (handles, or Shift with an arrow key: Right and Down grow, Left and Up shrink), draw (a drag on the picture; a box under 3% of the page isn't kept, with "That box was too small to be a panel."), **Add panel** (a box in the middle), **Remove** (and Delete), **Earlier** and **Later** (and [ and ]), **Set the reading order** (click or Enter on each box; **Finish order** keeps the rest after in their old order; **Cancel** or Escape undoes it), **Show this page whole**, **They're right**, and **Undo** (Ctrl+Z, ⌘Z) back to when the page was opened. Boxes stay inside the picture. Any change or **They're right** sets `panelsBy: star`. **Find panels again** is offered only while `panelsBy` is `site`. **Set the reading order** and **Show this page whole** can't be used with no boxes. | test: unit "panel editor" | docs-publishing-comics#panels |
+| AC-9 | Each box is a button named "Panel 2 of 5" (", selected" when selected), in reading order, and a polite status line says what changed ("Panel 2 moved earlier. Now panel 1 of 5."). | test: unit "panel editor" | docs-publishing-comics#panels |
+| AC-10 | Changes are saved like any other edit and go live when the chapter is published; finding panels never changes a page whose `panelsBy` is `star`. | test: unit "editor words" (the rule); manual: tutorial-publishing-comics | docs-publishing-comics#panels |
 
 ### Reading panel by panel (story 3)
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-11 | The reader bar has **Panel by panel** (a toggle button, `aria-pressed`), beside **All pages**, on every page of a chapter where at least one page has panels, with one page or two showing; with two pages side by side, turning it on shows one page at a time (amended by comic-reader-panels-two-up). It isn't shown without a script. The choice is remembered in that browser (`localStorage` `kb-panels`). | test: e2e "the button", "remembered" | S3.1; design-comic-panels#flow-a-fan, #states-and-errors; design-comic-panels-two-up#the-change |
-| AC-12 | Panel by panel on, the page area shows the current panel scaled to fit, centred, with a margin of 4% of the page's width in the page area's colour; nothing else of the page shows. The bar reads "… · Page 4 of 12 · panel 2 of 5", or "· whole page" on a page without panels, and keeps two lines on a phone, so the page area and controls don't move. | test: unit "panel frame"; e2e "the panel view" | S3.2; design-comic-panels#the-panel-view-reader, #layout |
-| AC-13 | **Next**, swipes and the arrow keys step to the next panel; after a page's last panel, to the next page at its first panel; **Previous** back, and from a page's first panel to the page before at its last panel. A page without panels is one step. **First**, **Newest**, **All pages** and links open a page at its first panel. The controls' full names say "Next panel" and "Previous panel" when the step is within the page, "Next page" and "Previous page" otherwise. Each step replaces the history entry, with the panel in it, so a refresh keeps the panel and Back leaves the page. While pinch-zoomed, swipes and keys don't step. | test: unit "panel steps"; e2e "stepping", "across pages" | S3.2–S3.5; design-comic-panels#flow-a-fan, #page-addresses |
-| AC-14 | Moving between panels pans and zooms in about 0.3 s, never more than 0.4 s; under reduced motion, at once. A page turn from a last panel plays the page-flip only when the comic has it on. | test: e2e "motion" | S3.6; design-comic-panels#the-panel-view-reader |
-| AC-15 | A screen reader hears the page as now, then "Panel 1 of 5." (or the panel it opens at); each step "Panel 3 of 5."; switching on "Panel by panel. Panel 2 of 5."; switching off "Whole page". | test: unit "announcements"; e2e "announcements" | S3.5; design-comic-panels#accessibility |
-| AC-16 | In a chapter's preview, panel by panel works as for fans, and **Next** carries on to the chapter's next page and stops at its last panel. | test: e2e "in the preview" | S5.4; design-comic-panels#flow-star |
+| AC-11 | The reader bar has **Panel by panel** (a toggle button, `aria-pressed`), beside **All pages**, on every page of a chapter where at least one page has panels, with one page or two showing; with two pages side by side, turning it on shows one page at a time (amended by comic-reader-panels-two-up). It isn't shown without a script. The choice is remembered in that browser (`localStorage` `kb-panels`). | test: e2e "the button", "remembered" | docs-reading-comics#read-panel-by-panel |
+| AC-12 | Panel by panel on, the page area shows the current panel scaled to fit, centred, with a margin of 4% of the page's width in the page area's colour; nothing else of the page shows. The bar reads "… · Page 4 of 12 · panel 2 of 5", or "· whole page" on a page without panels, and keeps two lines on a phone, so the page area and controls don't move. | test: unit "panel frame"; e2e "the panel view" | docs-reading-comics#read-panel-by-panel |
+| AC-13 | **Next**, swipes and the arrow keys step to the next panel; after a page's last panel, to the next page at its first panel; **Previous** back, and from a page's first panel to the page before at its last panel. A page without panels is one step. **First**, **Newest**, **All pages** and links open a page at its first panel. The controls' full names say "Next panel" and "Previous panel" when the step is within the page, "Next page" and "Previous page" otherwise. Each step replaces the history entry, with the panel in it, so a refresh keeps the panel and Back leaves the page. While pinch-zoomed, swipes and keys don't step. | test: unit "panel steps"; e2e "stepping", "across pages" | docs-reading-comics#read-panel-by-panel |
+| AC-14 | Moving between panels pans and zooms in about 0.3 s, never more than 0.4 s; under reduced motion, at once. A page turn from a last panel plays the page-flip only when the comic has it on. | test: e2e "motion" | docs-reading-comics#read-panel-by-panel |
+| AC-15 | A screen reader hears the page as now, then "Panel 1 of 5." (or the panel it opens at); each step "Panel 3 of 5."; switching on "Panel by panel. Panel 2 of 5."; switching off "Whole page". | test: unit "announcements"; e2e "announcements" | docs-reading-comics#read-panel-by-panel |
+| AC-16 | In a chapter's preview, panel by panel works as for fans, and **Next** carries on to the chapter's next page and stops at its last panel. | test: e2e "in the preview" | docs-publishing-comics#panels |
 
 ## Scope
 

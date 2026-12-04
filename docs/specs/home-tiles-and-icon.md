@@ -1,5 +1,17 @@
 ---
+id: spec-home-tiles-and-icon
 status: implemented
+derived-from:
+  - design-home-tiles-and-icon#the-change: e3351fda3203
+  - design-home-tiles-and-icon#for-the-spec-to-check: 00d77fb4739a
+  - design-home-tiles-and-icon#accessibility: 98369bde51d1
+  - design-home-tiles-and-icon#decisions-at-review: 7f4397dccfd6
+  - design-home-tiles-and-icon#where-it-applies: 8b88b4f950e4
+  - requirements-site#REQ-site-4: 5970ab67a115
+  - story-site-home-tiles-and-icon: ae1613c4eab6
+  - docs-site-settings#the-home-page: 84165fe26b5d
+  - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
+  - docs-going-live#in-search-results-and-link-previews: 7e9d447ffd67
 tests-commit: 946ff511a60a8a03d00d5dad3f5d134ec2a14096
 ---
 
@@ -19,27 +31,27 @@ The home page's tile labels sit on a 20% black box. The logo tile is set to yell
 
 ## Acceptance criteria
 
-Source: design-home-tiles-and-icon sections as named.
+Source: story-site-home-tiles-and-icon, as no guide describes the tiles or the icon, and for what stays unchanged (AC-10) the guide sections that describe the rest of the home page and link previews; the design sections the criteria come from (design-home-tiles-and-icon: the change, for the spec to check, accessibility, decisions at review, where it applies) and REQ-site-4 are in derived-from.
 
 ### Home tiles
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | No tile label has a background of its own: each label's box (`.tile-content`) is transparent. The labels keep Nunito 700, white, and their text shadow `2px 2px 4px rgba(0, 0, 0, 0.5)`. | test: e2e "labels" | #the-change, #for-the-spec-to-check |
-| AC-2 | The logo tile's background is #ffbb58. Its picture is `/assets/images/kettlebird-mark.png` with the text alternative "Kettlebird Logo", and the picture's box is at least 12% of the tile's width inside the tile on every side, at 1280 × 800 and at 390 × 844. | test: e2e "logo tile" | #the-change, #accessibility |
-| AC-3 | The logo tile is square, and every tile's position and size in the grid is the same as before, within 1 px, at 1280 × 800 and at 390 × 844, where the logo tile is first. | test: e2e "the grid doesn't move" | #the-change |
-| AC-4 | Under reduced motion, a tile doesn't move on hover. | test: e2e "reduced motion" | #the-change; REQ-site-4 |
+| AC-1 | No tile label has a background of its own: each label's box (`.tile-content`) is transparent. The labels keep Nunito 700, white, and their text shadow `2px 2px 4px rgba(0, 0, 0, 0.5)`. | test: e2e "labels" | story-site-home-tiles-and-icon |
+| AC-2 | The logo tile's background is #ffbb58. Its picture is `/assets/images/kettlebird-mark.png` with the text alternative "Kettlebird Logo", and the picture's box is at least 12% of the tile's width inside the tile on every side, at 1280 × 800 and at 390 × 844. | test: e2e "logo tile" | story-site-home-tiles-and-icon |
+| AC-3 | The logo tile is square, and every tile's position and size in the grid is the same as before, within 1 px, at 1280 × 800 and at 390 × 844, where the logo tile is first. | test: e2e "the grid doesn't move" | story-site-home-tiles-and-icon |
+| AC-4 | Under reduced motion, a tile doesn't move on hover. | test: e2e "reduced motion" | story-site-home-tiles-and-icon |
 
 ### The site's icon
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-5 | Every page's `<head>` names `/favicon.ico`, PNG icons at 16, 32 and 48 (`/favicon-16.png`, `/favicon-32.png`, `/favicon-48.png`, each with its `sizes`), `/apple-touch-icon.png` and `/site.webmanifest`, and no `theme-color`. | test: e2e "the head" | #the-change, #decisions-at-review |
-| AC-6 | Each icon is served, square and its stated size: the PNGs at 16, 32, 48, 180, 192 and 512, the maskable 512, and `favicon.ico` holding 16, 32 and 48. Each has #ffbb58 at its four corners; the 48 and smaller have #ffbb58 along every edge. | test: unit "the icon files"; e2e "the head" | #the-change, #for-the-spec-to-check |
-| AC-7 | The 48 px and smaller icons are the bird alone: where the mark has its K and B, they show only #ffbb58. The 180 px and larger show the K and B. The maskable icon has only #ffbb58 outside its central circle of 40% of its width in radius, the safe zone Android keeps. | test: unit "the icon files" | #the-change |
-| AC-8 | The manifest has `name` "Kettlebird Creations", `short_name` "Kettlebird", `start_url` "/", `display` "browser", `background_color` "#ffbb58", and the 192, 512 and maskable 512 icons, the last with `purpose` "maskable". | test: unit "the manifest" | #the-change |
-| AC-9 | The mark files are the logo lifted off its square, not redrawn: `kettlebird-mark.png` is transparent where `kblogo.png` shows #ffbb58, and opaque where it shows the bird, the eye and the letters; `kettlebird-bird.png` is the same without K and B. | test: unit "the mark" | #the-change |
-| AC-10 | Link previews, and everything else on the home page, are unchanged. | manual: review that the existing tests pass unchanged (sharing, preview, reflow, site settings) | #where-it-applies |
+| AC-5 | Every page's `<head>` names `/favicon.ico`, PNG icons at 16, 32 and 48 (`/favicon-16.png`, `/favicon-32.png`, `/favicon-48.png`, each with its `sizes`), `/apple-touch-icon.png` and `/site.webmanifest`, and no `theme-color`. | test: e2e "the head" | story-site-home-tiles-and-icon |
+| AC-6 | Each icon is served, square and its stated size: the PNGs at 16, 32, 48, 180, 192 and 512, the maskable 512, and `favicon.ico` holding 16, 32 and 48. Each has #ffbb58 at its four corners; the 48 and smaller have #ffbb58 along every edge. | test: unit "the icon files"; e2e "the head" | story-site-home-tiles-and-icon |
+| AC-7 | The 48 px and smaller icons are the bird alone: where the mark has its K and B, they show only #ffbb58. The 180 px and larger show the K and B. The maskable icon has only #ffbb58 outside its central circle of 40% of its width in radius, the safe zone Android keeps. | test: unit "the icon files" | story-site-home-tiles-and-icon |
+| AC-8 | The manifest has `name` "Kettlebird Creations", `short_name` "Kettlebird", `start_url` "/", `display` "browser", `background_color` "#ffbb58", and the 192, 512 and maskable 512 icons, the last with `purpose` "maskable". | test: unit "the manifest" | story-site-home-tiles-and-icon |
+| AC-9 | The mark files are the logo lifted off its square, not redrawn: `kettlebird-mark.png` is transparent where `kblogo.png` shows #ffbb58, and opaque where it shows the bird, the eye and the letters; `kettlebird-bird.png` is the same without K and B. | test: unit "the mark" | story-site-home-tiles-and-icon |
+| AC-10 | Link previews, and everything else on the home page, are unchanged. | manual: review that the existing tests pass unchanged (sharing, preview, reflow, site settings) | docs-site-settings#the-home-page, docs-site-settings#your-contact-email-and-social-links, docs-going-live#in-search-results-and-link-previews |
 
 ## Scope
 

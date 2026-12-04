@@ -1,5 +1,19 @@
 ---
+id: spec-comic-publish-pages
 status: implemented
+derived-from:
+  - design-comic-publish-pages#ordering-and-addresses: 55da5e9ce800
+  - design-comic-publish-pages#states-and-errors: 0ad24a67e181
+  - design-comic-publish-pages#flow: 954976ba8278
+  - design-comic-publish-pages#layout: 58d31779eb77
+  - docs-publishing-comics#add-pages: 0114dfedb96c
+  - docs-publishing-comics#if-something-goes-wrong: c00d73719809
+  - docs-publishing-comics#describe-each-page: 788001cac137
+  - docs-publishing-comics#if-links-will-change: 9488ad00a0a3
+  - docs-publishing-comics#publish: 0fb6028735a2
+  - docs-publishing-comics#add-a-chapter: 6b9730bd5db8
+  - docs-publishing-comics#start-a-new-comic: 9745edae4ffc
+  - docs-publishing-comics#remove-a-comic: 7ccc4082f01b
 tests-commit:
   - 7888cf0320d6d947ba5643c6d0afb923c8ea2a3a
   - 3f6d28337bfd44d659fabbc12551e9f483a13328
@@ -21,25 +35,25 @@ Star has no way to add a comic chapter's pages in bulk, in order, with alt text,
 
 ## Acceptance criteria
 
-Source: S5.n is the story's nth criterion; design and docs sections as named.
+Source: the sections of Star's guide (docs-publishing-comics) that describe each behaviour; the design sections they come from (design-comic-publish-pages: flow, layout, ordering and addresses, states and errors) are in derived-from, and the story's criteria (S5.n) in the guide's. Criteria checked only by hand or by a command keep their earlier source.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | Files are ordered by name with numbers compared as numbers (`page-2` before `page-10`), case-insensitively. | test: unit "natural file order" | S5.2; design-comic-publish-pages#ordering-and-addresses |
-| AC-2 | Choosing files with **Upload pages**, or dropping them on the page grid, uploads them as pages appended after existing pages in file-name order. | test: unit "append uploads in order"; manual: tutorial step in the Studio | S5.2; docs-publishing-comics#add-pages |
-| AC-3 | PNG, JPEG, TIFF, WebP, and GIF files upload; any other file (PSD, PDF, text) becomes a page tile saying "This isn't an image file" with **Remove**, and is never uploaded. | test: unit "accepted file types" | S5.3; docs-publishing-comics#if-something-goes-wrong |
-| AC-4 | An upload that fails leaves its tile saying "Didn't upload" with **Try again**, which retries only that file. | test: unit "upload queue states"; manual | design-comic-publish-pages#states-and-errors |
-| AC-5 | While any upload is in progress, the **Publish** action is disabled and labelled "Uploading N of M…"; leaving the page asks the browser's leave prompt. | test: unit "publish label while uploading"; manual | design-comic-publish-pages#flow |
-| AC-6 | The **Pages** header shows "N pages need alt text" (or "1 page needs alt text") when any page has empty alt text, and nothing when none do. | test: unit "alt text count and wording" | S5.4; design-comic-publish-pages#layout |
-| AC-7 | When published pages would move, be removed, or have a page inserted before them, or a published chapter's number changes, **Publish** first shows "Some page links will change" with the design's wording, naming the first affected page and the chapter, with **Publish anyway** and **Cancel**. Appending pages or adding a chapter shows no warning. | test: unit "link changes between published and draft" | S5.6, S5.7; design-comic-publish-pages#ordering-and-addresses |
-| AC-8 | When pages lack alt text, **Publish** first shows the reminder (alone as "Some pages have no alt text", or as a line in the link-change dialog); **Publish anyway** publishes. | test: unit "publish dialog content" | S5.4; design-comic-publish-pages#flow (mock-ups 4 and 10) |
-| AC-9 | Two chapters of the same series can't share a number: publishing is blocked with "Chapter 2 already exists in this series. Choose another number." | test: unit "duplicate chapter numbers" | design-comic-publish-pages#states-and-errors |
-| AC-10 | A series without a web address can't be published, with "Add a web address so readers can find this comic." | test: unit "schema messages" | design-comic-publish-pages#states-and-errors |
-| AC-11 | A series shows its chapters in number order, each "Chapter N: Title · P pages · On the site / Not published yet", with **Add chapter**, which opens a new chapter for that series with the next number filled in. | test: unit "chapter rows and next number"; manual | S5.1; design-comic-publish-pages#layout |
+| AC-1 | Files are ordered by name with numbers compared as numbers (`page-2` before `page-10`), case-insensitively. | test: unit "natural file order" | docs-publishing-comics#add-pages |
+| AC-2 | Choosing files with **Upload pages**, or dropping them on the page grid, uploads them as pages appended after existing pages in file-name order. | test: unit "append uploads in order"; manual: tutorial step in the Studio | docs-publishing-comics#add-pages |
+| AC-3 | PNG, JPEG, TIFF, WebP, and GIF files upload; any other file (PSD, PDF, text) becomes a page tile saying "This isn't an image file" with **Remove**, and is never uploaded. | test: unit "accepted file types" | docs-publishing-comics#add-pages, docs-publishing-comics#if-something-goes-wrong |
+| AC-4 | An upload that fails leaves its tile saying "Didn't upload" with **Try again**, which retries only that file. | test: unit "upload queue states"; manual | docs-publishing-comics#if-something-goes-wrong |
+| AC-5 | While any upload is in progress, the **Publish** action is disabled and labelled "Uploading N of M…"; leaving the page asks the browser's leave prompt. | test: unit "publish label while uploading"; manual | docs-publishing-comics#add-pages |
+| AC-6 | The **Pages** header shows "N pages need alt text" (or "1 page needs alt text") when any page has empty alt text, and nothing when none do. | test: unit "alt text count and wording" | docs-publishing-comics#describe-each-page |
+| AC-7 | When published pages would move, be removed, or have a page inserted before them, or a published chapter's number changes, **Publish** first shows "Some page links will change" with the design's wording, naming the first affected page and the chapter, with **Publish anyway** and **Cancel**. Appending pages or adding a chapter shows no warning. | test: unit "link changes between published and draft" | docs-publishing-comics#if-links-will-change |
+| AC-8 | When pages lack alt text, **Publish** first shows the reminder (alone as "Some pages have no alt text", or as a line in the link-change dialog); **Publish anyway** publishes. | test: unit "publish dialog content" | docs-publishing-comics#publish, docs-publishing-comics#if-links-will-change |
+| AC-9 | Two chapters of the same series can't share a number: publishing is blocked with "Chapter 2 already exists in this series. Choose another number." | test: unit "duplicate chapter numbers" | docs-publishing-comics#if-something-goes-wrong |
+| AC-10 | A series without a web address can't be published, with "Add a web address so readers can find this comic." | test: unit "schema messages" | docs-publishing-comics#if-something-goes-wrong |
+| AC-11 | A series shows its chapters in number order, each "Chapter N: Title · P pages · On the site / Not published yet", with **Add chapter**, which opens a new chapter for that series with the next number filled in. | test: unit "chapter rows and next number"; manual | docs-publishing-comics#add-a-chapter |
 | AC-12 | In an open page, **Previous page** and **Next page** move to the neighbouring page without closing the panel. | manual: tutorial step in the Studio | design-comic-publish-pages#layout |
-| AC-13 | Published pages and chapters appear in the reader, in Star's order, after the site's next build. | test: e2e (existing reader tests over fixtures that mirror the CMS shape); command: build | S5.5 |
-| AC-15 | Publishing the first chapter of a series that isn't on the site yet publishes the series too, after a dialog saying so ("Kettle Tales isn't on the site yet, so publishing this chapter publishes it too.", **Publish both**), or as a line in the other dialogs. A series without a web address blocks it with the AC-10 message. | test: unit "publishing a new series with its chapter"; manual | design-comic-publish-pages#flow (step 9); docs-publishing-comics#start-a-new-comic |
-| AC-16 | Deleting a series deletes its chapters too, published and draft, then the series with the editor's own delete (so its open tabs close), after a dialog naming how many go ("Delete Kettle Tales and its 3 chapters?", **Delete comic and chapters**; "Delete Kettle Tales?", **Delete**, when it has none). | test: unit "deleting a series with its chapters"; manual | docs-publishing-comics#remove-a-comic (lead, 2026-11-02, after the manual pass) |
+| AC-13 | Published pages and chapters appear in the reader, in Star's order, after the site's next build. | test: e2e (existing reader tests over fixtures that mirror the CMS shape); command: build | docs-publishing-comics#publish |
+| AC-15 | Publishing the first chapter of a series that isn't on the site yet publishes the series too, after a dialog saying so ("Kettle Tales isn't on the site yet, so publishing this chapter publishes it too.", **Publish both**), or as a line in the other dialogs. A series without a web address blocks it with the AC-10 message. | test: unit "publishing a new series with its chapter"; manual | docs-publishing-comics#start-a-new-comic, docs-publishing-comics#publish |
+| AC-16 | Deleting a series deletes its chapters too, published and draft, then the series with the editor's own delete (so its open tabs close), after a dialog naming how many go ("Delete Kettle Tales and its 3 chapters?", **Delete comic and chapters**; "Delete Kettle Tales?", **Delete**, when it has none). | test: unit "deleting a series with its chapters"; manual | docs-publishing-comics#remove-a-comic |
 | AC-14 | A Studio tutorial (`runner: manual`) walks Star's guide end to end in the real editor, and the Studio builds. | command: `npm run build` in `sanity-studio/`; manual: the tutorial | process stage 12 |
 
 ## Scope

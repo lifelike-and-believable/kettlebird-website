@@ -1,5 +1,22 @@
 ---
+id: spec-comic-reader-start-and-turn
 status: implemented
+derived-from:
+  - design-comic-start-reading#page-addresses: 108059c3ef86
+  - design-comic-start-reading#layout: b2ee001b16a0
+  - design-comic-start-reading#accessibility: 81d3d182cdcd
+  - design-comic-start-reading#states-and-errors: 1a21fa22479e
+  - design-comic-start-reading#what-star-enters: d3049bb16424
+  - design-comic-turn-pages#states-and-errors: d45ab0902ca3
+  - docs-reading-comics#start-a-comic: 5469a681fb3f
+  - docs-reading-comics#turn-pages: 1c80f1da7829
+  - docs-reading-comics#when-you-reach-the-end: 13d6837fff63
+  - docs-reading-comics#share-a-page: 91c51c01056e
+  - docs-reading-comics#using-a-screen-reader-or-a-keyboard: 75dcab8ec343
+  - docs-reading-comics#if-something-doesnt-look-right: 167766a0e165
+  - story-comic-reader-start-reading: f51774d257cd
+  - story-comic-reader-turn-pages: 8d3e174e5578
+  - story-comic-reader-assistive-technology: 1db666e12004
 tests-commit:
   - 4e70ad5d411bb3d576ec41284cc64269aadc964d
 unlocks:
@@ -26,26 +43,26 @@ Fans can't read Star's comics on the site: every series card links to a page tha
 
 ## Acceptance criteria
 
-Source names the story criterion (S1 = start-reading, S2 = turn-pages, by bullet number) and the design or user documentation section it comes from.
+Source: the sections of the fans' guide (docs-reading-comics) that describe each behaviour, or the story it serves where no guide does; the design sections they come from (design-comic-start-reading, design-comic-turn-pages) and the start-reading and turn-pages stories are in derived-from. AC-17 and AC-18 keep their sources.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | Every series card on `/comics` links to that series' page at `/comics/<series>`, which exists; series without a web address get no link. | test: e2e "series cards open series pages" | S1.1; design-comic-start-reading#page-addresses |
-| AC-2 | The series page shows the title (main heading), cover, status and type tags read as "Status: Ongoing" and "Type: Original", and the description. | test: e2e "series page shows details" | S1.2; design-comic-start-reading#layout, #accessibility |
-| AC-3 | The series page lists chapters with pages in number order as "Chapter N: Title" (or "Chapter N" untitled; title alone for chapter 0), each with its page count, each a link to its first page. Chapters with no pages are not shown. | test: unit "chapter labels and visible chapters"; e2e "chapter list" | S1.3, S1.5; design-comic-start-reading#states-and-errors |
-| AC-4 | **Start reading** opens the first page of the first chapter that has pages. | test: e2e "start reading" | S1.4; docs-reading-comics#start-a-comic |
-| AC-5 | A series that is a single untitled chapter shows **Start reading** and no chapter list. | test: unit "hidden chapters"; e2e "one-shot series" | S1.6; design-comic-start-reading#what-star-enters |
-| AC-6 | A series with no pages shows "Pages coming soon." and no **Start reading**. | test: e2e "series without pages" | S1.7; design-comic-start-reading#states-and-errors |
-| AC-7 | Each page is built at `/comics/<series>/<chapter number>/<page number>` and shows the page image with its alt text (or "Chapter N, page M" when it has none), and a location line as the page's main heading: "Chapter 2: The Long Road · Page 1 of 24", or "Page 1 of 12" for a one-shot. | test: unit "page addresses and location lines"; e2e "reader page" | S1.8; design-comic-start-reading#page-addresses, #layout |
-| AC-8 | The browser tab title is "Chapter 2, page 1 · <series> · Kettlebird Creations" (or "Page 1 · ..." for a one-shot). | test: e2e "reader page" | design-comic-start-reading#accessibility |
-| AC-9 | **Previous page** and **Next page** are links to the adjacent pages, crossing chapter boundaries in both directions and skipping chapters with no pages. The first page has no **Previous page**. | test: unit "neighbours across chapters"; e2e "turn pages with links" | S2.1, S2.2, S2.5, S2.6; design-comic-turn-pages#states-and-errors |
-| AC-10 | On the last page, **Next page** is replaced by **You're all caught up!** with the status line ("New pages are on the way.", "This comic is on a break.", "That's the end of the story.") and **Back to series**; **Previous page** stays. | test: unit "end notes"; e2e "last page" | S2.7; docs-reading-comics#when-you-reach-the-end |
-| AC-11 | The right and left arrow keys follow **Next page** and **Previous page**, except with a modifier key held, in a text field, or while zoomed in. | test: e2e "arrow keys" | S2.4; design-comic-turn-pages#states-and-errors |
-| AC-12 | A horizontal swipe left or right on a touch screen follows **Next page** or **Previous page**; mostly vertical swipes do not. | test: e2e "swipe" | S2.3; design-comic-turn-pages#states-and-errors |
-| AC-13 | Every reader page has **Back to series**, and the page image reserves its space with the "Loading page… If it doesn't appear, try refreshing." message behind it. | test: e2e "reader page" | S1.8; docs-reading-comics#if-something-doesnt-look-right |
-| AC-14 | An unknown series, chapter, or page address shows **Page not found** with a link to **Comics**. | test: e2e "not found" | design-comic-start-reading#states-and-errors; docs-reading-comics#if-something-doesnt-look-right |
-| AC-15 | On a 360 by 640 screen, **Start reading** is visible on the series page without scrolling. | test: e2e "phone layout" | design-comic-start-reading#layout |
-| AC-16 | The series page and a reader page have no serious or critical axe issues, and every link and button is reachable with Tab. | test: e2e "accessibility" | S1.9; design-comic-start-reading#accessibility |
+| AC-1 | Every series card on `/comics` links to that series' page at `/comics/<series>`, which exists; series without a web address get no link. | test: e2e "series cards open series pages" | docs-reading-comics#start-a-comic |
+| AC-2 | The series page shows the title (main heading), cover, status and type tags read as "Status: Ongoing" and "Type: Original", and the description. | test: e2e "series page shows details" | docs-reading-comics#start-a-comic |
+| AC-3 | The series page lists chapters with pages in number order as "Chapter N: Title" (or "Chapter N" untitled; title alone for chapter 0), each with its page count, each a link to its first page. Chapters with no pages are not shown. | test: unit "chapter labels and visible chapters"; e2e "chapter list" | docs-reading-comics#start-a-comic |
+| AC-4 | **Start reading** opens the first page of the first chapter that has pages. | test: e2e "start reading" | docs-reading-comics#start-a-comic |
+| AC-5 | A series that is a single untitled chapter shows **Start reading** and no chapter list. | test: unit "hidden chapters"; e2e "one-shot series" | docs-reading-comics#start-a-comic |
+| AC-6 | A series with no pages shows "Pages coming soon." and no **Start reading**. | test: e2e "series without pages" | docs-reading-comics#start-a-comic |
+| AC-7 | Each page is built at `/comics/<series>/<chapter number>/<page number>` and shows the page image with its alt text (or "Chapter N, page M" when it has none), and a location line as the page's main heading: "Chapter 2: The Long Road · Page 1 of 24", or "Page 1 of 12" for a one-shot. | test: unit "page addresses and location lines"; e2e "reader page" | docs-reading-comics#turn-pages, docs-reading-comics#share-a-page |
+| AC-8 | The browser tab title is "Chapter 2, page 1 · <series> · Kettlebird Creations" (or "Page 1 · ..." for a one-shot). | test: e2e "reader page" | story-comic-reader-start-reading |
+| AC-9 | **Previous page** and **Next page** are links to the adjacent pages, crossing chapter boundaries in both directions and skipping chapters with no pages. The first page has no **Previous page**. | test: unit "neighbours across chapters"; e2e "turn pages with links" | docs-reading-comics#turn-pages |
+| AC-10 | On the last page, **Next page** is replaced by **You're all caught up!** with the status line ("New pages are on the way.", "This comic is on a break.", "That's the end of the story.") and **Back to series**; **Previous page** stays. | test: unit "end notes"; e2e "last page" | docs-reading-comics#when-you-reach-the-end |
+| AC-11 | The right and left arrow keys follow **Next page** and **Previous page**, except with a modifier key held, in a text field, or while zoomed in. | test: e2e "arrow keys" | docs-reading-comics#turn-pages |
+| AC-12 | A horizontal swipe left or right on a touch screen follows **Next page** or **Previous page**; mostly vertical swipes do not. | test: e2e "swipe" | docs-reading-comics#turn-pages |
+| AC-13 | Every reader page has **Back to series**, and the page image reserves its space with the "Loading page… If it doesn't appear, try refreshing." message behind it. | test: e2e "reader page" | docs-reading-comics#turn-pages, docs-reading-comics#if-something-doesnt-look-right |
+| AC-14 | An unknown series, chapter, or page address shows **Page not found** with a link to **Comics**. | test: e2e "not found" | docs-reading-comics#if-something-doesnt-look-right |
+| AC-15 | On a 360 by 640 screen, **Start reading** is visible on the series page without scrolling. | test: e2e "phone layout" | story-comic-reader-start-reading |
+| AC-16 | The series page and a reader page have no serious or critical axe issues, and every link and button is reachable with Tab. | test: e2e "accessibility" | docs-reading-comics#using-a-screen-reader-or-a-keyboard, story-comic-reader-assistive-technology |
 | AC-17 | The editor has a Chapter type (series, number, optional title, pages with alt text and panel regions); a series' web address is required. | command: `npm run check` in `sanity-studio/` (schema compiles); review of the schema files | design-comic-start-reading#what-star-enters |
 | AC-18 | A runnable tutorial walks a fan from **Comics** to the second chapter. | command: `node .rfr/checks/tutorial-run.mjs . --base-url <preview>` | process stage 12 |
 
