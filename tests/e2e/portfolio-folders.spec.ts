@@ -121,12 +121,14 @@ test('portfolio-folders#AC-8 AC-9 AC-10 subfolders', async ({ page }) => {
   const open = region(page, 'Past Clients: Book covers');
   // Preview never moves focus (content-editing-preview); the component tests check focus on the page.
   await expect(open.getByRole('button', { name: 'View Harbour Cover' })).toBeVisible();
-  await expect(open.getByRole('link', { name: 'Index: back to Past Clients' })).toBeVisible();
+  await expect(open.getByRole('link', { name: 'Back to Past Clients' })).toBeVisible();
+  await expect(open.locator('.folder-label')).toHaveText('Book covers');
+  await expect(open.getByRole('link', { name: 'Back to Past Clients' })).toHaveText('Past Clients');
   await expect(page.getByRole('status').filter({ hasText: 'Past Clients: Book covers, 2 pieces.' })).toHaveCount(1);
   await expect(region(page, 'Original Work')).toBeVisible();
-  await open.getByRole('link', { name: 'Index: back to Past Clients' }).click();
+  await open.getByRole('link', { name: 'Back to Past Clients' }).click();
   await expect(region(page, 'Past Clients').getByRole('link', { name: 'Book covers, 2 pieces' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /^Index/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /^Back to/ })).toHaveCount(0);
 });
 
 test('portfolio-folders#AC-12 addresses', async ({ page }) => {
@@ -161,7 +163,7 @@ for (const width of [320, 390, 1280]) {
       const results = await new AxeBuilder({ page }).analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(serious.map((v) => `${v.id}: ${v.help}`), at).toEqual([]);
-      if (at === 'open') await page.getByRole('link', { name: 'Index: back to Past Clients' }).click();
+      if (at === 'open') await page.getByRole('link', { name: 'Back to Past Clients' }).click();
     }
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

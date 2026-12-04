@@ -99,7 +99,7 @@ export const FIELDS: Record<ItemType, Record<string, FieldText>> = {
   portfolioSubfolder: {
     name: {
       label: 'Name',
-      help: 'Shown under its thumbnail, and on the section\'s tab after the section\'s name when it\'s open ("Fan Work: Murderbot").',
+      help: "Shown under its thumbnail, and on the section's tab when it's open, with the section's name on the pink tab beside it.",
       missing: 'a name',
     },
     slug: { label: 'Web address', help: 'Made from the name. Leave it as it is once people may have shared links to it.', missing: 'a web address' },

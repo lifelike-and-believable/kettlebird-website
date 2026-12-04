@@ -2,8 +2,8 @@
 id: design-portfolio-order
 status: approved
 derived-from:
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 52eada92efe7
-  - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: 9b3c6d5405c2
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 0ac3ab7cd169
+  - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: ef46f6f9e121
   - persona-artist#goals: f3044c738f84
   - persona-fan#goals: 2b047e4cae5d
 ---

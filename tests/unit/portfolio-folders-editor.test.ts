@@ -31,7 +31,7 @@ describe('portfolio-folders#AC-18 AC-19 subfolder type', () => {
     expect(Object.keys(FIELDS.portfolioSubfolder)).toEqual(['name', 'slug', 'section', 'gridSize', 'order']);
     expect(fieldText('portfolioSubfolder', 'name')).toEqual({
       title: 'Name (required)',
-      description: "Shown under its thumbnail, and on the section's tab after the section's name when it's open (\"Fan Work: Murderbot\").",
+      description: "Shown under its thumbnail, and on the section's tab when it's open, with the section's name on the pink tab beside it.",
     });
     expect(fieldText('portfolioSubfolder', 'slug')).toEqual({
       title: 'Web address (required)',
@@ -158,10 +158,11 @@ describe('portfolio-folders#AC-25 documents', () => {
     expect(guide).toContain("Pieces show whole; in a subfolder's grid they're cropped square.");
     expect(guide).toMatch(/publish the subfolder/i);
   });
-  it("the fans' guide has no filter and explains INDEX", () => {
+  it("the fans' guide has no filter and explains the back tab", () => {
     const guide = read('docs/user/viewing-artwork.md');
     expect(guide).not.toMatch(/choose it in the Index at the top/);
-    expect(guide).toMatch(/\*\*INDEX\*\*/);
+    expect(guide).not.toMatch(/INDEX/);
+    expect(guide).toMatch(/pink tab beside it, with the folder's name/);
     expect(guide).toMatch(/Back/);
   });
   it('the arrows design, requirements and style guide follow', () => {

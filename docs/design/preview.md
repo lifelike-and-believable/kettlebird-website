@@ -6,7 +6,7 @@ derived-from:
   - design-cms#decision: 889c200357ba
   - design-organised-editor: b6c698ee62eb
   - design-comic-publish-pages: 9225936f631c
-  - design-site-settings: 156335124dd1
+  - design-site-settings: 7dcee340872e
   - design-know-when-live: b7f62b452b90
   - design-sign-in: e414f49976a1
   - persona-fan#goals: 2b047e4cae5d
