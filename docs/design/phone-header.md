@@ -2,6 +2,7 @@
 id: design-phone-header
 status: approved
 derived-from:
+  - story-site-shorter-header: 42b29fe4ab9f
   - requirements-site#REQ-site-1: 2952fc870a66
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65

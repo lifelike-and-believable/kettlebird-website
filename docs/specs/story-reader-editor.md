@@ -1,5 +1,27 @@
 ---
+id: spec-story-reader-editor
 status: implemented
+derived-from:
+  - design-story-reader#what-star-enters: cb3b54ba7c25
+  - design-story-reader#states-and-errors: 0d1c96946295
+  - design-story-reader#how-it-works: d58d5d9e1b0f
+  - design-story-reader#for-the-spec-to-check: 6928de4134c5
+  - design-story-reader#flow-star: 8f4a733f5f05
+  - design-story-reader#page-addresses: 48844af57712
+  - design-help-links: 333e2d238e6a
+  - design-know-when-live: b7f62b452b90
+  - epic-story-reader: 1ab1f61cff0e
+  - docs-publishing-stories#start-a-new-story: 495b769709a1
+  - docs-editing-your-site#writing: a6f57c8e1c61
+  - docs-publishing-stories#if-something-goes-wrong: 2c502f5e8c41
+  - docs-publishing-stories#upload-the-text: 316554d06769
+  - docs-publishing-stories#scene-breaks: 35ee55c96f0c
+  - docs-publishing-stories#add-a-chapter-to-a-story: 656607209cf4
+  - docs-publishing-stories#if-links-will-change: 167f874b9e6e
+  - docs-publishing-stories#remove-a-story: ded2e4a3e306
+  - docs-publishing-stories#check-it-then-publish: 5cc9188892d4
+  - docs-going-live#after-you-publish: e371c330f270
+  - story-story-reader-put-a-story-on-the-site: 049a7f7ffdc7
 tests-commit:
   - fddddd6a76bef363cee0016b8771dd8776b68158
 unlocks:
@@ -26,24 +48,24 @@ Star can't put a story's text on the site: the story item has no text field Star
 
 ## Acceptance criteria
 
-Source: S3.n is the story's nth criterion; design and docs sections as named.
+Source: the sections of Star's guides (docs-publishing-stories, docs-editing-your-site) that describe each behaviour, or the story it serves (story-story-reader-put-a-story-on-the-site, S3) where the guides don't cover it; the design sections they come from (design-story-reader, design-help-links, design-know-when-live, as named before) and epic-story-reader are in derived-from.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | A story's form has, in this order, with the design's labels and help text: **Title**, **Web address**, **Short description**, **Cover**, **Genres**, **Rating**, **Content notes**, **Status**, **Text**, **Chapters**, **Date posted**, **Link to read it**. Nothing is hidden any more; the stored `slug` and `content` fields become **Web address** and **Text**, keeping anything already in them. | test: unit "story fields" | design-story-reader#what-star-enters |
-| AC-2 | **Rating** offers General, Teen, Mature, Explicit and Not rated (stored `general`, `teen`, `mature`, `explicit`, `notRated`); **Status** offers In progress and Complete (`inProgress`, `complete`). A story with text or chapters can't be published without a web address ("Add a web address so readers can find this story.") or a rating ("Choose a rating, or Not rated."); the box at the top lists what to add, as for other items. | test: unit "story checks" | design-story-reader#what-star-enters, #states-and-errors |
-| AC-3 | **Text** (on a story and on a chapter) allows only normal paragraphs with **Italic** and **Bold**, and a **Scene break** block, shown in the editor as a "Scene break" bar. The toolbar offers those three and nothing else. | test: unit "text schema"; manual (tutorial) | S3.1; design-story-reader#what-star-enters |
-| AC-4 | Pasting into **Text** keeps paragraphs, italics and bold, and makes a scene break from a horizontal line, a line with only symbols on it (three or more of `*`, `~`, `-`, `#`, `=`, `•`, `·` and spaces, or a single `~`, `#` or `⁂`), or a run of two or more empty lines; a single empty line is dropped; headings and tables become plain paragraphs; pictures are dropped. Checked with Google Docs and Word clipboard HTML. | test: unit "paste" | S3.1; design-story-reader#how-it-works, #for-the-spec-to-check |
-| AC-5 | Typing a symbol-only line and pressing Enter turns it into a scene break. | manual (tutorial) | design-story-reader#how-it-works |
-| AC-6 | A story's **Chapters** lists its chapters in number order, each "Chapter 2: Over the Ridge · On the site" or "· Not published yet", and **Add chapter**, which opens a chapter beside the story with the next number filled in, as comic chapters do. A chapter has **Chapter** (a whole number, unique in its story: "Chapter 2 already exists in this story. Choose another number."), **Title**, **Text** (required: "Add the chapter's text.") and **Date posted** (filled in when first published, if empty). The pane is titled "The Long Road · Chapter 2: Over the Ridge". | test: unit "chapters"; manual | S3.2; design-story-reader#flow-star, #what-star-enters |
-| AC-7 | **Add chapter** on a story that has **Text** and no chapters opens Chapter 1 with that text in it, and empties the story's **Text**; the chapter shows "Your story's text is now in Chapter 1." until it's published. | test: unit "one-shot to chapters"; manual | design-story-reader#how-it-works, #states-and-errors |
-| AC-8 | On a story with chapters, **Text** is replaced by "This story has chapters, so its text is in them. To make it a one-shot again, move the text back and remove the chapters." | test: unit "story checks"; manual | design-story-reader#states-and-errors |
-| AC-9 | Publishing a chapter whose published number changed, or a story whose published web address changed, first shows the comics' shared-link warning, worded for stories. A new story is published with its first chapter, as a series is. | test: unit "link warnings"; manual | design-story-reader#page-addresses, #flow-star |
-| AC-10 | Deleting a story with chapters asks "Delete The Long Road and its 3 chapters?", with **Delete** and Cancel, then deletes the chapters and the story. | test: unit "delete"; manual | design-story-reader#flow-star |
-| AC-11 | A story's help link is "Help: Start a new story" (`/help/publishing-stories#start-a-new-story`), a chapter's "Help: Add a chapter to a story" (`#add-a-chapter-to-a-story`). A chapter has the help link without **Preview** (its preview comes with the reader spec). | test: unit "item help" | design-story-reader#flow-star; design-help-links |
-| AC-12 | Publishing a chapter shows the publish note and the live status, like other items; **View on site** opens the Writing page until story pages exist. | test: unit "live status" | design-story-reader#flow-star; design-know-when-live |
-| AC-13 | The public site is unchanged: the Writing page, news and every other page render as now, and no draft or story text reaches the built site. | test: e2e (existing suites); command: `node scripts/check-no-drafts.mjs` | epic-story-reader |
-| AC-14 | A manual tutorial (`docs/tutorials/publishing-stories.md`, `runner: manual`) walks through a one-shot pasted from Google Docs, a story in chapters, splitting a one-shot, and deleting a test story. | manual: the lead or Star | docs-publishing-stories |
+| AC-1 | A story's form has, in this order, with the design's labels and help text: **Title**, **Web address**, **Short description**, **Cover**, **Genres**, **Rating**, **Content notes**, **Status**, **Text**, **Chapters**, **Date posted**, **Link to read it**. Nothing is hidden any more; the stored `slug` and `content` fields become **Web address** and **Text**, keeping anything already in them. | test: unit "story fields" | docs-publishing-stories#start-a-new-story, docs-editing-your-site#writing |
+| AC-2 | **Rating** offers General, Teen, Mature, Explicit and Not rated (stored `general`, `teen`, `mature`, `explicit`, `notRated`); **Status** offers In progress and Complete (`inProgress`, `complete`). A story with text or chapters can't be published without a web address ("Add a web address so readers can find this story.") or a rating ("Choose a rating, or Not rated."); the box at the top lists what to add, as for other items. | test: unit "story checks" | docs-publishing-stories#start-a-new-story, docs-publishing-stories#if-something-goes-wrong |
+| AC-3 | **Text** (on a story and on a chapter) allows only normal paragraphs with **Italic** and **Bold**, and a **Scene break** block, shown in the editor as a "Scene break" bar. The toolbar offers those three and nothing else. | test: unit "text schema"; manual (tutorial) | docs-publishing-stories#upload-the-text, docs-publishing-stories#scene-breaks |
+| AC-4 | Pasting into **Text** keeps paragraphs, italics and bold, and makes a scene break from a horizontal line, a line with only symbols on it (three or more of `*`, `~`, `-`, `#`, `=`, `•`, `·` and spaces, or a single `~`, `#` or `⁂`), or a run of two or more empty lines; a single empty line is dropped; headings and tables become plain paragraphs; pictures are dropped. Checked with Google Docs and Word clipboard HTML. | test: unit "paste" | docs-publishing-stories#upload-the-text, docs-publishing-stories#scene-breaks |
+| AC-5 | Typing a symbol-only line and pressing Enter turns it into a scene break. | manual (tutorial) | docs-publishing-stories#scene-breaks |
+| AC-6 | A story's **Chapters** lists its chapters in number order, each "Chapter 2: Over the Ridge · On the site" or "· Not published yet", and **Add chapter**, which opens a chapter beside the story with the next number filled in, as comic chapters do. A chapter has **Chapter** (a whole number, unique in its story: "Chapter 2 already exists in this story. Choose another number."), **Title**, **Text** (required: "Add the chapter's text.") and **Date posted** (filled in when first published, if empty). The pane is titled "The Long Road · Chapter 2: Over the Ridge". | test: unit "chapters"; manual | docs-publishing-stories#add-a-chapter-to-a-story, docs-publishing-stories#if-something-goes-wrong |
+| AC-7 | **Add chapter** on a story that has **Text** and no chapters opens Chapter 1 with that text in it, and empties the story's **Text**; the chapter shows "Your story's text is now in Chapter 1." until it's published. | test: unit "one-shot to chapters"; manual | docs-publishing-stories#add-a-chapter-to-a-story |
+| AC-8 | On a story with chapters, **Text** is replaced by "This story has chapters, so its text is in them. To make it a one-shot again, move the text back and remove the chapters." | test: unit "story checks"; manual | docs-publishing-stories#add-a-chapter-to-a-story, docs-publishing-stories#if-something-goes-wrong |
+| AC-9 | Publishing a chapter whose published number changed, or a story whose published web address changed, first shows the comics' shared-link warning, worded for stories. A new story is published with its first chapter, as a series is. | test: unit "link warnings"; manual | docs-publishing-stories#if-links-will-change, docs-publishing-stories#add-a-chapter-to-a-story |
+| AC-10 | Deleting a story with chapters asks "Delete The Long Road and its 3 chapters?", with **Delete** and Cancel, then deletes the chapters and the story. | test: unit "delete"; manual | docs-publishing-stories#remove-a-story |
+| AC-11 | A story's help link is "Help: Start a new story" (`/help/publishing-stories#start-a-new-story`), a chapter's "Help: Add a chapter to a story" (`#add-a-chapter-to-a-story`). A chapter has the help link without **Preview** (its preview comes with the reader spec). | test: unit "item help" | story-story-reader-put-a-story-on-the-site |
+| AC-12 | Publishing a chapter shows the publish note and the live status, like other items; **View on site** opens the Writing page until story pages exist. | test: unit "live status" | docs-publishing-stories#check-it-then-publish, docs-going-live#after-you-publish |
+| AC-13 | The public site is unchanged: the Writing page, news and every other page render as now, and no draft or story text reaches the built site. | test: e2e (existing suites); command: `node scripts/check-no-drafts.mjs` | story-story-reader-put-a-story-on-the-site |
+| AC-14 | A manual tutorial (`docs/tutorials/publishing-stories.md`, `runner: manual`) walks through a one-shot pasted from Google Docs, a story in chapters, splitting a one-shot, and deleting a test story. | manual: the lead or Star | story-story-reader-put-a-story-on-the-site |
 
 ## Scope
 

@@ -1,5 +1,12 @@
 ---
+id: spec-comic-reader-panels-two-up
 status: implemented
+derived-from:
+  - design-comic-panels-two-up#the-change: 3f70bc117b19
+  - design-comic-panels-two-up#states-and-errors: 2f0f4747ac23
+  - design-comic-panels-two-up#accessibility: 99b0eba35d87
+  - design-comic-panels-two-up#for-the-spec-to-check: 09ef2c499285
+  - docs-reading-comics#read-panel-by-panel: 19e71627f881
 tests-commit: 910decd770676d39bcc1bb0cdaf98f1bfc312184
 ---
 
@@ -19,17 +26,17 @@ In a comic that shows two pages side by side, a wide screen (a laptop, or a tabl
 
 ## Acceptance criteria
 
-Source: design-comic-panels-two-up sections as named. The fixture comic Open Book (pairs on, the page-flip on) opens chapter 1 on the right: page 1 alone, pages 2 and 3 a pair, page 4 alone, page 5 a spread, page 6 alone; pages 1, 2 and 3 have panels.
+Source: the section of the fans' guide (docs-reading-comics) that describes each behaviour; the design sections they come from (design-comic-panels-two-up: the change, states and errors, accessibility, for the spec to check) are in derived-from. Criteria checked only by hand keep their design section. The fixture comic Open Book (pairs on, the page-flip on) opens chapter 1 on the right: page 1 alone, pages 2 and 3 a pair, page 4 alone, page 5 a spread, page 6 alone; pages 1, 2 and 3 have panels.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | In a chapter where at least one page has panels, **Panel by panel** is in the reader bar on every screen, including with two pages side by side (1280 × 800, a comic with pairs on). Not in a chapter without panels, and not without a script. | test: e2e "offered with two pages" | #the-change, #states-and-errors |
-| AC-2 | Turned on with two pages side by side, the reader shows the page in the address alone, at its first panel, as the one-page reader in every way: its location line ("… Page 2 of 6 · panel 1 of 2"), its controls and their names ("Next panel", then "Next page"), its edge links and end note, a page at a time. With the second page of a pair in the address, that page. Focus stays on **Panel by panel**. | test: e2e "on with two pages" | #the-change, #accessibility |
-| AC-3 | **Next**, the arrow keys and swipes go page by page: from page 2's last panel to page 3's first panel, not page 4; **Previous** from page 3's first panel to page 2's last. A turn plays the one-page page-flip (the current page's transition is `kb-page`) when the comic has the page-flip on. | test: e2e "page by page" | #the-change |
-| AC-4 | A page loaded or turned to with panel by panel on, on a wide screen, never shows two pages: the other page of the pair is hidden from the moment it is parsed, before the first frame. | test: e2e "before the first frame" | #the-change |
-| AC-5 | Turned off with two pages side by side, the reader shows the pair that holds the page (on page 3, pages 2 and 3), or the page alone where pairs place it alone (page 1). The address doesn't change and no history entry is added. A screen reader hears what arriving at that view says: for a pair or a spread, the wide view's announcement ("Chapter 1: Facing Pages, pages 2 and 3 of 6. …"); for a page alone, or one page at a time, "Whole page". Focus stays on **Panel by panel**. | test: unit "switching off"; e2e "off with two pages" | #the-change, #accessibility |
-| AC-6 | The choice is remembered in the browser (`kb-panels`) at every width: turned on in a narrow window, it's still on when the window is widened, and after a reload; turned off in a wide window, it's off when it narrows. Resizing while it's on keeps one page at a time. | test: e2e "remembered at any width" | #the-change, #states-and-errors |
-| AC-7 | In a chapter with panels, on a wide screen, a page's picture is asked for (its `sizes`) at least twice the width of the page area for one page: `calc((100vh - 12.5rem) * r)` where `r` is twice the picture's width over its height. Chapters without panels ask as before. | test: unit "picture size"; e2e "picture size" | #the-change |
+| AC-1 | In a chapter where at least one page has panels, **Panel by panel** is in the reader bar on every screen, including with two pages side by side (1280 × 800, a comic with pairs on). Not in a chapter without panels, and not without a script. | test: e2e "offered with two pages" | docs-reading-comics#read-panel-by-panel |
+| AC-2 | Turned on with two pages side by side, the reader shows the page in the address alone, at its first panel, as the one-page reader in every way: its location line ("… Page 2 of 6 · panel 1 of 2"), its controls and their names ("Next panel", then "Next page"), its edge links and end note, a page at a time. With the second page of a pair in the address, that page. Focus stays on **Panel by panel**. | test: e2e "on with two pages" | docs-reading-comics#read-panel-by-panel |
+| AC-3 | **Next**, the arrow keys and swipes go page by page: from page 2's last panel to page 3's first panel, not page 4; **Previous** from page 3's first panel to page 2's last. A turn plays the one-page page-flip (the current page's transition is `kb-page`) when the comic has the page-flip on. | test: e2e "page by page" | docs-reading-comics#read-panel-by-panel |
+| AC-4 | A page loaded or turned to with panel by panel on, on a wide screen, never shows two pages: the other page of the pair is hidden from the moment it is parsed, before the first frame. | test: e2e "before the first frame" | docs-reading-comics#read-panel-by-panel |
+| AC-5 | Turned off with two pages side by side, the reader shows the pair that holds the page (on page 3, pages 2 and 3), or the page alone where pairs place it alone (page 1). The address doesn't change and no history entry is added. A screen reader hears what arriving at that view says: for a pair or a spread, the wide view's announcement ("Chapter 1: Facing Pages, pages 2 and 3 of 6. …"); for a page alone, or one page at a time, "Whole page". Focus stays on **Panel by panel**. | test: unit "switching off"; e2e "off with two pages" | docs-reading-comics#read-panel-by-panel |
+| AC-6 | The choice is remembered in the browser (`kb-panels`) at every width: turned on in a narrow window, it's still on when the window is widened, and after a reload; turned off in a wide window, it's off when it narrows. Resizing while it's on keeps one page at a time. | test: e2e "remembered at any width" | docs-reading-comics#read-panel-by-panel |
+| AC-7 | In a chapter with panels, on a wide screen, a page's picture is asked for (its `sizes`) at least twice the width of the page area for one page: `calc((100vh - 12.5rem) * r)` where `r` is twice the picture's width over its height. Chapters without panels ask as before. | test: unit "picture size"; e2e "picture size" | docs-reading-comics#read-panel-by-panel |
 | AC-8 | Everything else checked for panel by panel at one page at a time passes unchanged; comic-reader-panels AC-11 is amended to match AC-1, and its end-to-end test "the button" with it. | manual: review that comic-reader-panels' tests pass with only "the button" changed | #for-the-spec-to-check |
 
 ## Scope

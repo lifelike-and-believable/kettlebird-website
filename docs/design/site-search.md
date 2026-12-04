@@ -2,6 +2,7 @@
 id: design-site-search
 status: approved
 derived-from:
+  - story-site-search-and-link-previews: dc03a8ed0de2
   - requirements-site#open-questions: fc698fb94fd9
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65

@@ -1,5 +1,12 @@
 ---
+id: spec-clear-placeholders
 status: implemented
+derived-from:
+  - design-clear-placeholders#what-changes-page-by-page: d9056ac693c5
+  - design-clear-placeholders#layout-after-the-change: dc64b838fa0d
+  - docs-site-settings#the-home-page: 84165fe26b5d
+  - docs-site-settings#your-about-page: b0c8d2ba279d
+  - story-content-editing-clear-placeholders: 719357d790bf
 tests-commit:
   - d909a8dca5854ada4b74a1e465c78760ae73346e
 ---
@@ -21,12 +28,12 @@ The site shows placeholder copy (lorem ipsum, "coming soon" stand-ins) and, with
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | The home page has no "About the artist" block, no "Lorem ipsum", and no "[Insert Portrait Here]"; its tiles and social links remain. | test: e2e "home" | S.3; design-clear-placeholders#what-changes-page-by-page |
-| AC-2 | The about page has no portrait placeholder, no **Hello!** or **The Work** section while their text is empty, and no "coming soon" text; **At a glance**, the four social links, and **Get in touch** remain. | test: e2e "about" | S.4; design-clear-placeholders#what-changes-page-by-page |
-| AC-3 | With no art in the CMS, the portfolio shows "No artwork yet — check back soon!" and a line linking Star's Bluesky, Tumblr, and Instagram, no sample items, and no **Index** filter bar. | test: e2e "portfolio empty" | S.1; design-clear-placeholders#layout-after-the-change |
-| AC-4 | The commissions page has no terms-of-service placeholder. | test: e2e "commissions" | S.2; design-clear-placeholders#what-changes-page-by-page |
-| AC-5 | No page in the build contains "Lorem ipsum", "[Insert", "Portrait coming soon", "Bio coming soon", "Artist statement coming soon", "terms of service coming soon", or the sample titles. | test: unit "no placeholder copy in the build" (scans dist/) | S.2 |
-| AC-6 | `public/assets/images/logo-primary_Placeholder.jpg` no longer exists. | test: unit "placeholder logo removed" | S.5 |
+| AC-1 | The home page has no "About the artist" block, no "Lorem ipsum", and no "[Insert Portrait Here]"; its tiles and social links remain. | test: e2e "home" | docs-site-settings#the-home-page, story-content-editing-clear-placeholders |
+| AC-2 | The about page has no portrait placeholder, no **Hello!** or **The Work** section while their text is empty, and no "coming soon" text; **At a glance**, the four social links, and **Get in touch** remain. | test: e2e "about" | docs-site-settings#your-about-page, story-content-editing-clear-placeholders |
+| AC-3 | With no art in the CMS, the portfolio shows "No artwork yet — check back soon!" and a line linking Star's Bluesky, Tumblr, and Instagram, no sample items, and no **Index** filter bar. | test: e2e "portfolio empty" | story-content-editing-clear-placeholders |
+| AC-4 | The commissions page has no terms-of-service placeholder. | test: e2e "commissions" | story-content-editing-clear-placeholders |
+| AC-5 | No page in the build contains "Lorem ipsum", "[Insert", "Portrait coming soon", "Bio coming soon", "Artist statement coming soon", "terms of service coming soon", or the sample titles. | test: unit "no placeholder copy in the build" (scans dist/) | story-content-editing-clear-placeholders |
+| AC-6 | `public/assets/images/logo-primary_Placeholder.jpg` no longer exists. | test: unit "placeholder logo removed" | story-content-editing-clear-placeholders |
 | AC-7 | Every page builds and renders with an empty CMS. | command: `npm run build` and the end-to-end suite | S.6; REQ-site-5 |
 
 ## Scope

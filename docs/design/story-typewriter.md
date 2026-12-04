@@ -2,6 +2,7 @@
 id: design-story-typewriter
 status: approved
 derived-from:
+  - story-story-reader-read-a-story: 033d16540d7d
   - design-story-text-frame#the-change: 10e409ae6a11
   - design-story-reader#layout: 97cf455208c8
   - persona-fan#goals: 2b047e4cae5d

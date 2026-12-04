@@ -3,7 +3,7 @@ id: story-content-editing-preview
 status: approved
 derived-from:
   - epic-content-editing#outcome: ce75baca7267
-  - design-cms#decision: 889c200357ba
+  - discovery-cms#decision: 889c200357ba
   - persona-artist#frustrations: ef88538c418e
 ---
 

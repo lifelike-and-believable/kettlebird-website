@@ -1,5 +1,18 @@
 ---
+id: spec-story-mature-content
 status: implemented
+derived-from:
+  - design-story-mature-content#in-the-editor-mock-up-1: 0c9c493c070b
+  - design-story-mature-content#stories-saved-with-a-rating: 7c7f33c2902e
+  - design-story-mature-content#on-the-site-mock-ups-2-3-4-and-6: 0fc313600ee7
+  - design-story-mature-content#preview-mock-up-5: 44f67c381939
+  - design-story-mature-content#accessibility: f7f613ea470a
+  - design-story-mature-content#for-the-guide: 276c5eafd1c5
+  - docs-publishing-stories#start-a-new-story: 495b769709a1
+  - docs-publishing-stories#mature-content-and-content-notes: 57e020ecac9a
+  - docs-publishing-stories#if-something-goes-wrong: 2c502f5e8c41
+  - docs-publishing-stories#check-it-then-publish: 5cc9188892d4
+  - story-story-reader-read-a-story: 033d16540d7d
 tests-commit: eb914f546cd1010d813e35558e2823f188e264fd
 unlocks:
   - tests/unit/story-editor.test.ts: the story's fields have Mature or explicit content (`mature`) in place of Rating, and the publish checks no longer ask for a rating (story-mature-content AC-1, AC-2), as design-story-mature-content says.
@@ -35,20 +48,20 @@ A story has five ratings to choose from, and Star must choose one before publish
 
 ## Acceptance criteria
 
-Source: design-story-mature-content sections as named. "Ticked" means the story's `mature` is true.
+Source: the sections of Star's guide (docs-publishing-stories) that describe each behaviour, or the story it serves (story-story-reader-read-a-story) where the guide doesn't cover it; the design sections they come from (design-story-mature-content, as named before) are in derived-from. "Ticked" means the story's `mature` is true.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | A story's form has, in this order: **Title**, **Web address**, **Short description**, **Cover**, **Genres**, **Mature or explicit content**, **Content notes**, **Status**, **Text**, **Chapters**, **Date posted**, **Link to read it**. **Mature or explicit content** is a checkbox (`mature`, a boolean, unticked on a new story) with the design's help text: "Tick it for sex scenes, graphic violence or other strong content. Readers are then asked before the text shows, and the story's card and page say so. Left unticked, readers go straight to the text. It covers the story and all its chapters." A chapter has no such field. | test: unit "fields"; manual (tutorial) | #in-the-editor |
-| AC-2 | No rating is asked for: a story with text or chapters needs only its web address to be published ("Add a web address so readers can find this story."); the box of what a story still needs never lists a rating; a new story published with its first chapter needs only that too. | test: unit "publish checks" | #in-the-editor |
-| AC-3 | No story is saved with a rating (the test story, the only one, is deleted: the lead, 2026-11-07), so the schema has no `rating` field, the site no fallback for one, and there's no one-off change. | test: unit "no old ratings left" | #stories-saved-with-a-rating |
-| AC-4 | The site reads `mature` from Sanity; a story is ticked when it's true. The site's model has `mature` (true or false) in place of `rating`. | test: unit "source" | #on-the-site |
-| AC-5 | A ticked story's Writing card and the top of its page have the tag **Mature or explicit** (the card's beige, the page's yellow, as the rating tag's colours were); an unticked story has no such tag, and no "Rated …" shows anywhere. | test: unit "tag"; e2e "tag" | #on-the-site |
-| AC-6 | **Before you read**: ticked, "This story has mature or explicit content." then the content notes, if any; unticked with content notes, the notes alone; unticked without notes, no box. No "Not rated" line. | test: unit "before you read"; e2e "before you read" | #on-the-site |
-| AC-7 | A ticked story's page (its text, or its chapter list) and each chapter page show **Before you read** with **Continue to the story** first, and the text when it's chosen, focus on the text; the choice is remembered in the browser's storage under `kb-continue-rated` for every ticked story, so a fan who continued before this change isn't asked again; without scripts, the text shows under the box. An unticked story opens straight to its text. | test: e2e "the gate" | #on-the-site |
-| AC-8 | **Preview** of a ticked story shows the line and notes without **Continue to the story**, then the text; of an unticked story, the notes alone if any, then the text. | test: unit "preview"; e2e "preview" | #preview |
-| AC-9 | The pages pass the site's accessibility check (axe), and the tag is text. | test: e2e "accessibility" | #accessibility |
-| AC-10 | Star's guide `publishing-stories.md` says what the design's For the guide lists, its `summary:` is "Starting a story, uploading its text, and chapters.", and it no longer mentions ratings; the tutorials `publishing-stories.md` and `reading-stories.md` follow the checkbox. | test: unit "guide"; manual: review of the guide | #for-the-guide |
+| AC-1 | A story's form has, in this order: **Title**, **Web address**, **Short description**, **Cover**, **Genres**, **Mature or explicit content**, **Content notes**, **Status**, **Text**, **Chapters**, **Date posted**, **Link to read it**. **Mature or explicit content** is a checkbox (`mature`, a boolean, unticked on a new story) with the design's help text: "Tick it for sex scenes, graphic violence or other strong content. Readers are then asked before the text shows, and the story's card and page say so. Left unticked, readers go straight to the text. It covers the story and all its chapters." A chapter has no such field. | test: unit "fields"; manual (tutorial) | docs-publishing-stories#start-a-new-story, docs-publishing-stories#mature-content-and-content-notes |
+| AC-2 | No rating is asked for: a story with text or chapters needs only its web address to be published ("Add a web address so readers can find this story."); the box of what a story still needs never lists a rating; a new story published with its first chapter needs only that too. | test: unit "publish checks" | docs-publishing-stories#start-a-new-story, docs-publishing-stories#if-something-goes-wrong |
+| AC-3 | No story is saved with a rating (the test story, the only one, is deleted: the lead, 2026-11-07), so the schema has no `rating` field, the site no fallback for one, and there's no one-off change. | test: unit "no old ratings left" | docs-publishing-stories#mature-content-and-content-notes |
+| AC-4 | The site reads `mature` from Sanity; a story is ticked when it's true. The site's model has `mature` (true or false) in place of `rating`. | test: unit "source" | docs-publishing-stories#start-a-new-story, docs-publishing-stories#mature-content-and-content-notes |
+| AC-5 | A ticked story's Writing card and the top of its page have the tag **Mature or explicit** (the card's beige, the page's yellow, as the rating tag's colours were); an unticked story has no such tag, and no "Rated …" shows anywhere. | test: unit "tag"; e2e "tag" | docs-publishing-stories#start-a-new-story |
+| AC-6 | **Before you read**: ticked, "This story has mature or explicit content." then the content notes, if any; unticked with content notes, the notes alone; unticked without notes, no box. No "Not rated" line. | test: unit "before you read"; e2e "before you read" | docs-publishing-stories#start-a-new-story, docs-publishing-stories#mature-content-and-content-notes |
+| AC-7 | A ticked story's page (its text, or its chapter list) and each chapter page show **Before you read** with **Continue to the story** first, and the text when it's chosen, focus on the text; the choice is remembered in the browser's storage under `kb-continue-rated` for every ticked story, so a fan who continued before this change isn't asked again; without scripts, the text shows under the box. An unticked story opens straight to its text. | test: e2e "the gate" | docs-publishing-stories#start-a-new-story |
+| AC-8 | **Preview** of a ticked story shows the line and notes without **Continue to the story**, then the text; of an unticked story, the notes alone if any, then the text. | test: unit "preview"; e2e "preview" | docs-publishing-stories#check-it-then-publish |
+| AC-9 | The pages pass the site's accessibility check (axe), and the tag is text. | test: e2e "accessibility" | story-story-reader-read-a-story |
+| AC-10 | Star's guide `publishing-stories.md` says what the design's For the guide lists, its `summary:` is "Starting a story, uploading its text, and chapters.", and it no longer mentions ratings; the tutorials `publishing-stories.md` and `reading-stories.md` follow the checkbox. | test: unit "guide"; manual: review of the guide | docs-publishing-stories#start-a-new-story, docs-publishing-stories#mature-content-and-content-notes |
 
 ## Scope
 
