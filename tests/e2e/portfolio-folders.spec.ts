@@ -124,6 +124,17 @@ test('portfolio-folders#AC-8 AC-9 AC-10 subfolders', async ({ page }) => {
   await expect(open.getByRole('link', { name: 'Back to Past Clients' })).toBeVisible();
   await expect(open.locator('.folder-label')).toHaveText('Book covers');
   await expect(open.getByRole('link', { name: 'Back to Past Clients' })).toHaveText('Past Clients');
+  // The back tab is the folder's kraft a shade darker, tucked behind the open tab (AC-9, amended again 2026-12-04).
+  const back = open.getByRole('link', { name: 'Back to Past Clients' });
+  const bg = (el: Element) => getComputedStyle(el, '::before').backgroundColor;
+  const shade = (rgb: string) => rgb.match(/\d+/g)!.slice(0, 3).map(Number).reduce((a, b) => a + b, 0);
+  const [backBg, openBg] = [await back.evaluate(bg), await open.locator('.folder-label').evaluate(bg)];
+  expect(['rgb(184, 149, 106)', 'rgb(176, 142, 100)']).toContain(backBg);
+  expect(shade(backBg)).toBeLessThan(shade(openBg));
+  const [b, t] = [(await back.boundingBox())!, (await open.locator('.folder-label').boundingBox())!];
+  expect(Math.min(b.x + b.width, t.x + t.width) - Math.max(b.x, t.x)).toBeGreaterThan(0);
+  const z = (el: Element) => Number(getComputedStyle(el).zIndex) || 0;
+  expect(await open.locator('.folder-label').evaluate(z)).toBeGreaterThan(await back.evaluate(z));
   await expect(page.getByRole('status').filter({ hasText: 'Past Clients: Book covers, 2 pieces.' })).toHaveCount(1);
   await expect(region(page, 'Original Work')).toBeVisible();
   await open.getByRole('link', { name: 'Back to Past Clients' }).click();

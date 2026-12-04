@@ -84,6 +84,8 @@ const picture = piece && portfolioPreviewImage(piece);
     padding-top: 3.4rem;
     --kraft: #c4a274;
     --kraft-dark: #b8956a;
+    /* One shade under --kraft-dark, for the back tab on a dark folder; ink on it is about 4.65:1. */
+    --kraft-darker: #b08e64;
   }
 
   /* A folder: its tabs, then its kraft body. The body overlaps the one above, with a fine contact line
@@ -161,16 +163,25 @@ const picture = piece && portfolioPreviewImage(piece);
       -4px -2px 8px -5px rgba(0, 0, 0, 0.25),
       4px -2px 8px -5px rgba(0, 0, 0, 0.25);
   }
-  :global(.folder-tab--open) { --tilt: 220px; }
+  :global(.folder-tab--open) { --tilt: 220px; z-index: 1; }
   :global(.folder-tab--index) {
-    /* The back tab: the folder's title, in the highlighter pink of the old Index label, light enough
-       for ink at any size (4.5:1). It may wrap, as the open tab does, so a long title fits a phone. */
-    --tab-bg: #e88ab9;
+    /* The back tab: the folder's title, on its own kraft a shade darker, tucked behind the open tab so
+       it reads as the folder's tab behind the subfolder's (the lead's change, 2026-12-04). Ink on it is
+       at least 4.5:1. It may wrap, as the open tab does, so a long title fits a phone. */
+    --tab-bg: var(--kraft-dark);
+    --tuck: 0.9rem;
     flex: 0 1 auto;
     font-size: 1.1rem;
-    padding: 0.35rem 1rem 0.3rem;
+    padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
+    margin-left: calc(-0.6rem - var(--tuck));
     text-decoration: none;
   }
+  :global(.folder--right .folder-tab--index) {
+    padding: 0.35rem calc(1rem + var(--tuck)) 0.3rem 1rem;
+    margin-left: 0;
+    margin-right: calc(-0.6rem - var(--tuck));
+  }
+  :global(.folder-section:nth-child(even) .folder-tab--index) { --tab-bg: var(--kraft-darker); }
   :global(.folder-tab--index:focus-visible) { outline: 2px solid var(--color-dark-purple, #4a4063); outline-offset: 2px; }
 
   /* ── The row (AC-3, AC-5) ─────────────────────────────────── */

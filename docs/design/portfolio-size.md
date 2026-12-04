@@ -85,7 +85,7 @@ Screenshots of the fixture build's Portfolio in Preview, with the option's style
 
 ## Accessibility
 
-- Contrast is unchanged: ink on the kraft is about 6:1 and ink on INDEX's pink about 5.9:1, both above 4.5:1, the bar for text this size (1.35rem and 1.1rem are under WCAG's large-text size).
+- Contrast is unchanged: ink on the kraft is about 6:1 and ink on the back tab's darker kraft at least 4.6:1 (it was INDEX's pink, about 5.9:1, until 2026-12-04), both above 4.5:1, the bar for text this size (1.35rem and 1.1rem are under WCAG's large-text size).
 - Targets: the arrows stay 44 pixels; INDEX is about 30 pixels tall; subfolder thumbnails and pieces are 240 pixels.
 - Region names, announcements and focus are unchanged.
 
