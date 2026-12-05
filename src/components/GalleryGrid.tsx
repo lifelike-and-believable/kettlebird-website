@@ -6,6 +6,7 @@ import {
   arrowsUsable, buildFolders, folderBySlug, FOLDERS, folderTurnOrder, gridCells, indexAction, openAnnouncement, pieceWidth,
   subfolderLinkName, subfolderPath, tabLabel, type FolderView, type Subfolder,
 } from '../lib/portfolio/folders';
+import { watchTabs } from '../lib/portfolio/tab-fit';
 import Arrow from './Arrow';
 import FullScreenView from './FullScreenView';
 
@@ -251,6 +252,13 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
     return () => window.removeEventListener('popstate', onPop);
   });
 
+  // Tabs' words wrap whole, getting smaller rather than splitting a word (lib/portfolio/tab-fit.ts).
+  const stopTabs = useRef<(() => void) | undefined>(undefined);
+  const stackRef = useCallback((el: HTMLDivElement | null) => {
+    stopTabs.current?.();
+    stopTabs.current = el ? watchTabs(el) : undefined;
+  }, []);
+
   // Focus after the row changes (AC-10).
   useEffect(() => {
     const pending = pendingFocus.current;
@@ -386,7 +394,7 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
           </p>
         </div>
       ) : (
-        <div className="folder-stack">
+        <div className="folder-stack" ref={stackRef}>
           {shown.map((view) => {
             const { folder } = view;
             const opened = view.subfolders.find((s) => s.subfolder._id === openSub);
