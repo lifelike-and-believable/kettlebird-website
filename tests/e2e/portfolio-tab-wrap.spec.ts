@@ -38,7 +38,7 @@ async function gaps(page: Page) {
 const NAMES: [string, number][] = [
   ['Book covers', 1],
   ['Monster Mash (Commissions)', 2],
-  ['Monster Mash and Other Ghoulish Commissions', 3],
+  ['Monster Mash and All the Other Odd Bits and Bobs From the Lab', 3],
 ];
 
 for (const width of [320, 390]) {
@@ -57,3 +57,58 @@ for (const width of [320, 390]) {
     });
   }
 }
+
+// A tab's words wrap whole: rather than split a word, the tabs' words get smaller until each fits
+// (the lead's choice, 2026-12-05). A word's pieces on two lines show as two boxes.
+async function splitWords(page: Page) {
+  return page.evaluate(() => {
+    const split: string[] = [];
+    for (const tab of document.querySelectorAll('.folder-tab')) {
+      const walker = document.createTreeWalker(tab, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? '';
+        for (const match of text.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, match.index!);
+          range.setEnd(node, match.index! + match[0].length);
+          const tops = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+          if (tops.size > 1) split.push(match[0]);
+        }
+      }
+    }
+    return split;
+  });
+}
+
+const fontSize = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+
+for (const width of [320, 390]) {
+  for (const name of ['Monster Mash and Other Ghoulish Commissions', 'Monster Mash Supercalifragilistic']) {
+    test(`portfolio-folders#AC-16 no word split on a tab, "${name}" at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await cdn(page);
+      await page.goto(BOOKS);
+      const tab = page.locator('.folder-tab--open');
+      await expect(tab).toBeVisible();
+      await tab.evaluate((e, text) => { e.textContent = text; }, name);
+      await expect.poll(() => splitWords(page)).toEqual([]);
+      const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(sideways).toBeLessThanOrEqual(0);
+    });
+  }
+}
+
+test('portfolio-folders#AC-16 a tab that fits keeps its size, and one that does not gets smaller', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await cdn(page);
+  await page.goto(BOOKS);
+  const tab = page.locator('.folder-tab--open');
+  await expect(tab).toBeVisible();
+  expect(await fontSize(page, '.folder-tab--open')).toBe(1.15 * 16);
+  expect(await fontSize(page, '.folder-tab--index')).toBe(1.1 * 16);
+  await tab.evaluate((e) => { e.textContent = 'Monster Mash Supercalifragilistic'; });
+  await expect.poll(() => fontSize(page, '.folder-tab--open')).toBeLessThan(1.15 * 16);
+  await tab.evaluate((e) => { e.textContent = 'Book covers'; });
+  await expect.poll(() => fontSize(page, '.folder-tab--open')).toBe(1.15 * 16);
+});
