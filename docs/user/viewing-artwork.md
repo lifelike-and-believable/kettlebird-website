@@ -11,7 +11,7 @@ derived-from:
   - story-portfolio-full-screen-view-a-piece-full-screen: 19f9bca00ea0
   - story-portfolio-full-screen-move-between-pieces-full-screen: 496c24c72cca
   - requirements-portfolio#REQ-portfolio-4: 136ce70ca3a4
-  - design-portfolio-folders#how-it-works: 08b37a565c2a
+  - design-portfolio-folders#how-it-works: 1ec9999c0023
 ---
 
 # Looking at Star's art

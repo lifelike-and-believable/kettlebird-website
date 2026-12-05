@@ -4,7 +4,7 @@ status: implemented
 derived-from:
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
   - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: c63241bdba00
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: d8a24687a575
   - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: d8f06941b3ba
   - design-portfolio-folders#accessibility: 19a2aafa0389
   - design-portfolio-folders#where-it-applies: 949902a35d6b
@@ -32,6 +32,7 @@ unlocks:
   - tests/unit/portfolio-folders-editor.test.ts: the Name's help and the fans' guide call the back tab the folder's tab behind it, not the pink tab, since it is now the folder's own kraft (AC-18, AC-25, amended again 2026-12-04).
   - tests/unit/organised-editor.test.ts: the subfolder's Name help says "the folder's tab behind it" in place of "the pink tab beside it" (AC-18, amended again 2026-12-04).
   - tests/e2e/portfolio-folders.spec.ts: the subfolders test checks the back tab is a shade of the folder's kraft and sits behind the open tab (AC-9, amended again 2026-12-04).
+  - tests/e2e/portfolio-folders.spec.ts: the subfolders test (a left folder) and the preview test (a right one) check the back tab sits on the folder's outer side, where the folder's tab was (AC-9, amended 2026-12-05).
 ---
 
 # The portfolio as folders, with subfolders
@@ -45,7 +46,10 @@ Amended 2026-12-04 at the lead's request: an open subfolder's tab reads its name
 beside it reads the folder's title in place of INDEX (AC-9, AC-10, AC-12, AC-13, AC-18, AC-25).
 Amended again 2026-12-04 at the lead's request: the back tab is no longer pink. It is the folder's own kraft, a
 shade darker, and the open tab overlaps it, so it reads as the folder's tab behind the subfolder's (AC-9, AC-18,
-AC-25). -->
+AC-25).
+Amended 2026-12-05 at the lead's request: the back tab stays on the folder's outer side, where the folder's tab
+was, and the open subfolder's tab sits beside it on the inner side; it was the other way round, so the folder's
+tab seemed to jump past the subfolder's (AC-9). -->
 
 ## Problem
 
@@ -78,7 +82,7 @@ Source: the sections of the guides (docs-viewing-artwork, docs-editing-your-site
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
 | AC-8 | A subfolder with at least one published piece shows in its folder's row as a link: a square at the row's height holding a grid of its newest pieces (`gridCells`: its grid size squared, the newest first; on a phone at most 2 × 2), each cropped square around its hotspot (the centre if none), with paper-coloured empty cells when it has fewer pieces; under it, its name, and on a phone "Name · count". The link's name is "Murderbot, 4 pieces" and its grid pictures have `alt=""`. A subfolder with no published pieces doesn't show. | test: unit "grid"; e2e "subfolders" | docs-viewing-artwork#open-a-subfolder, docs-editing-your-site#subfolders |
-| AC-9 | Choosing a subfolder shows its pieces in its folder's row in place of the top level, scrolled to the start; the tab reads the subfolder's name, "Murderbot"; a link reading the folder's title, "Fan Work", named "Back to Fan Work", shows beside it on the tab's inner side (the back tab), on the folder's kraft a shade darker than the open tab's, with the open tab overlapping it so it sits behind. The region's name is "Fan Work: Murderbot" (`tabLabel`), so it still says where you are. (Amended 2026-12-04: the tab read "Fan Work: Murderbot" and the link **INDEX**; later that day the back tab went from pink to the folder's kraft.) Only that folder changes, and the page doesn't scroll. | test: unit "tab"; component "open and close"; e2e "subfolders" | docs-viewing-artwork#open-a-subfolder |
+| AC-9 | Choosing a subfolder shows its pieces in its folder's row in place of the top level, scrolled to the start; the tab reads the subfolder's name, "Murderbot"; a link reading the folder's title, "Fan Work", named "Back to Fan Work", shows beside it on its outer side, where the folder's tab was (the back tab), the open tab on its inner side, on the folder's kraft a shade darker than the open tab's, with the open tab overlapping it so it sits behind. The region's name is "Fan Work: Murderbot" (`tabLabel`), so it still says where you are. (Amended 2026-12-04: the tab read "Fan Work: Murderbot" and the link **INDEX**; later that day the back tab went from pink to the folder's kraft; on 2026-12-05 it moved from the open tab's inner side to its outer side.) Only that folder changes, and the page doesn't scroll. | test: unit "tab"; component "open and close"; e2e "subfolders" | docs-viewing-artwork#open-a-subfolder |
 | AC-10 | Opening a subfolder announces "Fan Work: Murderbot, 4 pieces." (polite) and moves focus to its first piece. The back tab shows the folder's top level, scrolled to the subfolder's thumbnail, and puts focus on it. At the top level there's no back tab. | test: component "open and close"; e2e "subfolders" | story-portfolio-folders-open-a-subfolder |
 | AC-11 | One subfolder is open at a time: opening one in another folder returns the first folder to its top level. | test: component "open and close" | docs-viewing-artwork#open-a-subfolder |
 | AC-12 | Each subfolder has an address, `/portfolio/<folder part>/<its web address>`, built ahead of time (`subfolderPaths`). It shows the Portfolio with that subfolder open, scrolled to its folder; without scripts, a subfolder's thumbnail is a link to its address and the back tab a link to `/portfolio`. A subfolder with no published pieces, or an address that isn't one, is **Page not found**. | test: unit "addresses"; e2e "addresses" | docs-viewing-artwork#open-a-subfolder, docs-editing-your-site#subfolders |
@@ -138,7 +142,7 @@ Source: the sections of the guides (docs-viewing-artwork, docs-editing-your-site
 
 - The fixture build stays empty; history is tested in jsdom against `window.history`, and the built pages through `subfolderPaths`.
 - `featured` (the hidden switch) stays ignored, as site-search decided.
-- The back tab (**INDEX** until 2026-12-04) is the folder's kraft one shade darker: `--kraft-dark` (`#b8956a`) on a light folder, `#b08e64` on a dark one, so it reads as behind the open tab. It was highlighter pink (`#e88ab9`) until the lead's change of 2026-12-04: a tab of another colour read as something else, not the folder behind. The darker shade stops at `#b08e64` because ink on it is about 4.65:1, just above the 4.5:1 that 1.1rem text needs; ink on `#b8956a` is about 5.1:1. The open tab's edge over the back tab has a contact line and shadow lighter and tighter than a folder's (1px at 14% ink, `4px 0 6px -3px` at 26%), so the two tabs separate without the back tab looking a whole folder away.
+- The back tab (**INDEX** until 2026-12-04) is the folder's kraft one shade darker: `--kraft-dark` (`#b8956a`) on a light folder, `#b08e64` on a dark one, so it reads as behind the open tab. It was highlighter pink (`#e88ab9`) until the lead's change of 2026-12-04: a tab of another colour read as something else, not the folder behind. The darker shade stops at `#b08e64` because ink on it is about 4.65:1, just above the 4.5:1 that 1.1rem text needs; ink on `#b8956a` is about 5.1:1. The back tab keeps the folder's tab's place on the outer side (the lead's change, 2026-12-05): on the inner side it seemed to jump past the subfolder's tab, to the left on a right-hand folder and to the right on a left-hand one. The open tab's edge over the back tab has a contact line and shadow lighter and tighter than a folder's (1px at 14% ink, `4px 0 6px -3px` at 26%), so the two tabs separate without the back tab looking a whole folder away.
 - The tabs are in the page's flow, their first line over the folder above; a tab that wraps (at 200% text, or a long name on a phone) pushes its own folder down. Placed absolutely, a tall tab covered the folder above and took its clicks. Pushed down, it left a strip of page between the two folders beside the tabs (Star's phone, 2026-12-05), so each folder's paper reaches 10rem (about eight tab lines) on under the next as a clear bottom border, the next pulled up by as much; `tests/e2e/portfolio-tab-wrap.spec.ts` checks one-, two- and three-line tabs at 320 and 390 wide (AC-2, AC-16). The design's mock-ups already show the edges unbroken, so the design isn't changed.
 - A tab's words wrap whole: when a word won't fit on a line, a script makes the row's tab words smaller (`--tab-scale`, 5% at a time, to 60% at least; `src/lib/portfolio/tab-fit.ts`) rather than split it, which `overflow-wrap: break-word` did, "Clien / ts"; the back tab is never narrower than its longest word, so the open tab wraps first (the lead's choice, 2026-12-05: smaller words over a word split in the wrong place). Past 60% a word may still break, so nothing runs off the screen (AC-16). Tested in `tests/unit/tab-fit.test.ts` and `tests/e2e/portfolio-tab-wrap.spec.ts`.
 - The editor's parts (a subfolder's Section once published, the Grid size line, a piece's Subfolders choice and the note when unticking a section, the publish tidy-up and the delete confirmation) build, and their words and rules are unit tested; they're checked by hand in the editor, which the tests can't sign in to.

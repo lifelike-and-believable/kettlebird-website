@@ -177,8 +177,9 @@ const picture = piece && portfolioPreviewImage(piece);
   /* Where the open tab overlaps the back tab, its edge has a contact line and a shadow, as a folder's
      top edge does, but lighter and tighter, since the back tab is just behind it (the lead's change,
      2026-12-04): 1px at 14% ink and 4px 0 6px -3px at 26%, against the folder's 16% and 0 -6px 12px -4px
-     at 28%, on the back tab's side only. */
-  :global(.folder--left .folder-tab--open::before) {
+     at 28%, on the back tab's side only: the outer side, since the back tab keeps the folder's tab's
+     place (the lead's change, 2026-12-05). */
+  :global(.folder--right .folder-tab--open::before) {
     box-shadow:
       0 -1px 0 rgba(0, 0, 0, 0.16),
       0 -5px 10px -4px rgba(0, 0, 0, 0.28),
@@ -186,7 +187,7 @@ const picture = piece && portfolioPreviewImage(piece);
       1px 0 0 rgba(0, 0, 0, 0.14),
       4px 0 6px -3px rgba(0, 0, 0, 0.26);
   }
-  :global(.folder--right .folder-tab--open::before) {
+  :global(.folder--left .folder-tab--open::before) {
     box-shadow:
       0 -1px 0 rgba(0, 0, 0, 0.16),
       0 -5px 10px -4px rgba(0, 0, 0, 0.28),
@@ -205,14 +206,18 @@ const picture = piece && portfolioPreviewImage(piece);
        must, get smaller), so the folder's title stays whole. */
     min-width: min-content;
     font-size: calc(1.1rem * var(--tab-scale, 1));
-    padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
-    margin-left: calc(-0.6rem - var(--tuck));
+    /* On the folder's outer side, where its tab was, the open subfolder's tab inside it (the lead's
+       change, 2026-12-05: on the inner side it seemed to jump past the subfolder's tab). It comes
+       after the open tab in the page, so a screen reader hears the subfolder first. */
+    order: -1;
+    padding: 0.35rem calc(1rem + var(--tuck)) 0.3rem 1rem;
+    margin-right: calc(-0.6rem - var(--tuck));
     text-decoration: none;
   }
   :global(.folder--right .folder-tab--index) {
-    padding: 0.35rem calc(1rem + var(--tuck)) 0.3rem 1rem;
-    margin-left: 0;
-    margin-right: calc(-0.6rem - var(--tuck));
+    padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
+    margin-right: 0;
+    margin-left: calc(-0.6rem - var(--tuck));
   }
   :global(.folder-section:nth-child(even) .folder-tab--index) { --tab-bg: var(--kraft-darker); }
   /* The back tab belongs to the folder behind, so the open folder's top edge (its contact line and

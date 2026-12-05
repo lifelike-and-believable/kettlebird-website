@@ -133,6 +133,8 @@ test('portfolio-folders#AC-8 AC-9 AC-10 subfolders', async ({ page }) => {
   expect(shade(backBg)).toBeLessThan(shade(openBg));
   const [b, t] = [(await back.boundingBox())!, (await open.locator('.folder-label').boundingBox())!];
   expect(Math.min(b.x + b.width, t.x + t.width) - Math.max(b.x, t.x)).toBeGreaterThan(0);
+  // It keeps the folder's tab's place on the outer side, here the left, the open tab on the inner side (AC-9, amended 2026-12-05).
+  expect(b.x).toBeLessThan(t.x);
   const z = (el: Element) => Number(getComputedStyle(el).zIndex) || 0;
   expect(await open.locator('.folder-label').evaluate(z)).toBeGreaterThan(await back.evaluate(z));
   await expect(page.getByRole('status').filter({ hasText: 'Past Clients: Book covers, 2 pieces.' })).toHaveCount(1);
@@ -155,6 +157,10 @@ test('portfolio-folders#AC-23 preview', async ({ page }) => {
   await expect(region(page, 'Past Clients: Book covers')).toBeVisible();
   await page.goto(EMPTY);
   await expect(region(page, 'Fan Work: Murderbot').getByText("No pieces in Murderbot yet. Put pieces in it from each piece's Subfolders.")).toBeVisible();
+  // On a right-hand folder the back tab stays on the right, outside the open tab (AC-9, amended 2026-12-05).
+  const fan = region(page, 'Fan Work: Murderbot');
+  const [fb, ft] = [(await fan.getByRole('link', { name: 'Back to Fan Work' }).boundingBox())!, (await fan.locator('.folder-label').boundingBox())!];
+  expect(fb.x + fb.width).toBeGreaterThan(ft.x + ft.width);
   await page.goto(COVER);
   const open = region(page, 'Past Clients: Book covers');
   await expect(open.getByRole('button', { name: 'View Orchard Cover' })).toBeInViewport();
