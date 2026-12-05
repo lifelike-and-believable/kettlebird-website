@@ -6,7 +6,7 @@ derived-from:
   - story-portfolio-folders-open-a-subfolder: 5ed224b1ccb6
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
   - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: c63241bdba00
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 851568b7fafa
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#context-of-use: 38883e5abc09
   - persona-artist#goals: f3044c738f84
