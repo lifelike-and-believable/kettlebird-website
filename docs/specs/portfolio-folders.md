@@ -4,7 +4,7 @@ status: implemented
 derived-from:
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
   - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 851568b7fafa
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: bbe53ecfd3b7
   - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: d8f06941b3ba
   - design-portfolio-folders#accessibility: 19a2aafa0389
   - design-portfolio-folders#where-it-applies: 949902a35d6b
