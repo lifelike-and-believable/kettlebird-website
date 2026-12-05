@@ -32,7 +32,7 @@ unlocks:
   - tests/unit/portfolio-folders-editor.test.ts: the Name's help and the fans' guide call the back tab the folder's tab behind it, not the pink tab, since it is now the folder's own kraft (AC-18, AC-25, amended again 2026-12-04).
   - tests/unit/organised-editor.test.ts: the subfolder's Name help says "the folder's tab behind it" in place of "the pink tab beside it" (AC-18, amended again 2026-12-04).
   - tests/e2e/portfolio-folders.spec.ts: the subfolders test checks the back tab is a shade of the folder's kraft and sits behind the open tab (AC-9, amended again 2026-12-04).
-  - tests/e2e/portfolio-folders.spec.ts: the subfolders test checks the back tab sits on the folder's outer side, where the folder's tab was, on a left folder and a right one (AC-9, amended 2026-12-05).
+  - tests/e2e/portfolio-folders.spec.ts: the subfolders test (a left folder) and the preview test (a right one) check the back tab sits on the folder's outer side, where the folder's tab was (AC-9, amended 2026-12-05).
 ---
 
 # The portfolio as folders, with subfolders
