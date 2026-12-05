@@ -186,12 +186,13 @@
       .tab.own.open {
         z-index: 1;
       }
-      /* Where it overlaps the back tab: a lighter, tighter contact line and shadow than a folder's. */
-      .folder.left .tab.own.open::before {
+      /* Where it overlaps the back tab: a lighter, tighter contact line and shadow than a folder's,
+         on the outer side, where the back tab keeps the folder's tab's place (2026-12-05). */
+      .folder.right .tab.own.open::before {
         box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.16), 0 -5px 10px -4px rgba(0, 0, 0, 0.28),
           -4px -2px 8px -5px rgba(0, 0, 0, 0.25), 1px 0 0 rgba(0, 0, 0, 0.14), 4px 0 6px -3px rgba(0, 0, 0, 0.26);
       }
-      .folder.right .tab.own.open::before {
+      .folder.left .tab.own.open::before {
         box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.16), 0 -5px 10px -4px rgba(0, 0, 0, 0.28),
           4px -2px 8px -5px rgba(0, 0, 0, 0.25), -1px 0 0 rgba(0, 0, 0, 0.14), -4px 0 6px -3px rgba(0, 0, 0, 0.26);
       }
@@ -199,14 +200,16 @@
         --tab-bg: var(--kraft-dark);
         --tuck: 1.6rem;
         font-size: 2.1rem;
-        padding: 0.45rem 2.2rem 0.4rem calc(2.2rem + var(--tuck));
-        margin-left: calc(-0.6rem - var(--tuck));
+        /* On the outer side, where the folder's tab was (2026-12-05, the lead's change). */
+        order: -1;
+        padding: 0.45rem calc(2.2rem + var(--tuck)) 0.4rem 2.2rem;
+        margin-right: calc(-0.6rem - var(--tuck));
         color: var(--ink);
       }
       .folder.right .tab.index {
-        padding: 0.45rem calc(2.2rem + var(--tuck)) 0.4rem 2.2rem;
-        margin-left: 0;
-        margin-right: calc(-0.6rem - var(--tuck));
+        padding: 0.45rem 2.2rem 0.4rem calc(2.2rem + var(--tuck));
+        margin-right: 0;
+        margin-left: calc(-0.6rem - var(--tuck));
       }
       /* The open folder's top edge runs across the back tab's foot. */
       .tab.index::after {
@@ -247,10 +250,10 @@
       .phone .tab.index {
         --tuck: 0.9rem;
         font-size: 1.1rem;
-        padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
+        padding: 0.35rem calc(1rem + var(--tuck)) 0.3rem 1rem;
       }
       .phone .folder.right .tab.index {
-        padding: 0.35rem calc(1rem + var(--tuck)) 0.3rem 1rem;
+        padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
       }
 
       /* The row: pieces at the row's height, their own shape; cut off at the ends. */
@@ -625,8 +628,9 @@
     <div class="wrap">
       <h6>
         3 · After choosing Murderbot: the tab reads "Murderbot", and Fan Work's own tab
-        behind it, a shade darker, goes back (updated 2026-12-04; it read "Fan Work: Murderbot"
-        with a pink INDEX tab); the row shows Murderbot's pieces; its own
+        behind it, a shade darker, keeps its place on the outer side and goes back (updated
+        2026-12-04; it read "Fan Work: Murderbot" with a pink INDEX tab; on 2026-12-05 the back tab
+        moved from the inner side to the outer); the row shows Murderbot's pieces; its own
         address; a screen reader hears where it is
       </h6>
       <div class="screen" id="m3">
