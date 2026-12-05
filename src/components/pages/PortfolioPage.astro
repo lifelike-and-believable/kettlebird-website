@@ -115,8 +115,8 @@ const picture = piece && portfolioPreviewImage(piece);
   /* A folder's paper reaches on under the next folder, so when the next folder's tabs wrap and push it
      down, the folder above still shows beside them, with no gap of page between the two. The reach is a
      clear bottom border, which the paper's colour and texture fill without a seam; the next folder is
-     pulled up by the same amount, so nothing moves. It is enough for a tab of four lines. */
-  :global(.folder-stack) { --folder-reach: 5rem; }
+     pulled up by the same amount, so nothing moves. It is enough for a tab of about eight lines. */
+  :global(.folder-stack) { --folder-reach: 10rem; }
   :global(.folder-section:not(:last-child) .folder-body) { border-bottom: var(--folder-reach) solid transparent; }
   :global(.folder-section + .folder-section) { margin-top: calc(-0.3rem - var(--folder-reach)); }
 
@@ -201,6 +201,9 @@ const picture = piece && portfolioPreviewImage(piece);
     --tab-bg: var(--kraft-dark);
     --tuck: 0.9rem;
     flex: 0 1 auto;
+    /* Never narrower than its longest word: the open tab beside it wraps first (its words, if they
+       must, get smaller), so the folder's title stays whole. */
+    min-width: min-content;
     font-size: calc(1.1rem * var(--tab-scale, 1));
     padding: 0.35rem 1rem 0.3rem calc(1rem + var(--tuck));
     margin-left: calc(-0.6rem - var(--tuck));
