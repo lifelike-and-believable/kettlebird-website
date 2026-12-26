@@ -8,7 +8,7 @@ derived-from:
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#commission-requests: 242e431b84c9
   - story-site-request-a-commission: 9c559415463b
-tests-commit: 2cd6549b03b6fb55c9c7404987778113baa7bec6
+tests-commit: 9dc2035dd8d809fa46a29277a1e120d988edb08e
 unlocks:
   - tests/e2e/commission-form.spec.ts: on an iPhone the Deadline box ran past the form's edge (the lead, 2026-12-26), which AC-10's page-wide check can't see. It now also checks that every box stays inside the form and that the date box has iOS's button look off, the cause (AC-10). The criterion is unchanged.
 ---

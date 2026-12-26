@@ -49,7 +49,7 @@ The look of the site is recorded in `docs/STYLE_GUIDE.md` and in the Kettlebird 
 | Star runs the site | Sign-in at `/studio`; an editor organised as Comics, Art, Writing, Shop, Commissions and Site settings; preview before publishing; knowing when a change is live; help links to Star's guides on every item | epic-content-editing |
 
 The newest changes (2026-12-26):
-- **A commission request form** (design-commission-request-form, docs/specs/commission-request-form.md): a first version on the live site for Star to react to. It asks for a name, email, what they'd like, an optional deadline, the idea and up to 4 pictures, and emails them to commissions@kettlebird.com, a mailbox at DreamHost. It shows while commissions are open, and the site keeps no copy.
+- **A commission request form** (design-commission-request-form, docs/specs/commission-request-form.md): a first version on the live site for Star to react to. It asks for a name, email, what they'd like, an optional deadline, the idea and up to 4 pictures, and emails them to commissions@kettlebird.com, a mailbox at DreamHost. It shows while commissions are open, and the site keeps no copy. Each request can also post a short alert in a Discord channel, with none of the client's details; it's off until the channel's webhook is set in Vercel.
 
 Earlier (2026-11-09):
 - **Smaller folders on a computer** (design-portfolio-size, docs/specs/portfolio-size.md), the lead's change request: rows at most 240 pixels tall (half the size) and the phone's tab sizes at every width, so several folders show at once on a large screen; subfolder grids at most 3 × 3 on a computer, with the count under every thumbnail. Phones are unchanged.
@@ -140,3 +140,4 @@ Search engines list the site only once its address is `https://kettlebird.com` (
 | 2026-11-08 | Brought up to date after the folders and typewriter builds: the newest changes, the story's white sheet and typewriter, the artwork and subfolders waiting on Star, and the editor's subfolder check. |
 | 2026-11-09 | Brought up to date: smaller folders on a computer, oldest first in a subfolder, the Subfolders list fix, test changes that follow a spec, rules-for-robots 5.3.0, the Commissions layout waiting on Star, and the subfolder steps confirmed so far. |
 | 2026-12-26 | The first commission request form, live for Star's feedback, and the decisions it leaves. |
+| 2026-12-26 | The Discord alert for commission requests. |

@@ -4,5 +4,6 @@ declare module 'astro:env/server' {
 	export const COMMISSIONS_SMTP_USER: string | undefined;	
 	export const COMMISSIONS_SMTP_HOST: string | undefined;	
 	export const COMMISSIONS_SMTP_PORT: string | undefined;	
+	export const COMMISSIONS_DISCORD_WEBHOOK: string | undefined;	
 	export const COMMISSIONS_EMAIL: string | undefined;	
 }

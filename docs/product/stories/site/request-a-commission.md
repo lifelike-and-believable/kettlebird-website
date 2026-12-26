@@ -2,7 +2,7 @@
 id: story-site-request-a-commission
 status: approved
 derived-from:
-  - requirements-commissions#REQ-commissions-4: 8b2b6791c47c
+  - requirements-commissions#REQ-commissions-4: 77d0fff5cc01
   - persona-commission-client#goals: 94a5f248cb6c
   - persona-commission-client#frustrations: bf4363305ada
   - persona-artist#goals: f3044c738f84
