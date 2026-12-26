@@ -1,4 +1,4 @@
-// Where the Commissions page's form posts. Emails the request to Star from the commissions mailbox.
+// Where the Commissions page's form posts. Emails the request to Star's commissions address.
 // Astro refuses posts from other sites (security.checkOrigin). Spec: docs/specs/commission-request-form.md.
 export const prerender = false;
 
@@ -8,14 +8,15 @@ import nodemailer from 'nodemailer';
 import { receiveRequest, type OutgoingMail } from '../../lib/commissions/receive';
 import { limiter } from '../../lib/commissions/request';
 
-/** The mailbox that sends, and, unless COMMISSIONS_EMAIL says otherwise, receives (the lead, 2026-12-26: "for now"). */
-const MAILBOX = 'commissions@kettlebird.com';
+/** Where requests go, unless COMMISSIONS_EMAIL says otherwise (the lead, 2026-12-26: "for now"). It only forwards,
+ * so it can't sign in: a full mailbox, COMMISSIONS_SMTP_USER, does the sending. */
+const REQUESTS_TO = 'commissions@kettlebird.com';
 const allowed = limiter(5, 60 * 60 * 1000);
 
 function mailer(): ((mail: OutgoingMail) => Promise<unknown>) | undefined {
+  const user = getSecret('COMMISSIONS_SMTP_USER');
   const pass = getSecret('COMMISSIONS_SMTP_PASSWORD');
-  if (!pass) return undefined;
-  const user = getSecret('COMMISSIONS_SMTP_USER') || MAILBOX;
+  if (!user || !pass) return undefined;
   const port = Number(getSecret('COMMISSIONS_SMTP_PORT') || 587);
   const transport = nodemailer.createTransport({
     host: getSecret('COMMISSIONS_SMTP_HOST') || 'smtp.dreamhost.com',
@@ -32,7 +33,7 @@ function mailer(): ((mail: OutgoingMail) => Promise<unknown>) | undefined {
     transport.sendMail({
       ...mail,
       from: { name: 'Kettlebird commission form', address: user },
-      to: getSecret('COMMISSIONS_EMAIL') || MAILBOX,
+      to: getSecret('COMMISSIONS_EMAIL') || REQUESTS_TO,
     });
 }
 

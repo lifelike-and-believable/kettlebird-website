@@ -9,7 +9,7 @@ export interface OutgoingMail {
   attachments: { filename: string; content: Buffer; contentType: string }[];
 }
 export interface ReceiveOptions {
-  /** Sends the email, or undefined when the site has no mailbox password. */
+  /** Sends the email, or undefined when the site has no mailbox to send from. */
   send?: (mail: OutgoingMail) => Promise<unknown>;
   /** Whether this visitor may send another now. */
   allow: () => boolean;
@@ -32,7 +32,7 @@ export async function receiveRequest(form: FormData, { send, allow }: ReceiveOpt
   if (Object.keys(problems).length) return { status: 400, body: { ok: false, problems } };
 
   if (!send) {
-    console.error('[commissions] A request could not be sent: COMMISSIONS_SMTP_PASSWORD is not set.');
+    console.error('[commissions] A request could not be sent: COMMISSIONS_SMTP_USER and COMMISSIONS_SMTP_PASSWORD must both be set.');
     return { status: 503, body: { ok: false } };
   }
   if (!allow()) return { status: 429, body: { ok: false } };

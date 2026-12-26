@@ -48,7 +48,7 @@ The Commissions page's own parts: a beige panel with a 3px ink border and sharp 
 
 ## Where requests go
 
-By email to commissions@kettlebird.com (the lead, 2026-12-26: "for now"), from the same mailbox, with the client's address as the reply address. The address is a setting of the site, so it can change without a change to the code. Nothing is stored: Sanity's content is public, so a request must never go there (epic-content-editing, out of scope).
+By email to commissions@kettlebird.com (the lead, 2026-12-26: "for now"), with the client's address as the reply address. That address only forwards, and the lead prefers to keep it so for now, so the site sends from a full mailbox of the lead's; only whoever receives requests sees which. Both are settings of the site, so they can change without a change to the code. Nothing is stored: Sanity's content is public, so a request must never go there (epic-content-editing, out of scope).
 
 ## Accessibility
 

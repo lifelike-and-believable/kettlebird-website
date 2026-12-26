@@ -3,7 +3,7 @@ id: spec-commission-request-form
 status: implemented
 derived-from:
   - design-commission-request-form#the-form: 478e3bafa0a9
-  - design-commission-request-form#where-requests-go: b807a3bd52ff
+  - design-commission-request-form#where-requests-go: 4c8aca1e19ac
   - design-commission-request-form#accessibility: 987482ea09e1
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#commission-requests: 8989acde104b
@@ -39,7 +39,7 @@ The only way to ask for a commission is an email the client has to write from sc
 | AC-8 | When the email can't be sent (no password set: 503; the mail server refuses: 502; too many: 429), the client is told, keeps every answer, and is given Star's contact email. The log says why, and holds nothing the client wrote. | test: unit "receiving a request"; e2e "cannot be sent" | docs-site-settings#commission-requests |
 | AC-9 | In the editor's preview, Send posts nothing and says so. | test: e2e "in the preview" | story-site-request-a-commission |
 | AC-10 | At 320, 390 and 1280 px with problems showing, nothing scrolls sideways and axe finds nothing in the form; with text at 200% the page still doesn't scroll sideways. | test: e2e "reflow and axe"; e2e reflow | story-site-request-a-commission |
-| AC-11 | A request sent on the deployed site arrives at commissions@kettlebird.com with its pictures, and replying to it writes to the client. | manual: send one after the password is set | docs-site-settings#commission-requests |
+| AC-11 | A request sent on the deployed site arrives at commissions@kettlebird.com with its pictures, and replying to it writes to the client. | manual: send one with 4 pictures after the sending mailbox is set | docs-site-settings#commission-requests |
 
 ## Scope
 
@@ -53,13 +53,13 @@ The only way to ask for a commission is an email the client has to write from sc
 
 ## Settings
 
-Read when a request arrives, never during a build. Only the password must be set, in Vercel.
+Read when a request arrives, never during a build. The first two must be set, in Vercel.
 
 | Name | Default |
 |---|---|
-| `COMMISSIONS_SMTP_PASSWORD` | none: the form says it can't send |
+| `COMMISSIONS_SMTP_USER` (the full mailbox that signs in and sends) | none: the form says it can't send |
+| `COMMISSIONS_SMTP_PASSWORD` (that mailbox's password) | none: the form says it can't send |
 | `COMMISSIONS_EMAIL` (where requests go) | commissions@kettlebird.com |
-| `COMMISSIONS_SMTP_USER` (the mailbox that sends) | commissions@kettlebird.com |
 | `COMMISSIONS_SMTP_HOST` | smtp.dreamhost.com |
 | `COMMISSIONS_SMTP_PORT` | 587, with TLS required before the password is sent |
 
@@ -68,7 +68,8 @@ Read when a request arrives, never during a build. Only the password must be set
 - Vercel functions allow outgoing mail on ports 465 and 587, not 25 (Vercel, "How to send emails from an application on Vercel", read 2026-12-26).
 - A Vercel function accepts 4.5 MB by default (20 MB is an opt-in beta). Four pictures of 1,000,000 bytes and the text fit.
 - DreamHost's server is smtp.dreamhost.com, port 587 with STARTTLS; a mailbox may send to 100 recipients an hour, and is blocked when it goes over (DreamHost help, read 2026-12-26).
-- kettlebird.com's nameservers are DreamHost's. That its mail is there too, and that the mailbox exists, is assumed until AC-11.
+- kettlebird.com's nameservers are DreamHost's. commissions@kettlebird.com is a forward-only address there (the lead, 2026-12-26).
+- A forward-only address can't send or store email, and can't forward to AOL, Comcast, Microsoft or Verizon addresses. Messages may be up to 40 MB as encoded; a full request is about 5.5 MB. DreamHost states no separate limit for forwarding (DreamHost help, "Modifying an email address", "Add a forward-only email address" and "SMTP quota limits", read 2026-12-26).
 
 ## Risks and decisions
 
