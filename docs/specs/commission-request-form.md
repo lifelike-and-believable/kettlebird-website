@@ -8,7 +8,7 @@ derived-from:
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#commission-requests: 8989acde104b
   - story-site-request-a-commission: 16195daeda40
-tests-commit: pending
+tests-commit: 2cd6549b03b6fb55c9c7404987778113baa7bec6
 ---
 
 # Commission request form

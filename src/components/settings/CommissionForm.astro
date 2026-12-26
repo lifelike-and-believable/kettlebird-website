@@ -1,0 +1,470 @@
+---
+// The Commissions page's request form: who's asking, what they'd like, their idea, a deadline and
+// reference pictures, emailed to Star. Shown only while commissions are open.
+// Design: docs/design/commission-request-form.md. Spec: docs/specs/commission-request-form.md.
+import Arrow from '../Arrow.astro';
+import { LIMITS, NOT_SURE } from '../../lib/commissions/request';
+
+interface Props {
+  /** The commission types to choose from. With none, the question takes a few words instead. */
+  types: { name: string; priceRange?: string }[];
+  /** The address to offer when the form can't send. */
+  email: string;
+}
+const { types, email } = Astro.props;
+---
+
+<section class="request" id="request" aria-labelledby="request-heading">
+  <h2 class="request__heading" id="request-heading">Request a commission</h2>
+  <noscript><p class="request__lead">This form needs JavaScript. You can email me instead, with the button above.</p></noscript>
+
+  <form class="request__form" action="/api/commission-request" method="post" enctype="multipart/form-data" novalidate hidden data-email={email}>
+    <p class="request__lead">Tell me what you have in mind. Everything is needed unless it says optional.</p>
+
+    <div class="request__pair">
+      <div class="field">
+        <label for="request-name">Your name</label>
+        <input id="request-name" name="name" type="text" autocomplete="name" maxlength={LIMITS.name} required aria-describedby="request-name-problem" />
+        <p class="field__problem" id="request-name-problem" data-problem="name"></p>
+      </div>
+      <div class="field">
+        <label for="request-email">Your email</label>
+        <input id="request-email" name="email" type="email" autocomplete="email" maxlength={LIMITS.email} required aria-describedby="request-email-problem" />
+        <p class="field__problem" id="request-email-problem" data-problem="email"></p>
+      </div>
+    </div>
+
+    <div class="request__pair">
+      <div class="field">
+        <label for="request-type">What would you like?</label>
+        {types.length > 0 ? (
+          <select id="request-type" name="type" required aria-describedby="request-type-problem">
+            <option value="">Choose one</option>
+            {types.map((type) => <option value={type.name}>{type.priceRange ? `${type.name} (${type.priceRange})` : type.name}</option>)}
+            <option value={NOT_SURE}>{NOT_SURE}</option>
+          </select>
+        ) : (
+          <input id="request-type" name="type" type="text" maxlength={LIMITS.type} placeholder="A portrait, a comic page…" required aria-describedby="request-type-problem" />
+        )}
+        <p class="field__problem" id="request-type-problem" data-problem="type"></p>
+      </div>
+      <div class="field">
+        <label for="request-deadline">Deadline <span class="field__optional">(optional)</span></label>
+        <input id="request-deadline" name="deadline" type="date" aria-describedby="request-deadline-problem" />
+        <p class="field__problem" id="request-deadline-problem" data-problem="deadline"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="request-idea">Your idea</label>
+      <p class="field__hint" id="request-idea-hint">Who or what should I draw? Add the pose, mood, colours and background, if you know them.</p>
+      <textarea id="request-idea" name="idea" rows="7" maxlength={LIMITS.idea} required aria-describedby="request-idea-hint request-idea-problem"></textarea>
+      <p class="field__problem" id="request-idea-problem" data-problem="idea"></p>
+    </div>
+
+    <div class="field" role="group" aria-labelledby="request-pictures-label">
+      <span class="field__label" id="request-pictures-label">Reference pictures <span class="field__optional">(optional)</span></span>
+      <p class="field__hint" id="request-pictures-hint">Up to {LIMITS.pictures} pictures. You can add links to more in your idea.</p>
+      <!-- A button of its own: the browser's file box would always say "No file chosen", as the pictures are listed below it. -->
+      <button id="request-pictures" type="button" class="request__add" aria-describedby="request-pictures-hint request-pictures-problem">Add pictures</button>
+      <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden />
+      <ul class="request__pictures" aria-label="Pictures to send"></ul>
+      <p class="field__problem" id="request-pictures-problem" data-problem="pictures"></p>
+    </div>
+
+    <!-- For robots only: people never see it. A request with it filled in isn't sent. -->
+    <div class="request__trap" aria-hidden="true">
+      <label for="request-website">Leave this empty</label>
+      <input id="request-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="request__privacy">Your request comes to me by email. The site doesn't keep a copy.</p>
+    <button type="submit" class="highlighter-btn highlighter-btn--green">
+      <span data-label>Send request</span><Arrow kind="next" class="arrow-inline" />
+    </button>
+  </form>
+
+  <div class="request__status" role="status"></div>
+</section>
+
+<script>
+  import { smallPicture } from '../../lib/commissions/pictures';
+  import { checkRequest, LIMITS, PROBLEMS, readRequest, type Field, type Problems } from '../../lib/commissions/request';
+
+  const form = document.querySelector<HTMLFormElement>('.request__form');
+  if (form) start(form);
+
+  function start(form: HTMLFormElement) {
+    const section = form.closest('section')!;
+    const status = section.querySelector<HTMLElement>('.request__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.querySelector<HTMLElement>('[data-label]')!;
+    const picker = form.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const add = form.querySelector<HTMLButtonElement>('#request-pictures')!;
+    const list = form.querySelector<HTMLUListElement>('.request__pictures')!;
+    const deadline = form.querySelector<HTMLInputElement>('#request-deadline')!;
+    const pictures: { name: string; blob: Blob }[] = [];
+    let busy = false;
+    form.hidden = false;
+
+    const today = () => {
+      const now = new Date();
+      return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    };
+    deadline.min = today();
+
+    const control = (field: string) => form.querySelector<HTMLElement>(`#request-${field}`);
+    const say = (field: Field, message = '') => {
+      const place = form.querySelector<HTMLElement>(`[data-problem="${field}"]`);
+      if (place) place.textContent = message;
+      if (message) control(field)?.setAttribute('aria-invalid', 'true');
+      else control(field)?.removeAttribute('aria-invalid');
+    };
+    const show = (problems: Problems) => {
+      for (const field of ['name', 'email', 'type', 'deadline', 'idea', 'pictures'] as const) say(field, problems[field]);
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    };
+    const tell = (...parts: (string | Node)[]) => {
+      const p = document.createElement('p');
+      p.append(...parts);
+      status.replaceChildren(p);
+    };
+    const address = () => {
+      const link = document.createElement('a');
+      link.href = `mailto:${form.dataset.email}`;
+      link.textContent = form.dataset.email ?? '';
+      return link;
+    };
+
+    // A problem goes as soon as its answer changes; it's checked again on Send.
+    form.addEventListener('input', (event) => {
+      const name = (event.target as HTMLInputElement).name;
+      if (name) say(name as Field);
+    });
+
+    const draw = () => {
+      list.replaceChildren(
+        ...pictures.map((picture) => {
+          const item = document.createElement('li');
+          const image = document.createElement('img');
+          image.alt = '';
+          image.src = URL.createObjectURL(picture.blob);
+          image.onload = () => URL.revokeObjectURL(image.src);
+          const name = document.createElement('span');
+          name.textContent = picture.name;
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.textContent = 'Remove';
+          remove.setAttribute('aria-label', `Remove ${picture.name}`);
+          remove.addEventListener('click', () => {
+            pictures.splice(pictures.indexOf(picture), 1);
+            say('pictures');
+            draw();
+            add.focus();
+          });
+          item.append(image, name, remove);
+          return item;
+        }),
+      );
+    };
+
+    add.addEventListener('click', () => picker.click());
+    let adding: Promise<void> = Promise.resolve();
+    picker.addEventListener('change', () => {
+      const chosen = [...(picker.files ?? [])];
+      // Emptied, so the same picture can be chosen again after Remove.
+      picker.value = '';
+      say('pictures');
+      adding = adding.then(async () => {
+        for (const file of chosen) {
+          if (pictures.length >= LIMITS.pictures) {
+            say('pictures', PROBLEMS.picturesMany);
+            break;
+          }
+          const blob = await smallPicture(file);
+          if (blob) pictures.push({ name: file.name, blob });
+          else say('pictures', `${file.name} couldn't be read. Try a JPEG or PNG.`);
+          draw();
+        }
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      status.replaceChildren();
+      const request = readRequest((field) => new FormData(form).get(field));
+      const problems = checkRequest(request, today());
+      // A date the browser couldn't read arrives empty; say so rather than lose it.
+      if (deadline.validity.badInput) problems.deadline = PROBLEMS.deadlineBad;
+      show(problems);
+      if (Object.keys(problems).length) return;
+      // In the editor's preview the form can be tried, and nothing goes.
+      if (document.getElementById('kb-preview')) {
+        tell('This is a preview, so nothing was sent.');
+        return;
+      }
+
+      busy = true;
+      button.setAttribute('aria-disabled', 'true');
+      label.textContent = 'Sending…';
+      try {
+        await adding;
+        const body = new FormData(form);
+        pictures.forEach((picture, i) => body.append('pictures', picture.blob, `reference-${i + 1}.jpg`));
+        const response = await fetch(form.action, { method: 'POST', body });
+        const result = (await response.json().catch(() => ({}))) as { ok?: boolean; problems?: Problems };
+        if (response.ok && result.ok) {
+          const thanks = document.createElement('div');
+          thanks.className = 'request__thanks';
+          thanks.tabIndex = -1;
+          const heading = document.createElement('h3');
+          heading.textContent = 'Thank you! Your request is on its way.';
+          const next = document.createElement('p');
+          next.textContent = `I'll reply to ${request.email} as soon as I can.`;
+          thanks.append(heading, next);
+          form.remove();
+          status.replaceChildren(thanks);
+          thanks.focus();
+        } else if (result.problems) {
+          show(result.problems);
+        } else if (response.status === 429) {
+          tell('You’ve sent a few requests already. Try again in an hour, or email me at ', address(), '.');
+        } else {
+          tell("Your request couldn't be sent. Nothing you wrote is lost: try again, or email me at ", address(), '.');
+        }
+      } catch {
+        tell("Your request couldn't be sent. Nothing you wrote is lost: try again, or email me at ", address(), '.');
+      } finally {
+        busy = false;
+        button.removeAttribute('aria-disabled');
+        label.textContent = 'Send request';
+      }
+    });
+  }
+</script>
+
+<style>
+  .request {
+    /* From the screen's width, so enlarged text keeps its room (WCAG 1.4.10 reflow). */
+    padding: clamp(12px, 4vw, 32px);
+    overflow-wrap: anywhere;
+    border: 3px solid var(--color-ink, #2b2b2b);
+    background: var(--color-beige, #f5f1e8);
+    scroll-margin-top: 1rem;
+  }
+
+  .request__heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+
+  .request__form:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .request__lead,
+  .request__privacy {
+    margin: 0;
+  }
+
+  .request__privacy {
+    font-size: 0.95rem;
+  }
+
+  /* Two answers side by side where there's room, one under the other on a phone or with enlarged text. */
+  .request__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .field label,
+  .field__label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .field__optional {
+    font-weight: 400;
+  }
+
+  .field__hint {
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: 'DM Sans', sans-serif;
+    /* 1rem or more: iPhones zoom the page in on smaller text. */
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink, #2b2b2b);
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 3px solid var(--color-ink, #2b2b2b);
+    border-radius: 0;
+    background-color: #fff;
+  }
+
+  .field input::placeholder {
+    color: #595959;
+    opacity: 1;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field select {
+    appearance: none;
+    text-overflow: ellipsis;
+    padding-right: 2.25rem;
+    /* The site's own triangle (src/lib/arrows.ts), pointing down. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 8 L18.5 8 L12 18 Z' fill='%232b2b2b' stroke='%232b2b2b' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 1.1rem;
+  }
+
+  .request__add,
+  .request__pictures :global(button) {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink, #2b2b2b);
+    background: var(--color-beige, #f5f1e8);
+    border: 3px solid var(--color-ink, #2b2b2b);
+    border-radius: 0;
+    min-height: 2.75rem;
+    padding: 0.35rem 1rem;
+    max-width: 100%;
+    cursor: pointer;
+  }
+
+  .request__add {
+    align-self: flex-start;
+  }
+
+  @media (hover: hover) {
+    .request__add:hover,
+    .request__pictures :global(button:hover) {
+      background: var(--color-yellow, #f4ce6a);
+    }
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible,
+  .request__add:focus-visible,
+  .request__pictures :global(button:focus-visible),
+  .request :global(.highlighter-btn:focus-visible) {
+    outline: 2px solid var(--color-dark-purple, #4a4063);
+    outline-offset: 2px;
+  }
+
+  .field [aria-invalid='true'] {
+    border-color: #a3182a;
+  }
+
+  .field__problem {
+    font-weight: 700;
+    color: #a3182a;
+    margin: 0;
+  }
+
+  .field__problem:empty {
+    display: none;
+  }
+
+  .request__pictures {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    max-width: 30rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .request__pictures:empty {
+    display: none;
+  }
+
+  .request__pictures :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .request__pictures :global(img) {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border: 2px solid var(--color-ink, #2b2b2b);
+  }
+
+  /* The name takes the room left; Remove goes under it only when there's too little. */
+  .request__pictures :global(span) {
+    flex: 1 1 5rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .request__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .request__form button[type='submit'] {
+    align-self: flex-start;
+    /* Browsers put grey behind a button; only the highlighter's ink should show. */
+    background-color: transparent;
+  }
+
+  .request__form button[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .request__status :global(p) {
+    margin: 1rem 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .request__status :global(.request__thanks) {
+    padding: 1.25rem;
+    border: 3px solid var(--color-ink, #2b2b2b);
+    background: var(--color-green, #a8d5ba);
+    outline: none;
+  }
+
+  .request__status :global(.request__thanks h3) {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .request__status :global(.request__thanks p) {
+    margin-top: 0.25rem;
+  }
+</style>
