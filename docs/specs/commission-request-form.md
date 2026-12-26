@@ -9,6 +9,8 @@ derived-from:
   - docs-site-settings#commission-requests: 8989acde104b
   - story-site-request-a-commission: 16195daeda40
 tests-commit: 2cd6549b03b6fb55c9c7404987778113baa7bec6
+unlocks:
+  - tests/e2e/commission-form.spec.ts: on an iPhone the Deadline box ran past the form's edge (the lead, 2026-12-26), which AC-10's page-wide check can't see. It now also checks that every box stays inside the form and that the date box has iOS's button look off, the cause (AC-10). The criterion is unchanged.
 ---
 
 # Commission request form
@@ -74,6 +76,7 @@ Read when a request arrives, never during a build. The first two must be set, in
 ## Risks and decisions
 
 - **The count of 5 an hour is kept in memory,** so each running copy of the site counts on its own and a restart forgets. It slows a flood and doesn't rule one out. If spam comes, a Vercel Firewall rate limit on `/api/commission-request` is the next step.
+- **The Deadline box turns off the browser's own look** (`appearance: none`). With it, iOS puts the padding and border outside the width (WebKit bug 301648, open on iOS 26.5), so the box ran about 30 px past the form. The tests run in Chromium, which doesn't do this, so the fix is confirmed on an iPhone.
 - **No email goes to the client.** A form that emails whatever address is typed into it can be used to send junk to strangers.
 - **Pictures are remade as JPEGs,** so what reaches Star's inbox is a picture and not another kind of file, and the place a photo was taken is dropped with the rest of its hidden data.
 - **A page opened before commissions closed can still send.** Star gets an email they can decline.
