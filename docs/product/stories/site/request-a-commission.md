@@ -20,5 +20,6 @@ As a commission client, I want to send Star my idea, with my reference pictures 
 - While commissions are open, the Commissions page has a form that asks for my name, my email, what I'd like, my idea, a deadline if I have one, and reference pictures.
 - If something is missing or wrong, the form says what and where, and keeps what I wrote.
 - Star gets the request as an email with my pictures, and replying to it reaches me.
+- Star can also get a short alert on Discord when a request arrives. It has none of my words, my name or my address.
 - I'm told that my request was sent, or that it wasn't and how to reach Star instead.
 - While commissions are closed, there's no form.
