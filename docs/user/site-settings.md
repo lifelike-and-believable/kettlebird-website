@@ -10,6 +10,7 @@ derived-from:
   - design-site-settings#what-changes-on-the-site: 8b3aacf39b4d
   - design-site-settings#states-and-errors: 77a40c91e4c3
   - design-know-when-live#flow: 97e0aab80d39
+  - design-commission-request-form: c16ae919cf93
   - story-content-editing-site-settings: bf5491c1a296
 ---
 
@@ -53,7 +54,7 @@ What visitors see:
 | | Open | Closed |
 |---|---|---|
 | The banner at the top of the Commissions page | Green: "Commissions are open. Email me to get started." with **Contact me** | Orange: "Commissions are closed." and your note |
-| The rest of the Commissions page | Your commission types and prices, How it works, and Ready to order? with **Email me to get started** | "These are the kinds of commission I take, for when they open again.", then your commission types and prices. How it works, Ready to order? and the email buttons are left out. At the end: "Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page." (left out if you have no social links) |
+| The rest of the Commissions page | Your commission types and prices, How it works, Ready to order? with **Email me to get started**, and the form, **Request a commission** | "These are the kinds of commission I take, for when they open again.", then your commission types and prices. How it works, Ready to order?, the email buttons and the form are left out. At the end: "Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page." (left out if you have no social links) |
 | Get in touch, on the about page | Reads "For commission inquiries, collaboration ideas, or just to say hi:" | Reads "To ask about collaborations, or just to say hi:" |
 
 Your commission types themselves (names, prices, examples) are in the **Commissions** section of the menu, not here: see [Editing your art, writing, shop and commissions](editing-your-site.md).
@@ -61,6 +62,24 @@ Your commission types themselves (names, prices, examples) are in the **Commissi
 Don't mention whether commissions are open in your home page text or your bio: the Commissions page says that, and changes when you do.
 
 Search results and shared links to the Commissions page also say whether commissions are open, after the next time those sites check the page.
+
+## Commission requests
+
+While commissions are open, your Commissions page ends with a form, **Request a commission**. It asks for:
+
+| Question | What the client gives |
+|---|---|
+| **Your name**, **Your email** | Who's asking, and where you reply. |
+| **What would you like?** | One of your commission types, listed with their prices, or "Something else, or not sure yet". If you have no commission types on the site, they write a few words instead. |
+| **Deadline** (optional) | A date, today or later. |
+| **Your idea** | Up to 5,000 characters. |
+| **Reference pictures** (optional) | Up to 4. They're made smaller before they're sent, so ask for the full size if you need it. |
+
+Each request comes to you as one email, to commissions@kettlebird.com, with the pictures attached. **Reply to that email and your answer goes to the client.** The site doesn't keep a copy, so keep the email until you've finished with it.
+
+Nobody has paid or been promised anything by sending the form: the client sees "Thank you! Your request is on its way." and that you'll reply as soon as you can.
+
+If a request can't be sent, the client is told so, keeps what they wrote, and is offered your **Contact email** instead. To change what the form asks, or where requests go, ask the lead.
 
 ## Your about page
 

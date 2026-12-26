@@ -1,0 +1,81 @@
+---
+id: design-commission-request-form
+status: approved
+derived-from:
+  - story-site-request-a-commission: 16195daeda40
+  - persona-commission-client#goals: 94a5f248cb6c
+  - persona-commission-client#frustrations: bf4363305ada
+  - persona-artist#goals: f3044c738f84
+  - requirements-commissions#REQ-commissions-4: 8b2b6791c47c
+---
+
+# Commission request form: design
+
+<!-- docs/design/commission-request-form.md. The lead asked (2026-12-26) for a working form in the site's style, so
+Star can say what to add or change. It is a first version to react to, not a settled one: "Questions for Star"
+lists what it leaves open. The mock-ups are screenshots of the build (render.mjs), in
+docs/design/mockups/commission-request-form/. -->
+
+## Personas
+
+- persona-commission-client: wants to start a request without back-and-forth about what to send (#goals), and is frustrated by writing a long email and then being asked for details they could have given at the start (#frustrations). The form asks for those details once.
+- persona-artist: opens and closes commissions as circumstances change (#goals). The form follows the same switch, and requests arrive as email, which Star already uses for commissions.
+
+## The form
+
+It sits on the Commissions page under **Ready to order?**, headed **Request a commission** (mock-up 1), and shows only while commissions are open. The email buttons stay. Step 1 of How it works, and Ready to order?, now name the form as well as email.
+
+| Question | Kind | Needed |
+|---|---|---|
+| **Your name** | A line | Yes |
+| **Your email** | A line | Yes |
+| **What would you like?** | A list of Star's commission types with their prices, then "Something else, or not sure yet". With no commission types published, a line for the client's own words | Yes |
+| **Deadline** | A date, today or later | No |
+| **Your idea** | A few lines, up to 5,000 characters. Hint: "Who or what should I draw? Add the pose, mood, colours and background, if you know them." | Yes |
+| **Reference pictures** | **Add pictures**, up to 4. Each shows small with its name and **Remove** | No |
+
+Then "Your request comes to me by email. The site doesn't keep a copy." and **Send request**.
+
+- **Something missing** (mock-up 3): each problem is written under its question in dark red, with the box outlined in the same colour, and the cursor goes to the first. A problem clears as its answer changes.
+- **Sent** (mock-up 5): the form gives way to a green box: "Thank you! Your request is on its way." and "I'll reply to dana@example.com as soon as I can."
+- **Not sent** (mock-up 6): "Your request couldn't be sent. Nothing you wrote is lost: try again, or email me at …", with Star's contact email. The form stays filled in.
+- **In the editor's preview,** the form can be tried, and Send says "This is a preview, so nothing was sent."
+- **Without JavaScript,** a line says to email instead.
+
+## The look
+
+The Commissions page's own parts: a beige panel with a 3px ink border and sharp corners, Nunito 700 for the heading and labels, DM Sans for the rest, white boxes with 3px ink borders, the site's drawn triangle on the list, flat buttons that turn yellow under a pointer, and the green highlighter for Send. Questions sit in pairs on a laptop and one under the other on a phone.
+
+## Where requests go
+
+By email to commissions@kettlebird.com (the lead, 2026-12-26: "for now"), from the same mailbox, with the client's address as the reply address. The address is a setting of the site, so it can change without a change to the code. Nothing is stored: Sanity's content is public, so a request must never go there (epic-content-editing, out of scope).
+
+## Accessibility
+
+- Every question has a visible label; its hint and its problem are read with it. Problems are words as well as colour; the red (#a3182a) is 6.8:1 on the panel.
+- After Send, focus goes to the first problem, or to the thanks. "Not sent" is announced.
+- Text in boxes is at least 1rem, so iPhones don't zoom in. Nothing scrolls sideways at 320 px, or with text at 200%.
+
+## Mock-ups
+
+| # | What it shows | File |
+|---|---|---|
+| 1 | The Commissions page on a laptop | `mockups/commission-request-form/1-page-laptop.png` |
+| 2 | The form filled in, on a laptop | `mockups/commission-request-form/2-filled-laptop.png` |
+| 3 | Sent with nothing filled in, on a phone | `mockups/commission-request-form/3-problems-phone.png` |
+| 4 | Filled in, on a phone | `mockups/commission-request-form/4-filled-phone.png` |
+| 5 | Sent, on a phone | `mockups/commission-request-form/5-sent-phone.png` |
+| 6 | Not sent, on a laptop | `mockups/commission-request-form/6-not-sent-laptop.png` |
+
+## For the guide
+
+A new section of Star's Site settings guide, "Commission requests": what the form asks, where requests arrive, how to reply. It isn't a guide of its own, so the help's list doesn't change.
+
+## Questions for Star
+
+1. Is anything missing? Candidates: a budget, how many characters, personal or commercial use, a social handle.
+2. Is anything there that you wouldn't ask, or would ask differently?
+3. Should clients agree to terms before sending? The terms aren't written yet.
+4. Should the form say what you won't draw?
+5. While commissions are closed, should it stay hidden, or take names for a waiting list?
+6. Should the client get a copy of their request by email?

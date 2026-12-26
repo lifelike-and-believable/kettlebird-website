@@ -19,13 +19,13 @@ The page lists each commission type, in Star's chosen order, with its name, pric
 
 ## REQ-commissions-3: How ordering works
 
-The page explains the steps of a commission (email, invoice and deposit, sketch approval, delivery) and ends with an email link to start one.
+The page explains the steps of a commission (email, invoice and deposit, sketch approval, delivery) and ends with the request form and an email link to start one.
 
 ## REQ-commissions-4: Requesting a commission
 
-A client can request a commission through a form on the site that asks for the commission type, a description, a deadline if any, and reference images, and Star receives the request. The email link stays available. The form says so when commissions are closed. (Unmet today.)
+A client can request a commission through a form on the site that asks for the commission type, a description, a deadline if any, and reference images, and Star receives the request. The email link stays available. The form is there only while commissions are open; closed, the page says so.
 
 ## Open questions
 
 1. Terms of service say "coming soon". Who writes them, and are they a launch blocker?
-2. When commissions are closed, should the form be hidden, or take waitlist requests?
+2. When commissions are closed the form is hidden (design-commission-request-form). Should it take waitlist requests instead?
