@@ -30,6 +30,13 @@ export default defineConfig({
     schema: {
       // Read only by the preview route, when a preview is requested; never during the build.
       SANITY_PREVIEW_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Read only when someone sends a commission request (docs/specs/commission-request-form.md). Without
+      // a sending mailbox (USER) and its PASSWORD the form says it can't send. The others have defaults in src/pages/api/commission-request.ts.
+      COMMISSIONS_SMTP_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
+      COMMISSIONS_SMTP_USER: envField.string({ context: 'server', access: 'secret', optional: true }),
+      COMMISSIONS_SMTP_HOST: envField.string({ context: 'server', access: 'secret', optional: true }),
+      COMMISSIONS_SMTP_PORT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      COMMISSIONS_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

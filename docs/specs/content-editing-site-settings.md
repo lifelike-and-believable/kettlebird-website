@@ -10,7 +10,7 @@ derived-from:
   - design-site-settings#for-the-spec-to-check: 980b27642e95
   - design-know-when-live: b7f62b452b90
   - docs-editing-your-site#site-settings: ce06254d5b64
-  - docs-site-settings#open-or-close-commissions: 8b32c1d65f80
+  - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#your-about-page: b0c8d2ba279d
   - docs-site-settings#the-home-page: 84165fe26b5d
   - docs-site-settings#your-contact-email-and-social-links: b1458ce66451

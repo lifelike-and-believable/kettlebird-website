@@ -12,7 +12,7 @@ derived-from:
   - design-site-search#the-move-to-kettlebirdcom: 5b40723ff6e5
   - docs-going-live#in-search-results-and-link-previews: 7e9d447ffd67
   - docs-editing-your-site#art: 8e0398a66773
-  - docs-site-settings#open-or-close-commissions: 8b32c1d65f80
+  - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
   - docs-publishing-stories#mature-content-and-content-notes: 57e020ecac9a
   - story-site-search-and-link-previews: dc03a8ed0de2
