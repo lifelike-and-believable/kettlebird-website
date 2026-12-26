@@ -44,11 +44,14 @@ The look of the site is recorded in `docs/STYLE_GUIDE.md` and in the Kettlebird 
 | Comics | Series and chapter pages; a reader with First, Previous, Next and Newest, all pages of a chapter on one sheet, sharing, screen reader announcements; two pages side by side and a page-flip on wide screens, per comic; panel by panel, with panels found when Star uploads and corrected by Star in the editor; on a computer, pages that fit the screen, the width or the height, set per comic by Star and choosable by fans | epic-comic-reader, epic-comic-reader-flip-and-panels, design-comic-page-width |
 | Writing | Stories read on the site, as one-shots or in chapters, with scene breaks and Star's pictures, on a white sheet that comes out of a typewriter as fans scroll; Star uploads each chapter as a Word document; stories with mature or explicit content ask before showing the text; news | epic-story-reader, design-story-import, design-story-mature-content, design-story-text-frame, design-story-typewriter |
 | Shop | Products by category, each linking to Ko-fi | requirements-shop (REQ-shop-1) |
-| Commissions | Open or closed, types and prices, how it works, and an email link to start | requirements-commissions (REQ-commissions-1 to 3) |
+| Commissions | Open or closed, types and prices, how it works, an email link to start, and a request form that emails Star, with reference pictures | requirements-commissions (REQ-commissions-1 to 4), design-commission-request-form |
 | About and contact | Star's about page, quick facts and social links | design-site-settings |
 | Star runs the site | Sign-in at `/studio`; an editor organised as Comics, Art, Writing, Shop, Commissions and Site settings; preview before publishing; knowing when a change is live; help links to Star's guides on every item | epic-content-editing |
 
-The newest changes (2026-11-09):
+The newest changes (2026-12-26):
+- **A commission request form** (design-commission-request-form, docs/specs/commission-request-form.md): a first version on the live site for Star to react to. It asks for a name, email, what they'd like, an optional deadline, the idea and up to 4 pictures, and emails them to commissions@kettlebird.com, a mailbox at DreamHost. It shows while commissions are open, and the site keeps no copy.
+
+Earlier (2026-11-09):
 - **Smaller folders on a computer** (design-portfolio-size, docs/specs/portfolio-size.md), the lead's change request: rows at most 240 pixels tall (half the size) and the phone's tab sizes at every width, so several folders show at once on a large screen; subfolder grids at most 3 × 3 on a computer, with the count under every thumbnail. Phones are unchanged.
 - **Oldest first in a subfolder** (design-portfolio-order, docs/specs/portfolio-order.md): each subfolder has **Order of pieces**, newest or oldest first, for its thumbnail, its open row and full screen; the sections stay newest first, and a subfolder still sits where its newest piece would be. Pieces with the same date now come in title order.
 - **A fix in the editor:** subfolders' rows in the Subfolders list read "Invalid preview config"; they now read "Fan Work · 2 × 2 · 4 pieces", with "Oldest first" when it's set.
@@ -67,10 +70,10 @@ Earlier (2026-11-08):
 
 ### Features waiting on decisions
 
-1. **Requesting a commission through a form** (REQ-commissions-4, unmet). Before an epic:
-   - where requests go (Star's email, a private list in the editor, or both; never the site's public content);
-   - whether the form hides, or takes waitlist requests, when commissions are closed;
-   - whether the terms of service ("coming soon" today) are written first, and by whom.
+1. **What the commission request form should become** (REQ-commissions-4). The first version is live; Star says what to add or change. The questions are at the end of design-commission-request-form, among them:
+   - whether the form hides, as now, or takes waitlist requests, when commissions are closed;
+   - whether clients agree to terms of service first ("coming soon" today), and who writes them;
+   - what else it asks, such as a budget or how many characters.
 2. **Buying on the site** (REQ-shop-2, unmet: products link to Ko-fi today). Before an epic:
    - the payment provider;
    - who handles sales tax, shipping and fulfilment (Star, or a print-on-demand service);
@@ -113,7 +116,7 @@ Search engines list the site only once its address is `https://kettlebird.com` (
 | 3A. Comic reader | Done, and extended: page-flip, two pages side by side, panel by panel with panels found automatically, and page sizes on a computer. Built without panzoom. |
 | 3B. Written works page-flip | Replaced: stories read as web pages, which suit phones and screen readers better than a page-flip (epic-story-reader), uploaded from Word documents with their pictures. |
 | 3C. Commerce | In part: the shop lists products and links to Ko-fi; buying on the site is open (above). |
-| 3D. Commission requests | In part: the commissions page; the request form is open (above). Google Forms and a public queue board weren't used. |
+| 3D. Commission requests | In part: the commissions page and a first request form, waiting on Star's feedback (above). Google Forms and a public queue board weren't used. |
 | 4. Core pages | Done: home, about, news, contact links, the header and its phone menu, the page-not-found page. |
 | 5. Interactivity | Done where it serves reading: the page-flip, zoom, motion that respects reduced motion, the site's icon, link previews. Decorative effects (ink splatter, parallax) weren't taken up. Search engines are ready for the launch: a sitemap, structured data and listing from kettlebird.com. |
 | 6. Content | Star's, through the editor, with the publishing guides; ongoing. |
@@ -136,3 +139,4 @@ Search engines list the site only once its address is `https://kettlebird.com` (
 | 2026-11-08 | The Portfolio as folders, with subfolders, from Star's concept. |
 | 2026-11-08 | Brought up to date after the folders and typewriter builds: the newest changes, the story's white sheet and typewriter, the artwork and subfolders waiting on Star, and the editor's subfolder check. |
 | 2026-11-09 | Brought up to date: smaller folders on a computer, oldest first in a subfolder, the Subfolders list fix, test changes that follow a spec, rules-for-robots 5.3.0, the Commissions layout waiting on Star, and the subfolder steps confirmed so far. |
+| 2026-12-26 | The first commission request form, live for Star's feedback, and the decisions it leaves. |
