@@ -323,6 +323,18 @@ const { types, email } = Astro.props;
     background-color: #fff;
   }
 
+  /* With its own look on, iOS puts a date box's padding and border outside its width, so it runs past
+     the form (WebKit bug 301648). It also centres the date, and flattens an empty box. */
+  .field input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .field input[type='date']::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    text-align: left;
+  }
+
   .field input::placeholder {
     color: #595959;
     opacity: 1;
