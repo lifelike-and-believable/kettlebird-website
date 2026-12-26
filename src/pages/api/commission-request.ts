@@ -8,8 +8,8 @@ import nodemailer from 'nodemailer';
 import { receiveRequest, type OutgoingMail } from '../../lib/commissions/receive';
 import { limiter } from '../../lib/commissions/request';
 
-/** Where requests go, unless COMMISSIONS_EMAIL says otherwise (the lead, 2026-12-26: "for now"). It only forwards,
- * so it can't sign in: a full mailbox, COMMISSIONS_SMTP_USER, does the sending. */
+/** Where requests go, unless COMMISSIONS_EMAIL says otherwise (the lead, 2026-12-26: "for now"). The mailbox that
+ * signs in and sends is COMMISSIONS_SMTP_USER, which may be this one or another. */
 const REQUESTS_TO = 'commissions@kettlebird.com';
 const allowed = limiter(5, 60 * 60 * 1000);
 

@@ -3,7 +3,7 @@ id: spec-commission-request-form
 status: implemented
 derived-from:
   - design-commission-request-form#the-form: 478e3bafa0a9
-  - design-commission-request-form#where-requests-go: 4c8aca1e19ac
+  - design-commission-request-form#where-requests-go: c4596ea137ed
   - design-commission-request-form#accessibility: 987482ea09e1
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#commission-requests: 8989acde104b
@@ -68,8 +68,8 @@ Read when a request arrives, never during a build. The first two must be set, in
 - Vercel functions allow outgoing mail on ports 465 and 587, not 25 (Vercel, "How to send emails from an application on Vercel", read 2026-12-26).
 - A Vercel function accepts 4.5 MB by default (20 MB is an opt-in beta). Four pictures of 1,000,000 bytes and the text fit.
 - DreamHost's server is smtp.dreamhost.com, port 587 with STARTTLS; a mailbox may send to 100 recipients an hour, and is blocked when it goes over (DreamHost help, read 2026-12-26).
-- kettlebird.com's nameservers are DreamHost's. commissions@kettlebird.com is a forward-only address there (the lead, 2026-12-26).
-- A forward-only address can't send or store email, and can't forward to AOL, Comcast, Microsoft or Verizon addresses. Messages may be up to 40 MB as encoded; a full request is about 5.5 MB. DreamHost states no separate limit for forwarding (DreamHost help, "Modifying an email address", "Add a forward-only email address" and "SMTP quota limits", read 2026-12-26).
+- kettlebird.com's nameservers are DreamHost's. commissions@kettlebird.com is a fully hosted mailbox there, changed from forward-only so that it can sign in and send (the lead, 2026-12-26).
+- A fully hosted address can't also forward, and a forward-only one can't send. Messages may be up to 40 MB as encoded; a full request is about 5.5 MB (DreamHost help, "Add or delete an email address", "Modifying an email address" and "SMTP quota limits", read 2026-12-26).
 
 ## Risks and decisions
 
