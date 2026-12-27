@@ -36,6 +36,8 @@ export default defineConfig({
       COMMISSIONS_SMTP_USER: envField.string({ context: 'server', access: 'secret', optional: true }),
       COMMISSIONS_SMTP_HOST: envField.string({ context: 'server', access: 'secret', optional: true }),
       COMMISSIONS_SMTP_PORT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // The Discord channel that's told about each request. Without it, no alert.
+      COMMISSIONS_DISCORD_WEBHOOK: envField.string({ context: 'server', access: 'secret', optional: true }),
       COMMISSIONS_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },

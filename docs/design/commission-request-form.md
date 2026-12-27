@@ -2,11 +2,11 @@
 id: design-commission-request-form
 status: approved
 derived-from:
-  - story-site-request-a-commission: 16195daeda40
+  - story-site-request-a-commission: 9c559415463b
   - persona-commission-client#goals: 94a5f248cb6c
   - persona-commission-client#frustrations: bf4363305ada
   - persona-artist#goals: f3044c738f84
-  - requirements-commissions#REQ-commissions-4: 8b2b6791c47c
+  - requirements-commissions#REQ-commissions-4: 77d0fff5cc01
 ---
 
 # Commission request form: design
@@ -49,6 +49,16 @@ The Commissions page's own parts: a beige panel with a 3px ink border and sharp 
 ## Where requests go
 
 By email to commissions@kettlebird.com (the lead, 2026-12-26: "for now"), with the client's address as the reply address. It's a full mailbox at DreamHost (the lead, 2026-12-26), so the site can sign in to it to send as well. Where requests go and which mailbox sends are both settings of the site, so they can change without a change to the code. Nothing is stored: Sanity's content is public, so a request must never go there (epic-content-editing, out of scope).
+
+## The Discord alert
+
+Star asked (through the lead, 2026-12-26) to be told on Discord when a request comes in. The email stays the request; the alert says to go and look. After each request is emailed, the site posts one message in a Discord channel Star chooses:
+
+> **New commission request!** Deadline: 14 March 2027. Reference pictures: 2. It's in your commissions email.
+
+- **It leaves out the client's name, address, choice and idea.** Everyone in the channel can read it, and Discord keeps it, while the form tells the client that their request comes to Star by email.
+- **It never gets in the way.** If Discord is down or the channel's link stops working, the email has still gone and the client still sees the thanks.
+- **It's off until it's set up.** The channel's link is a setting of the site, kept secret, because anyone who has it can post in the channel.
 
 ## Accessibility
 

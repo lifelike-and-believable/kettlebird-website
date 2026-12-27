@@ -5,6 +5,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import nodemailer from 'nodemailer';
+import { discordAlert } from '../../lib/commissions/alert';
 import { receiveRequest, type OutgoingMail } from '../../lib/commissions/receive';
 import { limiter } from '../../lib/commissions/request';
 
@@ -47,6 +48,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   } catch {
     return json(400, { ok: false });
   }
-  const { status, body } = await receiveRequest(form, { send: mailer(), allow: () => allowed(clientAddress) });
+  const { status, body } = await receiveRequest(form, {
+    send: mailer(),
+    alert: discordAlert(getSecret('COMMISSIONS_DISCORD_WEBHOOK')),
+    allow: () => allowed(clientAddress),
+  });
   return json(status, body);
 };

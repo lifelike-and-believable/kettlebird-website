@@ -11,6 +11,8 @@ export interface OutgoingMail {
 export interface ReceiveOptions {
   /** Sends the email, or undefined when the site has no mailbox to send from. */
   send?: (mail: OutgoingMail) => Promise<unknown>;
+  /** Tells Star on Discord once the email has gone, or undefined when that isn't set up. It must not fail. */
+  alert?: (deadline: string, pictures: number) => Promise<void>;
   /** Whether this visitor may send another now. */
   allow: () => boolean;
 }
@@ -19,7 +21,7 @@ export type Outcome =
   | { status: 400; body: { ok: false; problems: Problems } }
   | { status: 429 | 502 | 503; body: { ok: false } };
 
-export async function receiveRequest(form: FormData, { send, allow }: ReceiveOptions): Promise<Outcome> {
+export async function receiveRequest(form: FormData, { send, alert, allow }: ReceiveOptions): Promise<Outcome> {
   // A field people can't see. A filled one is a robot, which is told all is well.
   if (form.get('website')) return { status: 200, body: { ok: true } };
 
@@ -41,10 +43,11 @@ export async function receiveRequest(form: FormData, { send, allow }: ReceiveOpt
       ...requestEmail(request, contents.length),
       attachments: contents.map((content, i) => ({ filename: `reference-${i + 1}.jpg`, content, contentType: 'image/jpeg' })),
     });
-    return { status: 200, body: { ok: true } };
   } catch (e) {
     // The error, never the request: what a client wrote stays out of the logs.
     console.error('[commissions] The mail server refused a request:', (e as { code?: string }).code ?? '', (e as { responseCode?: number }).responseCode ?? '');
     return { status: 502, body: { ok: false } };
   }
+  await alert?.(request.deadline, contents.length);
+  return { status: 200, body: { ok: true } };
 }

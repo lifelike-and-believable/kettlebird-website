@@ -6,9 +6,9 @@ derived-from:
   - design-commission-request-form#where-requests-go: c4596ea137ed
   - design-commission-request-form#accessibility: 987482ea09e1
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
-  - docs-site-settings#commission-requests: 8989acde104b
-  - story-site-request-a-commission: 16195daeda40
-tests-commit: 2cd6549b03b6fb55c9c7404987778113baa7bec6
+  - docs-site-settings#commission-requests: 242e431b84c9
+  - story-site-request-a-commission: 9c559415463b
+tests-commit: 9dc2035dd8d809fa46a29277a1e120d988edb08e
 unlocks:
   - tests/e2e/commission-form.spec.ts: on an iPhone the Deadline box ran past the form's edge (the lead, 2026-12-26), which AC-10's page-wide check can't see. It now also checks that every box stays inside the form and that the date box has iOS's button look off, the cause (AC-10). The criterion is unchanged.
 ---
@@ -42,15 +42,18 @@ The only way to ask for a commission is an email the client has to write from sc
 | AC-9 | In the editor's preview, Send posts nothing and says so. | test: e2e "in the preview" | story-site-request-a-commission |
 | AC-10 | At 320, 390 and 1280 px with problems showing, nothing scrolls sideways and axe finds nothing in the form; with text at 200% the page still doesn't scroll sideways. | test: e2e "reflow and axe"; e2e reflow | story-site-request-a-commission |
 | AC-11 | A request sent on the deployed site arrives at commissions@kettlebird.com with its pictures, and replying to it writes to the client. | manual: send one with 4 pictures after the sending mailbox is set | docs-site-settings#commission-requests |
+| AC-12 | After a request is emailed, and only then, one message is posted to the Discord webhook, if one is set: "**New commission request!** Deadline: (the date with its month in words, or none given). Reference pictures: (the number, or none). It's in your commissions email." It holds no name, address, choice or idea, and can't mention anyone. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
+| AC-13 | When Discord refuses, can't be reached or takes over 3 seconds, the client is still told that the request was sent. The log says why, and holds neither the webhook's address nor anything the client wrote. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
+| AC-14 | A request sent on the deployed site shows in Star's channel. | manual: send one after the webhook is set | docs-site-settings#commission-requests |
 
 ## Scope
 
 - In:
   - `src/components/settings/CommissionForm.astro`, and its place and two sentences in `CommissionsContent.astro`;
-  - `src/lib/commissions/`: `request.ts` (the checks and the email, shared by page and server), `pictures.ts` (making pictures small), `receive.ts` (what the server does);
+  - `src/lib/commissions/`: `request.ts` (the checks and the email, shared by page and server), `pictures.ts` (making pictures small), `receive.ts` (what the server does), `alert.ts` (the Discord message);
   - `src/pages/api/commission-request.ts`, made on request like the preview route; `nodemailer`;
   - `astro.config.mjs` and `.env.example`: the settings below;
-  - Tests: `tests/unit/commission-request.test.ts`, `tests/e2e/commission-form.spec.ts`.
+  - Tests: `tests/unit/commission-request.test.ts`, `tests/unit/commission-alert.test.ts`, `tests/e2e/commission-form.spec.ts`.
 - Out: terms of service, a waiting list, a copy to the client, payment, choosing the address in the editor.
 
 ## Settings
@@ -64,6 +67,7 @@ Read when a request arrives, never during a build. The first two must be set, in
 | `COMMISSIONS_EMAIL` (where requests go) | commissions@kettlebird.com |
 | `COMMISSIONS_SMTP_HOST` | smtp.dreamhost.com |
 | `COMMISSIONS_SMTP_PORT` | 587, with TLS required before the password is sent |
+| `COMMISSIONS_DISCORD_WEBHOOK` (the Discord channel's webhook address) | none: no alert |
 
 ## APIs and assumptions
 
@@ -72,9 +76,12 @@ Read when a request arrives, never during a build. The first two must be set, in
 - DreamHost's server is smtp.dreamhost.com, port 587 with STARTTLS; a mailbox may send to 100 recipients an hour, and is blocked when it goes over (DreamHost help, read 2026-12-26).
 - kettlebird.com's nameservers are DreamHost's. commissions@kettlebird.com is a fully hosted mailbox there, changed from forward-only so that it can sign in and send (the lead, 2026-12-26).
 - A fully hosted address can't also forward, and a forward-only one can't send. Messages may be up to 40 MB as encoded; a full request is about 5.5 MB (DreamHost help, "Add or delete an email address", "Modifying an email address" and "SMTP quota limits", read 2026-12-26).
+- A Discord webhook takes a POST of JSON at its own address, with no other sign-in, and answers 204. `content` is up to 2,000 characters, and an empty `allowed_mentions.parse` stops mentions. Making one needs the Manage Webhooks permission (Discord developer docs, "Webhook" and "Message", read 2026-12-26).
 
 ## Risks and decisions
 
+- **The alert waits for the email, and the client waits for the alert,** up to 3 seconds, because a Vercel function can be stopped once it has answered.
+- **The webhook's address is a secret.** Anyone who has it can post in the channel, and edit or delete the site's own messages there. If it leaks, delete the webhook in Discord and make another.
 - **The count of 5 an hour is kept in memory,** so each running copy of the site counts on its own and a restart forgets. It slows a flood and doesn't rule one out. If spam comes, a Vercel Firewall rate limit on `/api/commission-request` is the next step.
 - **The Deadline box turns off the browser's own look** (`appearance: none`). With it, iOS puts the padding and border outside the width (WebKit bug 301648, open on iOS 26.5), so the box ran about 30 px past the form. The tests run in Chromium, which doesn't do this, so the fix is confirmed on an iPhone.
 - **No email goes to the client.** A form that emails whatever address is typed into it can be used to send junk to strangers.
