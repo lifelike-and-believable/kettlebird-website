@@ -7,7 +7,7 @@ const WEBHOOK = 'https://discord.example/api/webhooks/1/secret-token';
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
 const post = (values: Record<string, string> = {}, pictures = 0) => {
   const form = new FormData();
-  const answers = { name: 'Dana', email: 'dana@example.com', type: 'Bust', idea: 'My orc, laughing. @everyone', deadline: '', website: '', ...values };
+  const answers = { name: 'Dana', email: 'dana@example.com', type: 'Bust', idea: 'My orc, laughing. @everyone', website: '', ...values };
   for (const [k, v] of Object.entries(answers)) form.set(k, v);
   for (let i = 0; i < pictures; i++) form.append('pictures', new File([JPEG as BlobPart], `p${i}.jpg`));
   return form;
@@ -21,9 +21,9 @@ afterEach(() => {
 });
 
 describe('commission-request-form#AC-12 AC-13 the Discord alert', () => {
-  it('gives the deadline and the number of pictures', () => {
-    expect(alertText('2027-03-14', 2)).toBe("**New commission request!** Deadline: 14 March 2027. Reference pictures: 2. It's in your commissions email.");
-    expect(alertText('', 0)).toBe("**New commission request!** Deadline: none given. Reference pictures: none. It's in your commissions email.");
+  it('gives the number of pictures', () => {
+    expect(alertText(2)).toBe("**New commission request!** Reference pictures: 2. It's in your commissions email.");
+    expect(alertText(0)).toBe("**New commission request!** Reference pictures: none. It's in your commissions email.");
   });
   it('is posted once, after the email, with nothing the client wrote', async () => {
     const order: string[] = [];
@@ -33,12 +33,12 @@ describe('commission-request-form#AC-12 AC-13 the Discord alert', () => {
     });
     vi.stubGlobal('fetch', fetched);
     const send = async () => { order.push('email'); };
-    expect(await receiveRequest(post({ deadline: '2027-03-14' }, 2), { send, allow, alert: discordAlert(WEBHOOK) })).toEqual(sent);
+    expect(await receiveRequest(post({}, 2), { send, allow, alert: discordAlert(WEBHOOK) })).toEqual(sent);
     expect(order).toEqual(['email', 'alert']);
     const [url, init] = fetched.mock.calls[0];
     expect(url).toBe(WEBHOOK);
     expect(init).toMatchObject({ method: 'POST', headers: { 'Content-Type': 'application/json' } });
-    expect(JSON.parse(String(init.body))).toEqual({ content: alertText('2027-03-14', 2), allowed_mentions: { parse: [] } });
+    expect(JSON.parse(String(init.body))).toEqual({ content: alertText(2), allowed_mentions: { parse: [] } });
     expect(String(init.body)).not.toMatch(/dana|bust|orc|everyone/i);
   });
   it('is not posted for a robot, a wrong answer, too many, or a request that could not be emailed', async () => {

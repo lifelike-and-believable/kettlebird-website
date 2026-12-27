@@ -132,8 +132,6 @@ for (const width of [320, 390, 1280]) {
         .filter((box) => box.getBoundingClientRect().right > form.getBoundingClientRect().right + 0.5)
         .map((box) => box.id));
     expect(past).toEqual([]);
-    // With its own look on, iOS makes a date box wider than its place (WebKit bug 301648); Chromium doesn't.
-    await expect(page.getByLabel('Deadline')).toHaveCSS('appearance', 'none');
     const { violations } = await new AxeBuilder({ page }).include('.request').analyze();
     expect(violations).toEqual([]);
   });

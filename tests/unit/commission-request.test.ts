@@ -4,10 +4,10 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CommissionsContent from '../../src/components/settings/CommissionsContent.astro';
 import { receiveRequest, type OutgoingMail } from '../../src/lib/commissions/receive';
-import { checkRequest, isJpeg, limiter, LIMITS, longDate, NOT_SURE, PROBLEMS, readRequest, requestEmail, type CommissionRequest } from '../../src/lib/commissions/request';
+import { checkRequest, isJpeg, limiter, LIMITS, NOT_SURE, PROBLEMS, readRequest, requestEmail, type CommissionRequest } from '../../src/lib/commissions/request';
 import { readSettings } from '../../src/lib/site-settings';
 
-const GOOD: CommissionRequest = { name: 'Dana', email: 'dana@example.com', type: 'Bust', idea: 'My orc, laughing.', deadline: '' };
+const GOOD: CommissionRequest = { name: 'Dana', email: 'dana@example.com', type: 'Bust', idea: 'My orc, laughing.' };
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
 
 afterEach(() => vi.restoreAllMocks());
@@ -38,10 +38,10 @@ describe('commission-request-form#AC-1 AC-2 on the page', () => {
 
 describe('commission-request-form#AC-3 what is checked', () => {
   it('passes a complete request', () => {
-    expect(checkRequest(GOOD, '2026-12-26')).toEqual({});
+    expect(checkRequest(GOOD)).toEqual({});
   });
   it('names each missing answer', () => {
-    expect(checkRequest({ name: '', email: '', type: '', idea: '', deadline: '' })).toEqual({
+    expect(checkRequest({ name: '', email: '', type: '', idea: '' })).toEqual({
       name: PROBLEMS.name, email: PROBLEMS.email, type: PROBLEMS.type, idea: PROBLEMS.idea,
     });
   });
@@ -52,32 +52,25 @@ describe('commission-request-form#AC-3 what is checked', () => {
     expect(checkRequest({ ...GOOD, name: 'a'.repeat(LIMITS.name), idea: 'a'.repeat(LIMITS.idea) })).toEqual({});
     expect(checkRequest({ ...GOOD, name: 'a'.repeat(LIMITS.name + 1), idea: 'a'.repeat(LIMITS.idea + 1) })).toEqual({ name: PROBLEMS.nameLong, idea: PROBLEMS.ideaLong });
   });
-  it('takes today or later as a deadline, and only real dates', () => {
-    const today = '2026-12-26';
-    expect(checkRequest({ ...GOOD, deadline: today }, today)).toEqual({});
-    expect(checkRequest({ ...GOOD, deadline: '2026-12-25' }, today)).toEqual({ deadline: PROBLEMS.deadlinePast });
-    for (const deadline of ['2027-02-30', '2027-13-01', 'soon', '01/02/2027']) expect(checkRequest({ ...GOOD, deadline }, today)).toEqual({ deadline: PROBLEMS.deadlineBad });
-  });
   it('reads answers trimmed, with single-line answers on one line', () => {
-    const typed: Record<string, string> = { name: ' Dana\r\nBcc: x@y.co ', email: ' dana@example.com ', type: 'T'.repeat(500), idea: ' one\r\ntwo ', deadline: '' };
-    expect(readRequest((f) => typed[f])).toEqual({ name: 'Dana Bcc: x@y.co', email: 'dana@example.com', type: 'T'.repeat(LIMITS.type), idea: 'one\ntwo', deadline: '' });
-    expect(readRequest(() => null)).toEqual({ name: '', email: '', type: '', idea: '', deadline: '' });
+    const typed: Record<string, string> = { name: ' Dana\r\nBcc: x@y.co ', email: ' dana@example.com ', type: 'T'.repeat(500), idea: ' one\r\ntwo ' };
+    expect(readRequest((f) => typed[f])).toEqual({ name: 'Dana Bcc: x@y.co', email: 'dana@example.com', type: 'T'.repeat(LIMITS.type), idea: 'one\ntwo' });
+    expect(readRequest(() => null)).toEqual({ name: '', email: '', type: '', idea: '' });
   });
 });
 
 describe('commission-request-form#AC-4 the email', () => {
-  it('says who, what, when and the idea, and replies go to the client', () => {
-    const mail = requestEmail({ ...GOOD, deadline: '2027-03-14' }, 2);
+  it('says who, what and the idea, and replies go to the client', () => {
+    const mail = requestEmail(GOOD, 2);
     expect(mail.subject).toBe('Commission request from Dana: Bust');
     expect(mail.replyTo).toEqual({ name: 'Dana', address: 'dana@example.com' });
     expect(mail.text).toBe(
-      ['From: Dana (dana@example.com)', 'Would like: Bust', 'Deadline: 14 March 2027', 'Reference pictures: 2, attached', '', 'Their idea:', '', 'My orc, laughing.', '', '--', 'Sent from the form on your Commissions page. Reply to this email to write to Dana.'].join('\n'),
+      ['From: Dana (dana@example.com)', 'Would like: Bust', 'Reference pictures: 2, attached', '', 'Their idea:', '', 'My orc, laughing.', '', '--', 'Sent from the form on your Commissions page. Reply to this email to write to Dana.'].join('\n'),
     );
   });
-  it('says when there is no deadline and no pictures', () => {
-    expect(requestEmail(GOOD, 0).text).toContain('Deadline: none given\nReference pictures: none');
+  it('says when there are no pictures', () => {
+    expect(requestEmail(GOOD, 0).text).toContain('Would like: Bust\nReference pictures: none');
   });
-  it('writes the month in words', () => expect(longDate('2027-01-02')).toBe('2 January 2027'));
 });
 
 describe('commission-request-form#AC-5 AC-6 AC-8 receiving a request', () => {

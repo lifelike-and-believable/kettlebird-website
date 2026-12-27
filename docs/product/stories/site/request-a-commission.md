@@ -2,7 +2,7 @@
 id: story-site-request-a-commission
 status: approved
 derived-from:
-  - requirements-commissions#REQ-commissions-4: 77d0fff5cc01
+  - requirements-commissions#REQ-commissions-4: 178a63d654c3
   - persona-commission-client#goals: 94a5f248cb6c
   - persona-commission-client#frustrations: bf4363305ada
   - persona-artist#goals: f3044c738f84
@@ -13,11 +13,11 @@ derived-from:
 <!-- docs/product/stories/site/request-a-commission.md. From the lead's request (2026-12-26): a working form in the
 site's style, as a first version for Star to say what to add or change. -->
 
-As a commission client, I want to send Star my idea, with my reference pictures and any deadline, from the Commissions page, so that I can start a commission without guessing what an email should say.
+As a commission client, I want to send Star my idea, with my reference pictures, from the Commissions page, so that I can start a commission without guessing what an email should say.
 
 ## Acceptance criteria
 
-- While commissions are open, the Commissions page has a form that asks for my name, my email, what I'd like, my idea, a deadline if I have one, and reference pictures.
+- While commissions are open, the Commissions page has a form that asks for my name, my email, what I'd like, my idea, and reference pictures.
 - If something is missing or wrong, the form says what and where, and keeps what I wrote.
 - Star gets the request as an email with my pictures, and replying to it reaches me.
 - Star can also get a short alert on Discord when a request arrives. It has none of my words, my name or my address.
