@@ -12,7 +12,7 @@ export interface ReceiveOptions {
   /** Sends the email, or undefined when the site has no mailbox to send from. */
   send?: (mail: OutgoingMail) => Promise<unknown>;
   /** Tells Star on Discord once the email has gone, or undefined when that isn't set up. It must not fail. */
-  alert?: (deadline: string, pictures: number) => Promise<void>;
+  alert?: (pictures: number) => Promise<void>;
   /** Whether this visitor may send another now. */
   allow: () => boolean;
 }
@@ -48,6 +48,6 @@ export async function receiveRequest(form: FormData, { send, alert, allow }: Rec
     console.error('[commissions] The mail server refused a request:', (e as { code?: string }).code ?? '', (e as { responseCode?: number }).responseCode ?? '');
     return { status: 502, body: { ok: false } };
   }
-  await alert?.(request.deadline, contents.length);
+  await alert?.(contents.length);
   return { status: 200, body: { ok: true } };
 }

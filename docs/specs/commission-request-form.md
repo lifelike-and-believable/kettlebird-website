@@ -8,7 +8,7 @@ derived-from:
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#commission-requests: 1008b0d4c5be
   - story-site-request-a-commission: 800c8fa9a725
-tests-commit: 9dc2035dd8d809fa46a29277a1e120d988edb08e
+tests-commit: ac330ab4a75eeb101b4924ea9b5b68ed8237b665
 unlocks:
   - tests/unit/commission-request.test.ts: the lead removed the Deadline question (2026-12-27), so its checks, its line in the email and the month in words go (AC-3, AC-4).
   - tests/unit/commission-alert.test.ts: the Discord alert no longer gives a deadline (AC-12).

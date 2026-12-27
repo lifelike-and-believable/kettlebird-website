@@ -1,6 +1,6 @@
 ---
-// The Commissions page's request form: who's asking, what they'd like, their idea, a deadline and
-// reference pictures, emailed to Star. Shown only while commissions are open.
+// The Commissions page's request form: who's asking, what they'd like, their idea and reference
+// pictures, emailed to Star. Shown only while commissions are open.
 // Design: docs/design/commission-request-form.md. Spec: docs/specs/commission-request-form.md.
 import Arrow from '../Arrow.astro';
 import { LIMITS, NOT_SURE } from '../../lib/commissions/request';
@@ -34,25 +34,18 @@ const { types, email } = Astro.props;
       </div>
     </div>
 
-    <div class="request__pair">
-      <div class="field">
-        <label for="request-type">What would you like?</label>
-        {types.length > 0 ? (
-          <select id="request-type" name="type" required aria-describedby="request-type-problem">
-            <option value="">Choose one</option>
-            {types.map((type) => <option value={type.name}>{type.priceRange ? `${type.name} (${type.priceRange})` : type.name}</option>)}
-            <option value={NOT_SURE}>{NOT_SURE}</option>
-          </select>
-        ) : (
-          <input id="request-type" name="type" type="text" maxlength={LIMITS.type} placeholder="A portrait, a comic page…" required aria-describedby="request-type-problem" />
-        )}
-        <p class="field__problem" id="request-type-problem" data-problem="type"></p>
-      </div>
-      <div class="field">
-        <label for="request-deadline">Deadline <span class="field__optional">(optional)</span></label>
-        <input id="request-deadline" name="deadline" type="date" aria-describedby="request-deadline-problem" />
-        <p class="field__problem" id="request-deadline-problem" data-problem="deadline"></p>
-      </div>
+    <div class="field">
+      <label for="request-type">What would you like?</label>
+      {types.length > 0 ? (
+        <select id="request-type" name="type" required aria-describedby="request-type-problem">
+          <option value="">Choose one</option>
+          {types.map((type) => <option value={type.name}>{type.priceRange ? `${type.name} (${type.priceRange})` : type.name}</option>)}
+          <option value={NOT_SURE}>{NOT_SURE}</option>
+        </select>
+      ) : (
+        <input id="request-type" name="type" type="text" maxlength={LIMITS.type} placeholder="A portrait, a comic page…" required aria-describedby="request-type-problem" />
+      )}
+      <p class="field__problem" id="request-type-problem" data-problem="type"></p>
     </div>
 
     <div class="field">
@@ -102,16 +95,9 @@ const { types, email } = Astro.props;
     const picker = form.querySelector<HTMLInputElement>('input[type="file"]')!;
     const add = form.querySelector<HTMLButtonElement>('#request-pictures')!;
     const list = form.querySelector<HTMLUListElement>('.request__pictures')!;
-    const deadline = form.querySelector<HTMLInputElement>('#request-deadline')!;
     const pictures: { name: string; blob: Blob }[] = [];
     let busy = false;
     form.hidden = false;
-
-    const today = () => {
-      const now = new Date();
-      return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
-    };
-    deadline.min = today();
 
     const control = (field: string) => form.querySelector<HTMLElement>(`#request-${field}`);
     const say = (field: Field, message = '') => {
@@ -121,7 +107,7 @@ const { types, email } = Astro.props;
       else control(field)?.removeAttribute('aria-invalid');
     };
     const show = (problems: Problems) => {
-      for (const field of ['name', 'email', 'type', 'deadline', 'idea', 'pictures'] as const) say(field, problems[field]);
+      for (const field of ['name', 'email', 'type', 'idea', 'pictures'] as const) say(field, problems[field]);
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     };
     const tell = (...parts: (string | Node)[]) => {
@@ -194,9 +180,7 @@ const { types, email } = Astro.props;
       if (busy) return;
       status.replaceChildren();
       const request = readRequest((field) => new FormData(form).get(field));
-      const problems = checkRequest(request, today());
-      // A date the browser couldn't read arrives empty; say so rather than lose it.
-      if (deadline.validity.badInput) problems.deadline = PROBLEMS.deadlineBad;
+      const problems = checkRequest(request);
       show(problems);
       if (Object.keys(problems).length) return;
       // In the editor's preview the form can be tried, and nothing goes.
@@ -321,18 +305,6 @@ const { types, email } = Astro.props;
     border: 3px solid var(--color-ink, #2b2b2b);
     border-radius: 0;
     background-color: #fff;
-  }
-
-  /* With its own look on, iOS puts a date box's padding and border outside its width, so it runs past
-     the form (WebKit bug 301648). It also centres the date, and flattens an empty box. */
-  .field input[type='date'] {
-    -webkit-appearance: none;
-    appearance: none;
-  }
-
-  .field input[type='date']::-webkit-date-and-time-value {
-    min-height: 1.5em;
-    text-align: left;
   }
 
   .field input::placeholder {
