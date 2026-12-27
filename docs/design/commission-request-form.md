@@ -2,11 +2,11 @@
 id: design-commission-request-form
 status: approved
 derived-from:
-  - story-site-request-a-commission: 9c559415463b
+  - story-site-request-a-commission: 800c8fa9a725
   - persona-commission-client#goals: 94a5f248cb6c
   - persona-commission-client#frustrations: bf4363305ada
   - persona-artist#goals: f3044c738f84
-  - requirements-commissions#REQ-commissions-4: 77d0fff5cc01
+  - requirements-commissions#REQ-commissions-4: 178a63d654c3
 ---
 
 # Commission request form: design
@@ -30,9 +30,10 @@ It sits on the Commissions page under **Ready to order?**, headed **Request a co
 | **Your name** | A line | Yes |
 | **Your email** | A line | Yes |
 | **What would you like?** | A list of Star's commission types with their prices, then "Something else, or not sure yet". With no commission types published, a line for the client's own words | Yes |
-| **Deadline** | A date, today or later | No |
 | **Your idea** | A few lines, up to 5,000 characters. Hint: "Who or what should I draw? Add the pose, mood, colours and background, if you know them." | Yes |
 | **Reference pictures** | **Add pictures**, up to 4. Each shows small with its name and **Remove** | No |
+
+There's no question about a deadline (the lead, 2026-12-27, after the first version had one).
 
 Then "Your request comes to me by email. The site doesn't keep a copy." and **Send request**.
 
@@ -44,7 +45,7 @@ Then "Your request comes to me by email. The site doesn't keep a copy." and **Se
 
 ## The look
 
-The Commissions page's own parts: a beige panel with a 3px ink border and sharp corners, Nunito 700 for the heading and labels, DM Sans for the rest, white boxes with 3px ink borders, the site's drawn triangle on the list, flat buttons that turn yellow under a pointer, and the green highlighter for Send. Questions sit in pairs on a laptop and one under the other on a phone.
+The Commissions page's own parts: a beige panel with a 3px ink border and sharp corners, Nunito 700 for the heading and labels, DM Sans for the rest, white boxes with 3px ink borders, the site's drawn triangle on the list, flat buttons that turn yellow under a pointer, and the green highlighter for Send. The name and email sit side by side on a laptop and one under the other on a phone; the rest take the full width.
 
 ## Where requests go
 
@@ -54,7 +55,7 @@ By email to commissions@kettlebird.com (the lead, 2026-12-26: "for now"), with t
 
 Star asked (through the lead, 2026-12-26) to be told on Discord when a request comes in. The email stays the request; the alert says to go and look. After each request is emailed, the site posts one message in a Discord channel Star chooses:
 
-> **New commission request!** Deadline: 14 March 2027. Reference pictures: 2. It's in your commissions email.
+> **New commission request!** Reference pictures: 2. It's in your commissions email.
 
 - **It leaves out the client's name, address, choice and idea.** Everyone in the channel can read it, and Discord keeps it, while the form tells the client that their request comes to Star by email.
 - **It never gets in the way.** If Discord is down or the channel's link stops working, the email has still gone and the client still sees the thanks.

@@ -28,7 +28,6 @@ async function fill(page) {
   const type = page.getByLabel('What would you like?');
   if ((await type.evaluate((el) => el.tagName)) === 'SELECT') await type.selectOption({ index: 1 });
   else await type.fill('A portrait of my character');
-  await page.getByLabel('Deadline').fill('2027-03-14');
   await page.getByLabel('Your idea').fill('My orc baker, laughing, with flour everywhere. Warm colours, morning light through a bakery window. Waist up is fine.');
   await page.locator('.request input[type="file"]').setInputFiles(['public/assets/images/bkgd-commissions.jpeg', 'public/assets/images/bkgd-artwork.jpg']);
   await page.getByRole('button', { name: 'Remove bkgd-artwork.jpg' }).waitFor();

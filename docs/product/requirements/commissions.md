@@ -23,7 +23,7 @@ The page explains the steps of a commission (email, invoice and deposit, sketch 
 
 ## REQ-commissions-4: Requesting a commission
 
-A client can request a commission through a form on the site that asks for the commission type, a description, a deadline if any, and reference images, and Star receives the request by email, with an alert on Discord if Star wants one. The email link stays available. The form is there only while commissions are open; closed, the page says so.
+A client can request a commission through a form on the site that asks for the commission type, a description, and reference images, and Star receives the request by email, with an alert on Discord if Star wants one. The email link stays available. The form is there only while commissions are open; closed, the page says so.
 
 ## Open questions
 

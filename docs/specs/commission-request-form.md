@@ -2,15 +2,17 @@
 id: spec-commission-request-form
 status: implemented
 derived-from:
-  - design-commission-request-form#the-form: 478e3bafa0a9
+  - design-commission-request-form#the-form: 2a17f671ca31
   - design-commission-request-form#where-requests-go: c4596ea137ed
   - design-commission-request-form#accessibility: 987482ea09e1
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
-  - docs-site-settings#commission-requests: 242e431b84c9
-  - story-site-request-a-commission: 9c559415463b
+  - docs-site-settings#commission-requests: 1008b0d4c5be
+  - story-site-request-a-commission: 800c8fa9a725
 tests-commit: 9dc2035dd8d809fa46a29277a1e120d988edb08e
 unlocks:
-  - tests/e2e/commission-form.spec.ts: on an iPhone the Deadline box ran past the form's edge (the lead, 2026-12-26), which AC-10's page-wide check can't see. It now also checks that every box stays inside the form and that the date box has iOS's button look off, the cause (AC-10). The criterion is unchanged.
+  - tests/unit/commission-request.test.ts: the lead removed the Deadline question (2026-12-27), so its checks, its line in the email and the month in words go (AC-3, AC-4).
+  - tests/unit/commission-alert.test.ts: the Discord alert no longer gives a deadline (AC-12).
+  - tests/e2e/commission-form.spec.ts: the check that the date box has iOS's button look off goes with the date box; every box is still checked to stay inside the form (AC-10).
 ---
 
 # Commission request form
@@ -24,7 +26,7 @@ The only way to ask for a commission is an email the client has to write from sc
 
 ## User stories
 
-- As a commission client, I want to send Star my idea, pictures and deadline from the Commissions page, so that I don't have to guess what to write. (story-site-request-a-commission)
+- As a commission client, I want to send Star my idea and pictures from the Commissions page, so that I don't have to guess what to write. (story-site-request-a-commission)
 - As Star, I want each request as an email I can reply to, so that commissions stay where I already handle them. (design-commission-request-form#personas)
 
 ## Acceptance criteria
@@ -33,8 +35,8 @@ The only way to ask for a commission is an email the client has to write from sc
 |---|---|---|---|
 | AC-1 | While commissions are open, the Commissions page has the form **Request a commission** after Ready to order?, and the email buttons stay. While they're closed there is no form. | test: unit "on the page"; e2e | docs-site-settings#open-or-close-commissions |
 | AC-2 | **What would you like?** lists each published commission type in Star's order, with its price range when it has one, then "Something else, or not sure yet". With no types, it is a text box. | test: unit "on the page" | docs-site-settings#commission-requests |
-| AC-3 | Name, email, what they'd like and the idea are needed; the deadline is empty or a real date from today on; the name is at most 100 characters and the idea 5,000. Each problem shows under its question and is that question's accessible description; focus goes to the first; nothing is posted. The server makes the same checks, except whether the deadline has passed. | test: unit "what is checked"; e2e "says what is missing" | docs-site-settings#commission-requests |
-| AC-4 | The email's subject is "Commission request from (name): (what they'd like)". Its text gives the name, address, what they'd like, the deadline with its month in words, the number of pictures and the idea. Its reply address is the client's. Line breaks in one-line answers become spaces. | test: unit "the email" | docs-site-settings#commission-requests |
+| AC-3 | Name, email, what they'd like and the idea are needed; the name is at most 100 characters and the idea 5,000. Each problem shows under its question and is that question's accessible description; focus goes to the first; nothing is posted. The server makes the same checks. | test: unit "what is checked"; e2e "says what is missing" | docs-site-settings#commission-requests |
+| AC-4 | The email's subject is "Commission request from (name): (what they'd like)". Its text gives the name, address, what they'd like, the number of pictures and the idea. Its reply address is the client's. Line breaks in one-line answers become spaces. | test: unit "the email" | docs-site-settings#commission-requests |
 | AC-5 | A post from another site is refused (403). A post with the hidden field filled in is answered as sent, and isn't. After 5 emails in an hour from one address, more are refused (429). | test: unit "receiving a request"; e2e "the address it posts to" | story-site-request-a-commission |
 | AC-6 | A good request is emailed once with its pictures, and the form is replaced by the thanks, which names the client's address and takes focus. | test: unit "receiving a request"; e2e "sends the answers" | docs-site-settings#commission-requests |
 | AC-7 | Up to 4 pictures, each remade in the browser as a JPEG at most 1600 px on its longer side and at most 1,000,000 bytes, on white where it was see-through. A file that can't be read is named and left out. The server refuses more than 4, any over that size, and any that isn't a JPEG. | test: unit "receiving a request"; e2e "pictures" | docs-site-settings#commission-requests |
@@ -42,7 +44,7 @@ The only way to ask for a commission is an email the client has to write from sc
 | AC-9 | In the editor's preview, Send posts nothing and says so. | test: e2e "in the preview" | story-site-request-a-commission |
 | AC-10 | At 320, 390 and 1280 px with problems showing, nothing scrolls sideways and axe finds nothing in the form; with text at 200% the page still doesn't scroll sideways. | test: e2e "reflow and axe"; e2e reflow | story-site-request-a-commission |
 | AC-11 | A request sent on the deployed site arrives at commissions@kettlebird.com with its pictures, and replying to it writes to the client. | manual: send one with 4 pictures after the sending mailbox is set | docs-site-settings#commission-requests |
-| AC-12 | After a request is emailed, and only then, one message is posted to the Discord webhook, if one is set: "**New commission request!** Deadline: (the date with its month in words, or none given). Reference pictures: (the number, or none). It's in your commissions email." It holds no name, address, choice or idea, and can't mention anyone. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
+| AC-12 | After a request is emailed, and only then, one message is posted to the Discord webhook, if one is set: "**New commission request!** Reference pictures: (the number, or none). It's in your commissions email." It holds no name, address, choice or idea, and can't mention anyone. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
 | AC-13 | When Discord refuses, can't be reached or takes over 3 seconds, the client is still told that the request was sent. The log says why, and holds neither the webhook's address nor anything the client wrote. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
 | AC-14 | A request sent on the deployed site shows in Star's channel. | manual: send one after the webhook is set | docs-site-settings#commission-requests |
 
@@ -83,7 +85,6 @@ Read when a request arrives, never during a build. The first two must be set, in
 - **The alert waits for the email, and the client waits for the alert,** up to 3 seconds, because a Vercel function can be stopped once it has answered.
 - **The webhook's address is a secret.** Anyone who has it can post in the channel, and edit or delete the site's own messages there. If it leaks, delete the webhook in Discord and make another.
 - **The count of 5 an hour is kept in memory,** so each running copy of the site counts on its own and a restart forgets. It slows a flood and doesn't rule one out. If spam comes, a Vercel Firewall rate limit on `/api/commission-request` is the next step.
-- **The Deadline box turns off the browser's own look** (`appearance: none`). With it, iOS puts the padding and border outside the width (WebKit bug 301648, open on iOS 26.5), so the box ran about 30 px past the form. The tests run in Chromium, which doesn't do this, so the fix is confirmed on an iPhone.
 - **No email goes to the client.** A form that emails whatever address is typed into it can be used to send junk to strangers.
 - **Pictures are remade as JPEGs,** so what reaches Star's inbox is a picture and not another kind of file, and the place a photo was taken is dropped with the rest of its hidden data.
 - **A page opened before commissions closed can still send.** Star gets an email they can decline.
