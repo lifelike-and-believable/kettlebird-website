@@ -243,7 +243,8 @@ for (const width of [320, 390, 1280]) {
         expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       }
       await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-      expect(await sideways(page), path).toBeLessThanOrEqual(0);
+      // The tabs' words shrink to fit on the next frame (lib/portfolio/tab-fit.ts), so wait for that.
+      await expect.poll(() => sideways(page), path).toBeLessThanOrEqual(0);
       for (const selector of ['.piece__sheet', '.piece__pic', '.folder-tabs', '.back-link']) {
         const right = await page.locator(selector).first().evaluate((e) => e.getBoundingClientRect().right);
         expect(right, selector).toBeLessThanOrEqual(width);
