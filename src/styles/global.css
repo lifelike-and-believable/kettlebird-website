@@ -621,11 +621,12 @@ a:focus-visible {
    SHARED PAGE ELEMENTS
    =========================================== */
 
-/* Capped at 15vw so a page heading never runs off a phone with enlarged text (WCAG 1.4.10); a long
-   word that still doesn't fit breaks with a hyphen. At normal text size on phones it's unchanged. */
+/* Capped at 15vw so a page heading never runs off a phone with enlarged text (WCAG 1.4.10). A heading
+   with a long word sets --longest-word, that word's width in ems, and shrinks just enough to keep it on
+   one line: 4rem is the page's margins, 1rem from .page__content and 1rem from the section, each side. */
 .page-title {
   font-family: 'Nunito', sans-serif;
-  font-size: min(clamp(3.5rem, 8vw, 5.5rem), 15vw);
+  font-size: min(clamp(3.5rem, 8vw, 5.5rem), 15vw, (100vw - 4rem) / var(--longest-word, 4));
   overflow-wrap: break-word;
   hyphens: auto;
   font-weight: 700;
