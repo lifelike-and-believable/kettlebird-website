@@ -25,6 +25,10 @@ Each folder's row scrolls horizontally, its pieces whole at the row's height, wi
 
 Activating a piece opens a dialog with the larger image, title, description, and tags, and a Close button that returns to the gallery.
 
+## REQ-portfolio-5: A page for each piece
+
+Each published piece with a picture has its own page, at its own address, showing the whole piece with its title, description, tags and date. A link to it can be shared and opens on that piece; search engines can list it, with the piece as its picture. The address is made from the piece's title without Star filling anything in, and stays the same when the title changes. (Unmet today: a piece shows only in the Portfolio's dialog, which has no address.)
+
 ## Constraints
 
 - Current implementation: a React island (GalleryGrid.tsx) with images from the Sanity image CDN.
