@@ -59,7 +59,7 @@ const { types, email } = Astro.props;
       <span class="field__label" id="request-pictures-label">Reference pictures <span class="field__optional">(optional)</span></span>
       <p class="field__hint" id="request-pictures-hint">Up to {LIMITS.pictures} pictures. You can add links to more in your idea.</p>
       <!-- A button of its own: the browser's file box would always say "No file chosen", as the pictures are listed below it. -->
-      <button id="request-pictures" type="button" class="request__add" aria-describedby="request-pictures-hint request-pictures-problem">Add pictures</button>
+      <button id="request-pictures" type="button" class="ink-btn request__add" aria-describedby="request-pictures-hint request-pictures-problem">Add pictures</button>
       <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden />
       <ul class="request__pictures" aria-label="Pictures to send"></ul>
       <p class="field__problem" id="request-pictures-problem" data-problem="pictures"></p>
@@ -140,6 +140,7 @@ const { types, email } = Astro.props;
           name.textContent = picture.name;
           const remove = document.createElement('button');
           remove.type = 'button';
+          remove.className = 'ink-btn';
           remove.textContent = 'Remove';
           remove.setAttribute('aria-label', `Remove ${picture.name}`);
           remove.addEventListener('click', () => {
@@ -329,35 +330,19 @@ const { types, email } = Astro.props;
 
   .request__add,
   .request__pictures :global(button) {
-    font-family: 'Nunito', sans-serif;
     font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-ink, #2b2b2b);
-    background: var(--color-beige, #f5f1e8);
-    border: 3px solid var(--color-ink, #2b2b2b);
-    border-radius: 0;
     min-height: 2.75rem;
     padding: 0.35rem 1rem;
     max-width: 100%;
-    cursor: pointer;
   }
 
   .request__add {
     align-self: flex-start;
   }
 
-  @media (hover: hover) {
-    .request__add:hover,
-    .request__pictures :global(button:hover) {
-      background: var(--color-yellow, #f4ce6a);
-    }
-  }
-
   .field input:focus-visible,
   .field select:focus-visible,
   .field textarea:focus-visible,
-  .request__add:focus-visible,
-  .request__pictures :global(button:focus-visible),
   .request :global(.highlighter-btn:focus-visible) {
     outline: 2px solid var(--color-dark-purple, #4a4063);
     outline-offset: 2px;

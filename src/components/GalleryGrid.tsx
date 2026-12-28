@@ -172,7 +172,7 @@ export function FolderRow({ children, focusId, resetKey }: { children: React.Rea
   const arrow = (dir: 'left' | 'right') => (
     <button
       type="button"
-      className={`arrow-btn carousel__arrow carousel__arrow--${dir}${usable[dir] ? '' : ' is-off'}`}
+      className={`arrow-btn arrow-btn--small carousel__arrow carousel__arrow--${dir}${usable[dir] ? '' : ' is-off'}`}
       onClick={() => scroll(dir)}
       aria-label={dir === 'left' ? 'Scroll left' : 'Scroll right'}
       aria-disabled={!usable[dir]}

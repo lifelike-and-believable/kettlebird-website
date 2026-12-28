@@ -152,15 +152,26 @@ Subtle, professional animations:
 - Keyboard: skip link enabled, menu/filter pills reachable in logical order.
 - Motion safety: `prefers-reduced-motion` respected for hover wiggle/scroll effects.
 
+## Buttons
+
+From design-inked-buttons (`docs/design/inked-buttons.md`, with mock-ups in `docs/design/mockups/inked-buttons/`). Bordered buttons look inked by hand on the page, as Star inks a panel border over a guide (lead, 2026-12-28). They all share `.ink-btn` in `global.css`; a page sets only a button's size and place, never its border, fill or colours.
+
+- **The line:** straight, about 2px, almost one weight, with a slightly rough edge and just-softened corners. Never wobbly or sketchy. It's a drawing (`src/styles/ink/`, made by `ink.py` beside the mock-ups), over a plain 2px `--color-ink` border that shows in the system's high-contrast colours.
+- **Inside it:** cream, for now, thin enough for the paper's grain to show: `--button-colour`, `rgba(245,241,232,.85)`. Make it `transparent` for the line alone.
+- **Hover**, only under `@media (hover: hover)`: highlighter yellow, `--button-colour-hover`, `rgba(255,210,87,.8)`. The same after "Link copied".
+- **Pressed, or on:** inked in, `--color-ink` with beige words.
+- **A main button** (`.ink-btn--filled`: Read, Contact me, Buy on Ko-fi): a box filled in with ink, beige words; the inked line and yellow on hover.
+- **Over a picture** (`.arrow-btn--paper`): solid, `--button-paper` and `--button-paper-hover`, as there's no page to draw on.
+- **Always:** at least 44px tall, square, no shadow; no state moves or resizes it; the site's focus ring.
+- **Not these:** the highlighter buttons and the menu, which are strokes of a highlighter, not ink.
+
 ## Arrows and navigation buttons
 
 From design-arrows (`docs/design/arrows.md`, with mock-ups in `docs/design/mockups/arrows/`). Every arrow on the site is drawn from one shape and, when it stands alone, sits in one button.
 
 - **The shape:** a solid triangle with rounded corners, matching the rounded ends of Nunito's letters. In a 24-unit square it is 10 units wide and 13 tall, drawn with a 3-unit stroke with round joins. One points right for next, left for previous, down or up for a fold-out; two side by side, with a gap, are first and last. Always drawn (SVG) from the shared source, never typed: phones draw characters like ◀ ⏭ as emoji, and fonts draw ‹ → differently.
-- **The button, on paper:** flat, like ink on paper: no drop shadow, and no state moves or resizes it (lead, 2026-11-06: drop shadows fight the ink-on-paper look).
-  - At rest: `--color-beige` background, 3px `--color-ink` border, sharp corners; at least 44 × 44px.
-  - Hover, only under `@media (hover: hover)` so it doesn't stick after a tap: `--color-yellow` (the hover colour of `.btn-primary`).
-  - Pressed (`:active`): inked in, a `--color-ink` fill with a beige arrow and caption.
+- **The button, on paper:** an inked button (see Buttons), flat, like ink on paper: no drop shadow, and no state moves or resizes it (lead, 2026-11-06: drop shadows fight the ink-on-paper look).
+  - At rest, on hover and pressed: as every inked button; at least 44 × 44px.
   - Can't be used: dashed border at `rgba(43,43,43,.4)`, arrow and caption at `rgba(43,43,43,.45)`, no fill; `aria-disabled` and skipped by Tab (exempt from contrast).
   - Focus: the site's focus ring (see Accessibility).
 - **The button, on dark** (full screen): `#161616` background, beige border, arrow and caption, no shadow; yellow with an ink arrow on hover; a beige fill with an ink arrow when pressed; a 3px yellow focus ring.
