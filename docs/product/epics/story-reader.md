@@ -4,7 +4,7 @@ status: approved
 derived-from:
   - requirements-writing#REQ-writing-4: bb1c119d11fb
   - requirements-writing#REQ-writing-2: 82afee9c0eac
-  - requirements-writing#REQ-writing-3: 723e918bb64e
+  - requirements-writing#REQ-writing-3: 6b975228c10e
   - concept#decisions: 7e75b36787ba
   - persona-fan#goals: 2b047e4cae5d
   - persona-artist#goals: f3044c738f84
