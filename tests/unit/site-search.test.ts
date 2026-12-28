@@ -309,7 +309,7 @@ describe('site-search#AC-11 help text', () => {
 describe('site-search#AC-12 guides', () => {
   it('says what search results and link previews show, and what Featured and the tick now also do', () => {
     const live = read('docs/user/going-live.md');
-    for (const words of ['## In search results and link previews', 'Until the site moves to kettlebird.com', 'safe search', '**Featured**', 'ask the lead']) {
+    for (const words of ['## In search results and link previews', 'Search engines can list your site', 'safe search', '**Featured**', 'ask the lead']) {
       expect(live, words).toContain(words);
     }
     expect(read('docs/user/site-settings.md')).toContain('tell search engines which profiles are yours');

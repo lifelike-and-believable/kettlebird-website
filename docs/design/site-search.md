@@ -118,6 +118,8 @@ The field's help text in the editor gains one sentence, so Star knows when ticki
 
 ## The move to kettlebird.com
 
+**Done 2026-12-28**, up to step 5's checks for a person and step 6. The steps are kept for the record and for going back.
+
 Not part of the build. Steps for the day, on the lead's go-ahead (`docs/PROJECT_PLAN.md` has them as a launch item, with the exact DNS records). Corrected 2026-12-28, after reading how the domain is set up: it's registered with DreamHost's nameservers, its website there is only a forward to Star's Tumblr, and DreamHost also handles its email, commissions@kettlebird.com among it.
 
 1. **Ahead of the day** (nothing visible changes):
@@ -125,7 +127,7 @@ Not part of the build. Steps for the day, on the lead's go-ahead (`docs/PROJECT_
    - in Vercel, add `kettlebird.com` to the project, and `www.kettlebird.com` forwarding to it. Vercel shows both as not set up until the DNS changes in step 2; that's expected.
 2. **Point the domain at the site.** Save a copy of the DNS records. At DreamHost, change the website for `kettlebird.com` from a forward to **DNS Only**, which removes the old website records and leaves email alone; then add Vercel's records for `kettlebird.com` and `www`. The nameservers stay at DreamHost. Check that the mail records match the copy, and wait until `https://kettlebird.com` opens the site. The address may not answer for a few minutes in between.
 3. **Make it the site's address**, once step 2 works: set `SITE_URL` to `https://kettlebird.com` in Vercel's production settings and redeploy production (changing `SITE_URL` alone does nothing until the next build). This turns listing on.
-4. **Forward the old address:** make `newsite.kettlebird.com` forward to the same address on `kettlebird.com`, so links already shared keep working and the old address isn't listed beside the new one. Use a temporary forward (307) until the checks pass, then a permanent one (308): browsers remember a permanent forward, which would make going back harder.
+4. **Forward the old address:** make `newsite.kettlebird.com` forward to the same address on `kettlebird.com`, so links already shared keep working and the old address isn't listed beside the new one. Use a temporary forward (307) until the checks pass, then a permanent one (308): browsers remember a permanent forward, which would make going back harder. It's a routing rule in the Vercel project (Routing, "newsite to kettlebird.com"), not a setting on the domain; turning the rule off stops it.
 5. **Check**, on the live site:
    - `https://kettlebird.com/robots.txt` names the sitemap;
    - a page's source has no noindex, has its canonical address and its preview tags;

@@ -11,7 +11,7 @@ derived-from:
 <!-- docs/tutorials/help-links.md. runner: manual: a person follows it on the deployed site, because
 the editor's Help needs a signed-in editor, which CI doesn't have (the help pages themselves are
 checked by the end-to-end tests). Before you start: this change is deployed. Use the live address,
-https://newsite.kettlebird.com until the move to kettlebird.com. You change nothing. -->
+https://kettlebird.com. You change nothing. -->
 
 You'll open a guide from **Help**, open the part of a guide about a chapter, and read a help page on a phone.
 

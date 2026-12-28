@@ -16,7 +16,7 @@ screen reader and the browser's reader mode, which CI can't drive (the pages the
 tests/e2e/stories.spec.ts against the fixture stories). Before you start: in the editor, publish a test
 one-shot with content notes and a scene break, a test story In progress with three chapters,
 and a test story with **Mature or explicit content** ticked (docs/tutorials/publishing-stories.md shows how). Use the live address,
-https://newsite.kettlebird.com until the move to kettlebird.com. Delete the test stories at the end. -->
+https://kettlebird.com. Delete the test stories at the end. -->
 
 You'll find stories on the Writing page, read a one-shot and a story in chapters, meet a mature story's question, share a chapter, and check the news page, by keyboard and with a screen reader.
 

@@ -18,7 +18,7 @@ in to the editor at /studio for the first time. Written from design-sign-in. The
 
 Everything on your site (comics, art, writing, the shop, commissions) is changed in one place: the editor, at **kettlebird.com/studio**. You need nothing else installed, and you never need to visit Sanity, the service the editor runs on, except once to accept your invitation.
 
-Until the site moves to kettlebird.com, the site is at **newsite.kettlebird.com**, and the editor at **newsite.kettlebird.com/studio**. Everything below works the same there. After the move, that address takes you to the new one, and you sign in once more, the same way.
+The site was at **newsite.kettlebird.com** until it moved. That address still works: it takes you to the same page at kettlebird.com. The first time you open the editor at the new address, you sign in once more, the same way.
 
 ## Accept your invitation
 

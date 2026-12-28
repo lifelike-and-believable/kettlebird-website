@@ -16,7 +16,7 @@ derived-from:
 it needs a signed-in editor and the draft-reading token, which CI doesn't have. Before you start:
 this change is deployed, and the lead has added SANITY_PREVIEW_TOKEN in Vercel
 (docs/specs/content-editing-preview.md, What the lead sets up). Use the live address,
-https://newsite.kettlebird.com until the move to kettlebird.com. Put things back as they were at the
+https://kettlebird.com. Put things back as they were at the
 end (step 9). -->
 
 You'll preview a Site settings change and an art piece, at computer and phone width, see what's outlined and listed, and publish one of them.
