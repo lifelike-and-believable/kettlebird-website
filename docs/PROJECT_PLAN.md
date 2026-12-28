@@ -107,6 +107,7 @@ The nameservers stay at DreamHost, whose website for the domain is now **DNS Onl
 - The **home tiles' label colours**: white with a shadow for now; the alternatives (an ink outline, or ink) are in design-home-tiles-and-icon, mock-up 3.
 - The **typewriter artwork**, nameplate included, to replace the stand-in drawing (design-story-typewriter, The artwork from Star).
 - The **Commissions page layout**, which the next slice starts from.
+- Maybe a **new picture for the top of the Commissions page**, before the next price change. Until then it's Star's diner, with the prices drawn on its menu board, so new prices need a new picture and new alt text (`DinerPicture.astro`).
 - The rest of the Portfolio's **subfolders**: Star has made the first, in the editor (Art, Subfolders).
 
 ### Checks only a person can do
