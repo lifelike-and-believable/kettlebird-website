@@ -31,14 +31,25 @@ export function hasSplitWord(row: Element): boolean {
   return false;
 }
 
-/** Sets the row's `--tab-scale` to the largest scale at which no word is split. */
+/**
+ * Sets the row's `--tab-scale` to the largest scale at which no word is split. When there is none, the row
+ * is marked `is-stacked` and tried again: a piece's page then puts its tabs one above the other.
+ */
 export function fitTabs(row: HTMLElement, split: (row: HTMLElement) => boolean = hasSplitWord): number {
+  row.classList.remove('is-stacked');
+  const scale = largestFit(row, split);
+  if (scale) return scale;
+  row.classList.add('is-stacked');
+  return largestFit(row, split) ?? TAB_SCALE_FLOOR;
+}
+
+function largestFit(row: HTMLElement, split: (row: HTMLElement) => boolean): number | undefined {
   for (const scale of tabScales()) {
     if (scale === 1) row.style.removeProperty('--tab-scale');
     else row.style.setProperty('--tab-scale', String(scale));
     if (!split(row)) return scale;
   }
-  return TAB_SCALE_FLOOR;
+  return undefined;
 }
 
 /** Keeps every tab row under `root` fitted as sizes and names change; returns a function to stop. */

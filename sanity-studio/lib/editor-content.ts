@@ -72,7 +72,11 @@ export const FIELDS: Record<ItemType, Record<string, FieldText>> = {
     chapters: { label: 'Chapters', help: 'In number order. Choose one to open it and its pages.' },
   },
   galleryItem: {
-    title: { label: 'Title', help: "Shown when someone points at the picture, and as the heading when it's opened.", missing: 'a title' },
+    title: { label: 'Title', help: "Shown when someone points at the picture, and as the heading on the piece's page.", missing: 'a title' },
+    slug: {
+      label: 'Web address',
+      help: "Made from the title the first time you publish. Leave it as it is once people may have shared links to it. The piece's page is kettlebird.com/portfolio/ and this.",
+    },
     image: {
       label: 'Picture',
       // portfolio-folders AC-24
@@ -91,8 +95,8 @@ export const FIELDS: Record<ItemType, Record<string, FieldText>> = {
       label: 'Subfolders',
       help: 'Optional. At most one in each section this piece is in. Left as Loose, the piece shows on its own in that section.',
     },
-    description: { label: 'Description', help: 'Shown when someone opens the picture on your portfolio.' },
-    tags: { label: 'Tags', help: "Words shown under the picture when it's opened, like a character's name. Type one, then press Enter." },
+    description: { label: 'Description', help: "Shown on the piece's page, and in search results and shared links after its title." },
+    tags: { label: 'Tags', help: "Words shown on the piece's page, like a character's name. Type one, then press Enter." },
     date: { label: 'Date', help: 'When you made it. The portfolio shows newest first, except in a subfolder set to oldest first; pieces without a date come last.' },
   },
   // portfolio-folders AC-18, AC-19
@@ -163,7 +167,7 @@ export const FIELDS: Record<ItemType, Record<string, FieldText>> = {
 /** AC-3: stored fields the site doesn't use yet, hidden but kept. */
 export const HIDDEN: Record<ItemType, string[]> = {
   comicSeries: [],
-  galleryItem: ['slug', 'featured'],
+  galleryItem: ['featured'],
   portfolioSubfolder: [],
   writtenWork: [],
   product: ['slug', 'tags', 'inventory'],

@@ -2,21 +2,24 @@
 // The news page: art, stories and comic chapters, newest first, with a story's later chapters as their own
 // entries (docs/specs/story-reader-pages.md AC-10, docs/specs/rss-feed.md AC-8).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getNewsFeed, type NewsPost } from '../lib/queries';
+import { getAllGalleryItems, getNewsFeed, type GalleryItem, type NewsPost } from '../lib/queries';
 import { getComicSeries } from '../lib/comics/source';
 import { FEED_PATH } from '../lib/feed';
+import { pieceSlugs } from '../lib/portfolio/pieces';
 import { urlFor } from '../lib/sanity';
 import { newsEntries } from '../lib/stories/sharing';
 import { getStories } from '../lib/stories/source';
 import { canonicalUrl, siteHref } from '../lib/seo';
 
 let posts: NewsPost[] = [];
+// Every piece, since an address can depend on the others' (portfolio-piece-pages AC-18).
+let pieces: GalleryItem[] = [];
 try {
-  posts = await getNewsFeed();
+  [posts, pieces] = await Promise.all([getNewsFeed(), getAllGalleryItems()]);
 } catch (e) {
   console.warn('[news] Could not fetch news feed:', e);
 }
-const entries = newsEntries(posts, await getStories(), 20, await getComicSeries());
+const entries = newsEntries(posts, await getStories(), 20, await getComicSeries(), pieceSlugs(pieces));
 
 const TYPE_LABELS: Record<string, string> = {
   writtenWork: 'Writing',

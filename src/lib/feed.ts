@@ -8,14 +8,14 @@ import { textLines } from './text';
 
 export const FEED_PATH = '/rss.xml';
 export const FEED_TITLE = 'Kettlebird Creations';
-/** Where a piece of art leads until each has a page of its own. */
-const ART_PATH = '/portfolio';
 const LIMIT = 20;
 
 /** A piece of art as the feed uses it. */
 export interface FeedArt {
   id: string;
   title: string;
+  /** Its page (docs/specs/portfolio-piece-pages.md AC-18); without one, it leads to the Portfolio. */
+  path?: string;
   /** When it was added in the editor, an ISO time. */
   added?: string;
   /** Star's own date for it, YYYY-MM-DD. */
@@ -53,7 +53,7 @@ export function feedEntries(content: { art: FeedArt[]; stories: Story[]; comics:
     id: piece.id,
     kind: 'Art',
     title: piece.title,
-    link: absoluteUrl(site, ART_PATH),
+    link: absoluteUrl(site, piece.path ?? '/portfolio'),
     image: picture(piece.image, piece.alt?.trim() || piece.title),
     words: given(piece.description),
     date: entryDate(piece.date, piece.added),

@@ -9,6 +9,8 @@ const list = <T>(query: string): Promise<T[]> => (isFixtureBuild() ? Promise.res
 
 export interface GalleryItem {
   _id: string;
+  /** When it was made in the editor, which decides who keeps an address two pieces have. */
+  _createdAt?: string;
   title: string;
   slug: { current: string };
   image: {
@@ -26,7 +28,7 @@ export interface GalleryItem {
 }
 
 export const GALLERY_QUERY = `*[_type == "galleryItem"] | order(date desc) {
-  _id, title, slug, image { asset, hotspot },
+  _id, _createdAt, title, slug, image { asset, hotspot },
   description, category, tags, date, featured, altText,
   "subfolders": subfolders[]._ref
 }`;
@@ -100,25 +102,6 @@ export const NEWS_QUERY = `*[_type in ["writtenWork", "galleryItem"]] | order(co
 
 export async function getNewsFeed(): Promise<NewsPost[]> {
   return list(NEWS_QUERY);
-}
-
-// ── RSS feed ───────────────────────────────────────────────────────────────
-
-/** A piece of art as the feed needs it (docs/specs/rss-feed.md AC-2 to AC-4). */
-export interface FeedArtItem {
-  _id: string;
-  _createdAt: string;
-  title: string;
-  image?: { asset?: { _ref: string } };
-  description?: string;
-  altText?: string;
-  date?: string;
-}
-
-export const FEED_ART_QUERY = `*[_type == "galleryItem"] { _id, _createdAt, title, image { asset }, description, altText, date }`;
-
-export async function getFeedArt(): Promise<FeedArtItem[]> {
-  return list(FEED_ART_QUERY);
 }
 
 // ── Shop ───────────────────────────────────────────────────────────────────

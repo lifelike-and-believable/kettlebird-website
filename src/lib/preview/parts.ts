@@ -23,8 +23,23 @@ const WHOLE_ITEM: Partial<Record<PreviewKind, string>> = {
   commissionType: 'item',
 };
 
-/** The selector for the part of the page that shows `field` of item `id`, or undefined if none does. */
-export function partSelector(kind: PreviewKind, field: string, id: string): string | undefined {
+/** A piece's own page shows each field in its place (portfolio-piece-pages AC-20). */
+const PIECE_PAGE: Record<string, string> = {
+  title: 'piece-title',
+  image: 'piece-picture',
+  date: 'piece-date',
+  description: 'piece-description',
+  tags: 'piece-tags',
+  category: 'piece-folder',
+  subfolders: 'piece-folder',
+};
+
+/**
+ * The selector for the part of the page that shows `field` of item `id`, or undefined if none does.
+ * `opened`: a piece's own page, rather than the Portfolio.
+ */
+export function partSelector(kind: PreviewKind, field: string, id: string, opened = false): string | undefined {
+  if (kind === 'galleryItem' && opened) return PIECE_PAGE[field] && part(PIECE_PAGE[field]);
   const whole = WHOLE_ITEM[kind];
   if (whole) return part(`${whole}-${id}`);
   const name = FIELD_PARTS[kind]?.[field];

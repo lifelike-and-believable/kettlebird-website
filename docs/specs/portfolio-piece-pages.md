@@ -1,6 +1,6 @@
 ---
 id: spec-portfolio-piece-pages
-status: draft
+status: implemented
 derived-from:
   - design-portfolio-piece-pages#how-it-works: 000000000000
   - design-portfolio-piece-pages#states-and-errors: 000000000000
@@ -18,7 +18,7 @@ derived-from:
   - docs-editing-your-site#art: 000000000000
   - docs-previewing#which-page-you-see: 000000000000
   - docs-going-live#in-search-results-and-link-previews: 000000000000
-tests-commit:
+tests-commit: 9104ca6fdf5e705236e8b00b54033b34a500b290
 unlocks:
   - tests/unit/gallery-lightbox.test.tsx: the dialog is gone (AC-13), so its keyboard test checks instead that a piece is a link to its page and that no dialog opens.
   - tests/unit/line-breaks-lightbox.test.tsx: the description's line breaks are checked on the piece's page, where the description now is (AC-6, AC-13).
@@ -101,7 +101,7 @@ A piece of Star's art can't be found, linked to or bookmarked: it only opens in 
 | AC-20 | A piece's Preview starts as before; its switch is **Show its page**, and shows the page with the draft's changes, the changed parts outlined each on its own, without **Full screen** or **Share this piece**. Above it: "Preview of this piece's page". | test: unit "preview"; e2e "preview" | docs-previewing#which-page-you-see |
 | AC-21 | **Page not found** links to the **Portfolio** first when the address starts `/portfolio/`. | test: e2e "not found" | story-portfolio-a-page-for-each-piece |
 | AC-22 | Without JavaScript the page shows everything but **Full screen** and **Share this piece**, and every link works. If the picture doesn't load, its alt text or title shows in its place. | test: e2e "without JavaScript" | story-portfolio-a-page-for-each-piece |
-| AC-23 | At 320 pixels wide with text at 200% nothing scrolls sideways but the row, and the page passes the axe check on a phone and a computer. Its buttons and **Back to Portfolio** are at least 44 pixels tall. | test: e2e "reflow and axe" | docs-viewing-artwork#using-a-screen-reader-or-a-keyboard |
+| AC-23 | At 320 pixels wide with text at 200% nothing scrolls sideways but the row, and the page passes the axe check on a phone and a computer. Two tabs that don't fit side by side go one above the other. Its buttons and **Back to Portfolio** are at least 44 pixels tall. | test: unit "large text"; e2e "reflow and axe" | docs-viewing-artwork#using-a-screen-reader-or-a-keyboard |
 | AC-24 | The four guides say what the design's For the guides lists; REQ-portfolio-4 is retired for REQ-portfolio-5; design-portfolio-full-screen, design-portfolio-folders and design-preview say the page took the dialog's place. | test: unit "documents" | docs-viewing-artwork#look-at-a-piece, docs-previewing#which-page-you-see |
 
 ## Scope

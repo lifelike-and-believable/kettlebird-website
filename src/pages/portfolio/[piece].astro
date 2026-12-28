@@ -1,0 +1,16 @@
+---
+// A piece's own page, built ahead of time for every piece that shows in the Portfolio
+// (docs/specs/portfolio-piece-pages.md AC-3). Any other address here is Page not found.
+import PiecePage from '../../components/pages/PiecePage.astro';
+import { piecePaths } from '../../lib/portfolio/pieces';
+import { getPortfolio } from '../../lib/portfolio/source';
+
+export async function getStaticPaths() {
+  const { items, subfolders } = await getPortfolio();
+  return piecePaths(items, subfolders).map(({ id, slug }) => ({ params: { piece: slug }, props: { items, subfolders, id } }));
+}
+
+const { items, subfolders, id } = Astro.props;
+---
+
+<PiecePage items={items} subfolders={subfolders} id={id} />
