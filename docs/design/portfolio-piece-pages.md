@@ -123,7 +123,7 @@ Source: `mockups/portfolio-piece-pages/mockups.html` and `render.mjs`.
 | 4 | On a phone, a square piece from Monster Mash: no date, and the description it shares with the others | `mockups/portfolio-piece-pages/4-page-plain-phone.png` |
 | 5 | The editor's **Preview**, with **Show its page** on: a piece's page with a change that isn't published yet | `mockups/portfolio-piece-pages/5-preview-page.png` |
 | 6 | The link on a social site, and the page in a search | `mockups/portfolio-piece-pages/6-shared-and-found.png` |
-| 7 | The other look, for Star to compare with 1: plain paper, no folder | `mockups/portfolio-piece-pages/7-other-look-plain-paper.png` |
+| 7 | The look that wasn't chosen: plain paper, no folder | `mockups/portfolio-piece-pages/7-other-look-plain-paper.png` |
 | 8 | The editor: **Web address**, empty, filled in, and its three messages | `mockups/portfolio-piece-pages/8-editor-web-address.png` |
 | 9 | At 320 pixels with text at 200%: the tabs and title wrap, nothing is cut off | `mockups/portfolio-piece-pages/9-page-large-text.png` |
 | 10 | **Share this piece** after choosing it on a computer, and when copying isn't allowed | `mockups/portfolio-piece-pages/10-share-states.png` |
@@ -200,12 +200,12 @@ The specs and stories under those designs change with them.
 - The feed and News both read each piece's web address: `ART_PATH` in `src/lib/feed.ts`, `FEED_ART_QUERY` in `src/lib/queries.ts` (it doesn't read the address yet) and `newsEntries` in `src/lib/stories/sharing.ts` (the feed is pull request 225).
 - Existing tests of the window (its keyboard handling, its place in full screen's tests, the line breaks in its description) go or move to the page, each unlocked by the spec. Tests that name a piece's button in the row, News' link to `/portfolio`, or the editor's hidden web address change too.
 
-## Decisions for the lead and Star
+## Decisions
 
-Each says what the design does unless the answer is different.
+Both answered by the lead (2026-12-27).
 
-1. **The look** (Star): the piece in its folder (mock-up 1), or on plain paper (mock-up 7). *The design uses the folder, so someone who arrives from a link sees Star's Portfolio, not a bare picture.*
-2. **Clients' characters** (Star): each commissioned piece gets a page that can be found by the character's name. They're already public in the Portfolio, but not findable on their own. *The design gives every piece a page.* If a client would mind, the design would add a way to leave a piece out.
+1. **The look:** the piece in its folder (mock-up 1), not on plain paper (mock-up 7, kept as a record). Someone who arrives from a link sees Star's Portfolio, not a bare picture.
+2. **Clients' characters:** every commissioned piece gets a page, and can be found by the character's name. They're already public in the Portfolio.
 
 ## Changes from the lead's review
 
