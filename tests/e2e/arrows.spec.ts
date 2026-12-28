@@ -10,6 +10,10 @@ import { ARROWS } from '../../src/lib/arrows';
 
 const BEIGE = 'rgb(245, 241, 232)';
 const YELLOW = 'rgb(244, 206, 106)';
+// On paper since inked-buttons: cream and yellow thin enough for the paper to show, and solid over a picture.
+const CREAM = 'rgba(245, 241, 232, 0.85)';
+const HIGHLIGHTER = 'rgba(255, 210, 87, 0.8)';
+const SOLID_HIGHLIGHTER = 'rgb(253, 216, 116)';
 const INK = 'rgb(43, 43, 43)';
 const NIGHT = 'rgb(22, 22, 22)';
 const PURPLE = 'rgb(74, 64, 99)';
@@ -89,13 +93,13 @@ test('site-arrows#AC-2 arrows are drawn', async ({ page }) => {
 test('site-arrows#AC-3 on paper', async ({ page }) => {
   await page.goto(READER);
   const next = controls(page).getByRole('link', { name: 'Next page' });
-  expect(await look(next)).toMatchObject({ backgroundColor: BEIGE, color: INK, borderStyle: 'solid', borderWidth: '3px', borderColor: INK, radius: '0px', boxShadow: 'none' });
+  expect(await look(next)).toMatchObject({ backgroundColor: CREAM, color: INK, borderStyle: 'solid', borderWidth: '2px', borderColor: INK, radius: '0px', boxShadow: 'none' });
   const at = await box(next);
   expect(at.height).toBeGreaterThanOrEqual(56);
   expect(at.width).toBeGreaterThanOrEqual(44);
 
   await next.hover();
-  await expect.poll(async () => (await look(next)).backgroundColor).toBe(YELLOW);
+  await expect.poll(async () => (await look(next)).backgroundColor).toBe(HIGHLIGHTER);
   expect(await look(next)).toMatchObject({ color: INK, boxShadow: 'none' });
   expect(await box(next)).toEqual(at);
 
@@ -114,12 +118,12 @@ test('site-arrows#AC-3 on paper', async ({ page }) => {
   await cdn(page);
   await page.goto(PORTFOLIO);
   const right = carousel(page, 'Scroll right');
-  expect(await look(right)).toMatchObject({ backgroundColor: BEIGE, color: INK, borderStyle: 'solid', borderWidth: '3px', borderColor: INK, radius: '0px', boxShadow: 'none' });
+  expect(await look(right)).toMatchObject({ backgroundColor: BEIGE, color: INK, borderStyle: 'solid', borderWidth: '2px', borderColor: INK, radius: '0px', boxShadow: 'none' });
   // This Preview opens scrolled to Past Clients; bring the row into view before measuring.
   await right.scrollIntoViewIfNeeded();
   const was = await box(right);
   await right.hover();
-  await expect.poll(async () => (await look(right)).backgroundColor).toBe(YELLOW);
+  await expect.poll(async () => (await look(right)).backgroundColor).toBe(SOLID_HIGHLIGHTER);
   expect(await box(right)).toEqual(was);
 });
 
@@ -163,7 +167,7 @@ test.describe('on a touch phone', () => {
     await right.tap();
     // Back to paper once the tap ends (no hover colour stuck on a touch screen), after its colour
     // transition: waited for, since a fixed wait was too short on a slow CI machine.
-    await expect.poll(async () => (await look(right)).backgroundColor).toBe(BEIGE);
+    await expect.poll(async () => (await look(right)).backgroundColor).toBe(CREAM);
   });
 });
 
@@ -207,7 +211,7 @@ test('site-arrows#AC-7 motion', async ({ page }) => {
   expect(moving.transitionProperty).toContain('background-color');
   expect(moving.transitionDuration.split(', ')).toContain('0.12s');
   await next.hover();
-  await expect.poll(async () => (await look(next)).backgroundColor).toBe(YELLOW);
+  await expect.poll(async () => (await look(next)).backgroundColor).toBe(HIGHLIGHTER);
   expect(await look(next)).toMatchObject({ transform: 'none', translate: 'none' });
   await page.mouse.down();
   await expect.poll(async () => (await look(next)).backgroundColor).toBe(INK);
@@ -242,7 +246,7 @@ test('site-arrows#AC-8 edge arrows', async ({ page }) => {
 
   await page.mouse.move(strip.x + strip.width / 2, strip.y + 20);
   await expect.poll(() => edge.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
-  await expect.poll(async () => (await look(button)).backgroundColor).toBe(YELLOW);
+  await expect.poll(async () => (await look(button)).backgroundColor).toBe(SOLID_HIGHLIGHTER);
   // Only the button shows: the strip itself doesn't tint over the page (the lead, 2026-11-06).
   expect(await edge.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(CLEAR);
 
