@@ -44,10 +44,14 @@ describe('site-inked-buttons#AC-1 one style', () => {
   }, 20_000);
 });
 
-describe('site-inked-buttons#AC-8 the ink', () => {
-  it('is four drawings, each small enough to go in the style sheet', () => {
+describe('site-inked-buttons#AC-8 site-inked-lines#AC-7 the ink', () => {
+  it('is drawings each small enough to go in the style sheet', () => {
     const files = readdirSync('src/styles/ink').sort();
-    expect(files).toEqual(['ink-fill.png', 'ink-frame-2.png', 'ink-frame-small.png', 'ink-frame.png']);
+    expect(files).toEqual([
+      'ink-dash-beige.png', 'ink-dash-purple.png', 'ink-dash.png',
+      'ink-fill.png', 'ink-frame-2.png', 'ink-frame-small.png', 'ink-frame.png',
+      'ink-line-beige-faint.png', 'ink-line-beige.png', 'ink-line-faint.png', 'ink-line-red.png', 'ink-line.png',
+    ]);
     for (const file of files) expect(readFileSync(`src/styles/ink/${file}`).length, file).toBeLessThan(4096);
   });
 });

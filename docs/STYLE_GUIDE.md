@@ -165,6 +165,16 @@ From design-inked-buttons (`docs/design/inked-buttons.md`, with mock-ups in `doc
 - **Always:** at least 44px tall, square, no shadow; no state moves or resizes it; the site's focus ring.
 - **Not these:** the highlighter buttons and the menu, which are strokes of a highlighter, not ink.
 
+## Lines: borders, dividers and frames
+
+From design-inked-buttons ("Every other line"). No line on the site is ruled: each is inked, like the buttons (lead, 2026-12-28).
+
+- **How:** write an ordinary border, and beside it `border-image: var(--ink-line)`. The ink is as heavy as the border is wide, on the sides that have one. `--ink-line-faint` is for faint 1px dividers, `--ink-dash` and `--ink-dash-purple` for dashed borders, and `--ink-line-beige` (in `portfolio.css`) for full screen.
+- **Weights:** 3px (a panel's) for a box that holds or takes text, 2px for tags and buttons. Frames and dividers are 2 or 3px.
+- **With a fill:** add `background-clip: padding-box`, so the colour stays inside the line, and set colours with `background-color`, since `background` resets it.
+- **A line on its own** needs a box at least four times as deep as the line, or the ink thins.
+- **Ruled on purpose:** focus rings, text underlines, icons, the paper edges of artwork. `tests/unit/inked-lines.test.ts` fails on any other border without its ink.
+
 ## Arrows and navigation buttons
 
 From design-arrows (`docs/design/arrows.md`, with mock-ups in `docs/design/mockups/arrows/`). Every arrow on the site is drawn from one shape and, when it stands alone, sits in one button.
@@ -172,7 +182,7 @@ From design-arrows (`docs/design/arrows.md`, with mock-ups in `docs/design/mocku
 - **The shape:** a solid triangle with rounded corners, matching the rounded ends of Nunito's letters. In a 24-unit square it is 10 units wide and 13 tall, drawn with a 3-unit stroke with round joins. One points right for next, left for previous, down or up for a fold-out; two side by side, with a gap, are first and last. Always drawn (SVG) from the shared source, never typed: phones draw characters like ◀ ⏭ as emoji, and fonts draw ‹ → differently.
 - **The button, on paper:** an inked button (see Buttons), flat, like ink on paper: no drop shadow, and no state moves or resizes it (lead, 2026-11-06: drop shadows fight the ink-on-paper look).
   - At rest, on hover and pressed: as every inked button; at least 44 × 44px.
-  - Can't be used: dashed border at `rgba(43,43,43,.4)`, arrow and caption at `rgba(43,43,43,.45)`, no fill; `aria-disabled` and skipped by Tab (exempt from contrast).
+  - Can't be used: dashed border at `rgba(43,43,43,.4)`, its dashes inked, arrow and caption at `rgba(43,43,43,.45)`, no fill; `aria-disabled` and skipped by Tab (exempt from contrast).
   - Focus: the site's focus ring (see Accessibility).
 - **The button, on dark** (full screen): `#161616` background, beige border, arrow and caption, no shadow; yellow with an ink arrow on hover; a beige fill with an ink arrow when pressed; a 3px yellow focus ring.
 - **With a caption** (the comic controls, full screen): the arrow above a short Nunito 700 caption, at least 56px tall.

@@ -235,7 +235,9 @@ const { types, email } = Astro.props;
     padding: clamp(12px, 4vw, 32px);
     overflow-wrap: anywhere;
     border: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     background: var(--color-beige, #f5f1e8);
+    background-clip: padding-box;
     scroll-margin-top: 1rem;
   }
 
@@ -304,8 +306,10 @@ const { types, email } = Astro.props;
     min-height: 3rem;
     padding: 0.5rem 0.75rem;
     border: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     border-radius: 0;
     background-color: #fff;
+    background-clip: padding-box;
   }
 
   .field input::placeholder {
@@ -350,6 +354,7 @@ const { types, email } = Astro.props;
 
   .field [aria-invalid='true'] {
     border-color: #a3182a;
+    border-image: url('../../styles/ink/ink-line-red.png') 32 / 4 round;
   }
 
   .field__problem {
@@ -388,6 +393,7 @@ const { types, email } = Astro.props;
     height: 56px;
     object-fit: cover;
     border: 2px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
   }
 
   /* The name takes the room left; Remove goes under it only when there's too little. */
@@ -424,7 +430,9 @@ const { types, email } = Astro.props;
   .request__status :global(.request__thanks) {
     padding: 1.25rem;
     border: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     background: var(--color-green, #a8d5ba);
+    background-clip: padding-box;
     outline: none;
   }
 

@@ -174,7 +174,9 @@ test('site-inked-buttons#AC-6 accessibility', async ({ page }) => {
 test('site-inked-buttons#AC-7 arrows that can\'t be used', async ({ page }) => {
   await open(page, '/comics/kettle-tales/1/1');
   const previous = page.getByRole('navigation', { name: 'Page navigation' }).getByRole('link', { name: 'Previous page' });
-  expect(await look(previous)).toMatchObject({ inside: CLEAR, ink: 'none', border: '2px dashed rgba(43, 43, 43, 0.4)', words: 'rgba(43, 43, 43, 0.45)' });
+  const off = await look(previous);
+  expect(off).toMatchObject({ inside: CLEAR, border: '2px dashed rgba(43, 43, 43, 0.4)', words: 'rgba(43, 43, 43, 0.45)' });
+  expect(off.ink).toMatch(/^url\("data:image\/png/);
 });
 
 // A describe group can't change the browser type, so the phone's other settings are used.

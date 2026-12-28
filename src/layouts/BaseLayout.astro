@@ -252,6 +252,7 @@ const previewImageAlt = preview?.image ? preview.imageAlt : SITE_CARD.alt;
     display: none;
     background: none;
     border: 2px solid var(--color-ink);
+    border-image: var(--ink-line);
     padding: 0.5rem;
     cursor: pointer;
     width: 44px;
@@ -268,8 +269,12 @@ const previewImageAlt = preview?.image ? preview.imageAlt : SITE_CARD.alt;
   .menu-toggle-icon {
     display: block;
     width: 24px;
-    height: 2px;
-    background: var(--color-ink);
+    /* Each bar is a line along the top of a box deep enough for the ink's drawing. */
+    height: 8px;
+    margin-bottom: -6px;
+    background: none;
+    border-top: 2px solid var(--color-ink);
+    border-image: var(--ink-line);
     position: relative;
   }
 
@@ -278,16 +283,19 @@ const previewImageAlt = preview?.image ? preview.imageAlt : SITE_CARD.alt;
     content: '';
     position: absolute;
     width: 24px;
-    height: 2px;
-    background: var(--color-ink);
+    height: 8px;
+    transform-origin: 50% 1px;
+    background: none;
+    border-top: 2px solid var(--color-ink);
+    border-image: var(--ink-line);
     left: 0;
     transition: transform 0.2s ease-out;
   }
 
-  .menu-toggle-icon::before { top: -8px; }
-  .menu-toggle-icon::after  { bottom: -8px; }
+  .menu-toggle-icon::before { top: -10px; }
+  .menu-toggle-icon::after  { top: 6px; }
 
-  .menu-toggle[aria-expanded="true"] .menu-toggle-icon { background: transparent; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon { border-color: transparent; border-image: none; }
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon::before { transform: translateY(8px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon::after  { transform: translateY(-8px) rotate(-45deg); }
 
@@ -328,6 +336,7 @@ const previewImageAlt = preview?.image ? preview.imageAlt : SITE_CARD.alt;
       background: var(--color-beige);
       border-top: 2px solid var(--color-ink);
       border-bottom: 2px solid var(--color-ink);
+      border-image: var(--ink-line);
       padding: 0.75rem 1rem;
       z-index: 200;
     }
