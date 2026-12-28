@@ -179,7 +179,7 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
         <div class="reader__tools">
           <!-- A fan's page size, on computers (comic-reader-page-size AC-15 to AC-20): shown by the script. -->
           <div class="reader__size" data-page-size-control hidden>
-            <button type="button" class="reader__size-button" aria-label="Page size" aria-haspopup="menu" aria-expanded="false" aria-controls="kb-size-menu">
+            <button type="button" class="ink-btn ink-btn--small reader__size-button" aria-label="Page size" aria-haspopup="menu" aria-expanded="false" aria-controls="kb-size-menu">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
                 <rect x="7" y="6" width="10" height="12" fill="none" stroke="currentColor" stroke-width="2" />
                 <path d="M2 6V2h4M2 2l4 4M22 6V2h-4M22 2l-4 4M2 18v4h4M2 22l4-4M22 18v4h-4M22 22l-4-4" fill="none" stroke="currentColor" stroke-width="1.75" />
@@ -212,7 +212,7 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
             </div>
           </div>
           {panelled && (
-            <button type="button" class="reader__panels reader__tool" data-panels-toggle aria-pressed="false" hidden>
+            <button type="button" class="ink-btn reader__panels reader__tool" data-panels-toggle aria-pressed="false" hidden>
               <!-- A page of panels, the one being read drawn heavier. Interim, until Star draws it. -->
               <svg viewBox="0 0 16 22" width="14" height="20" aria-hidden="true" focusable="false">
                 <rect x="1" y="1" width="14" height="20" fill="none" stroke="currentColor" stroke-width="1.5" />
@@ -225,7 +225,7 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
             </button>
           )}
           {allPages && (
-            <a href={allPages} class="reader__all reader__tool" aria-label="All pages in this chapter">
+            <a href={allPages} class="ink-btn reader__all reader__tool" aria-label="All pages in this chapter">
               <span class="reader__grid" aria-hidden="true">{Array.from({ length: 9 }, () => <i></i>)}</span>
               <span class="reader__tool-word">All pages</span>
               <span class="reader__tool-tip" aria-hidden="true">All pages in this chapter</span>
@@ -269,16 +269,16 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
               loading={current ? undefined : 'lazy'}
             />
             {current && entry.previousPath && (
-              <a href={turnHref(entry.previousPath)} {...turnAttrs(entry.previousPath)} class:list={['reader__edge reader__edge--prev', { 'for-narrow': reads.twoUp }]} aria-hidden="true" tabindex="-1"><span class="arrow-btn"><Arrow kind="previous" /></span></a>
+              <a href={turnHref(entry.previousPath)} {...turnAttrs(entry.previousPath)} class:list={['reader__edge reader__edge--prev', { 'for-narrow': reads.twoUp }]} aria-hidden="true" tabindex="-1"><span class="arrow-btn arrow-btn--small arrow-btn--paper"><Arrow kind="previous" /></span></a>
             )}
             {current && entry.nextPath && (
-              <a href={turnHref(entry.nextPath)} {...turnAttrs(entry.nextPath)} class:list={['reader__edge reader__edge--next', { 'for-narrow': reads.twoUp }]} aria-hidden="true" tabindex="-1"><span class="arrow-btn"><Arrow kind="next" /></span></a>
+              <a href={turnHref(entry.nextPath)} {...turnAttrs(entry.nextPath)} class:list={['reader__edge reader__edge--next', { 'for-narrow': reads.twoUp }]} aria-hidden="true" tabindex="-1"><span class="arrow-btn arrow-btn--small arrow-btn--paper"><Arrow kind="next" /></span></a>
             )}
             {reads.twoUp && first && wide.previousPath && (
-              <a href={turnHref(wide.previousPath)} {...turnAttrs(wide.previousPath)} class="reader__edge reader__edge--prev for-wide" aria-hidden="true" tabindex="-1"><span class="arrow-btn"><Arrow kind="previous" /></span></a>
+              <a href={turnHref(wide.previousPath)} {...turnAttrs(wide.previousPath)} class="reader__edge reader__edge--prev for-wide" aria-hidden="true" tabindex="-1"><span class="arrow-btn arrow-btn--small arrow-btn--paper"><Arrow kind="previous" /></span></a>
             )}
             {reads.twoUp && last && wide.nextPath && (
-              <a href={turnHref(wide.nextPath)} {...turnAttrs(wide.nextPath)} class="reader__edge reader__edge--next for-wide" aria-hidden="true" tabindex="-1"><span class="arrow-btn"><Arrow kind="next" /></span></a>
+              <a href={turnHref(wide.nextPath)} {...turnAttrs(wide.nextPath)} class="reader__edge reader__edge--next for-wide" aria-hidden="true" tabindex="-1"><span class="arrow-btn arrow-btn--small arrow-btn--paper"><Arrow kind="next" /></span></a>
             )}
           </div>
         );
@@ -331,7 +331,7 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
 
     <!-- Share this page (design-comic-share-and-announce): needs a script, so it's shown by one. -->
     <div class="reader__share" data-share hidden>
-      <button type="button" class="reader__share-button" data-share-button data-url={preview.url} data-title={shareTitle(entry)}>
+      <button type="button" class="ink-btn reader__share-button" data-share-button data-url={preview.url} data-title={shareTitle(entry)}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
           <circle cx="18" cy="5" r="3" fill="currentColor" /><circle cx="6" cy="12" r="3" fill="currentColor" /><circle cx="18" cy="19" r="3" fill="currentColor" />
           <path d="M8.6 10.7 L15.4 6.4 M8.6 13.3 L15.4 17.6" stroke="currentColor" stroke-width="2" />
@@ -859,15 +859,9 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     gap: 0.4rem;
     min-height: 44px;
     padding: 0.3rem 0.6rem;
-    border: 2px solid var(--color-ink);
-    background: var(--color-beige);
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    color: var(--color-ink);
-    text-decoration: none;
   }
   .reader__grid { display: inline-grid; grid-template-columns: repeat(3, 5px); gap: 2px; }
-  .reader__grid i { display: block; width: 5px; height: 5px; background: var(--color-ink); }
+  .reader__grid i { display: block; width: 5px; height: 5px; background: currentColor; }
   /* Phones: Back to series and the two buttons on the first line, the location line under them. On
      phones, either way up, the buttons show their pictures only, as 44 px squares together at the right,
      and stay together if they wrap (comic-reader-phone-bar AC-1, AC-5). Their words stay in the button,
@@ -1011,14 +1005,9 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     gap: 0.4rem;
     min-height: 44px;
     padding: 0.3rem 0.6rem;
-    border: 2px solid var(--color-ink);
-    background: var(--color-beige);
-    font: 700 1rem 'Nunito', sans-serif;
-    color: var(--color-ink);
-    cursor: pointer;
+    font-size: 1rem;
   }
   .reader__panels[hidden] { display: none; }
-  .reader__panels[aria-pressed='true'] { background: var(--color-ink); color: var(--color-beige); }
   @media (max-width: 699px) {
     /* The location line keeps two lines, so the page doesn't move from panel to panel. */
     .reader--panelled .reader__location { min-height: 2.6em; }
@@ -1084,10 +1073,10 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
   .reader__edge--next { right: 0; }
   @media (hover: hover) and (min-width: 700px) {
     .reader__edge { display: flex; }
-    /* Over the strip: its arrow button shows, yellow; the strip stays clear over the page
+    /* Over the strip: its arrow button shows, in its hover yellow; the strip stays clear over the page
        (docs/design/arrows.md; site-arrows AC-8). */
     .reader__edge:hover { opacity: 1; }
-    .reader__edge:hover :global(.arrow-btn) { background-color: var(--color-yellow); }
+    .reader__edge:hover :global(.arrow-btn) { background-color: var(--button-paper-hover); }
   }
 
   .reader__controls-box {
@@ -1164,15 +1153,9 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     gap: 0.5rem;
     min-height: 44px;
     padding: 0.4rem 1rem;
-    border: 2px solid var(--color-ink);
-    background: transparent;
-    color: var(--color-ink);
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
     font-size: 1rem;
-    cursor: pointer;
   }
-  .reader__share-button.is-done { background: var(--color-paper-dark); }
+  .reader__share-button.is-done { background-color: var(--button-colour-hover); }
   .reader__copy { width: 100%; margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; }
   .reader__copy label { display: block; margin-bottom: 0.25rem; }
   .reader__copy input {
@@ -1265,10 +1248,6 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 2px solid var(--color-ink);
-    background: var(--color-beige);
-    color: var(--color-ink);
-    cursor: pointer;
   }
   .reader__size-button[data-own]::after {
     content: '';

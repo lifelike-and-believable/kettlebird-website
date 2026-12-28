@@ -1,6 +1,6 @@
 ---
 id: spec-site-inked-buttons
-status: approved
+status: implemented
 derived-from:
   - design-inked-buttons#the-line: 7f4b2213cdde
   - design-inked-buttons#the-states: c1f6255541ba
@@ -13,6 +13,7 @@ derived-from:
   - requirements-site#REQ-site-4: 5970ab67a115
   - docs-reading-comics#turn-pages: 1c80f1da7829
   - docs-viewing-artwork#share-a-piece: 94951cbc7d91
+tests-commit: 2c3147e3945e9c348754f6b32baab305840a9e2d
 unlocks:
   - tests/e2e/arrows.spec.ts: on paper, the arrow buttons have the inked line with a 2 px border under it in place of the 3 px one, thin cream inside, and highlighter yellow under the pointer (AC-2, AC-4); over a picture they're solid (AC-5). Their sizes, places, names, dashed state and dark version are still checked as before.
 ---

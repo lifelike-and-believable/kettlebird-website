@@ -193,6 +193,14 @@ a.folder-tab:focus-visible { outline: 2px solid var(--color-dark-purple, #4a4063
   height: 44px;
   z-index: 2;
 }
+/* At the row's ends they sit over the pictures, so they bring their own paper; under it on a phone, they don't. */
+@media (min-width: 640px) {
+  .carousel__arrow:not(.is-off) { background-color: var(--button-paper); }
+}
+@media (min-width: 640px) and (hover: hover) {
+  .carousel__arrow:not(.is-off):hover { background-color: var(--button-paper-hover); }
+}
+.carousel__arrow:not(.is-off):active { background-color: var(--color-ink, #2b2b2b); }
 .carousel__arrow--left { left: 1.25rem; }
 .carousel__arrow--right { right: 1.25rem; }
 .folder-row--empty { display: flex; align-items: center; padding: 0 5.5rem; }

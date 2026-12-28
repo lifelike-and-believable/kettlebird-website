@@ -59,7 +59,7 @@ function Share({ title, url }: { title: string; url: string }) {
 
   return (
     <>
-      <button type="button" className={`piece__button${copied ? ' is-done' : ''}`} onClick={share}>
+      <button type="button" className={`ink-btn piece__button${copied ? ' is-done' : ''}`} onClick={share}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
           <circle cx="18" cy="5" r="3" fill="currentColor" />
           <circle cx="6" cy="12" r="3" fill="currentColor" />
@@ -106,7 +106,7 @@ export default function PieceView({ model, url, preview = false, onReplace = (pa
 
   const back = (
     <a
-      className="back-link"
+      className="ink-btn back-link"
       href={from?.path ?? '/portfolio'}
       onClick={(event: MouseEvent) => {
         if (from && plainClick(event)) goBackTo(from);
@@ -213,7 +213,7 @@ export default function PieceView({ model, url, preview = false, onReplace = (pa
                 {!preview && (
                   <div className="piece__buttons">
                     {picture && (
-                      <button ref={fullButton} type="button" className="piece__button" onClick={openFull}>
+                      <button ref={fullButton} type="button" className="ink-btn piece__button" onClick={openFull}>
                         <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                           <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
                         </svg>

@@ -1340,9 +1340,74 @@ a:focus-visible {
 .arrow-inline[data-arrow='down'],
 .arrow-inline[data-arrow='up'] { margin-left: 0.3em; }
 
-/* The arrow button, on paper. */
+/* The ink, drawn by docs/design/mockups/inked-buttons/ink.py. Each is under 4 KB, so the build puts it in the
+   style sheet itself: it can't fail to load on its own, and hovering never waits for it. */
+:root {
+  --ink-frame: url('./ink/ink-frame.png');
+  --ink-frame-2: url('./ink/ink-frame-2.png');
+  --ink-frame-small: url('./ink/ink-frame-small.png');
+  --ink-fill: url('./ink/ink-fill.png');
+
+  /* What's inside the line: cream, for now (the lead, 2026-12-28), and highlighter yellow on hover, both thin
+     enough for the paper's grain to show. For the line alone, make --button-colour transparent. */
+  --button-colour: rgba(245, 241, 232, 0.85);
+  --button-colour-hover: rgba(255, 210, 87, 0.8);
+  /* Over a picture there's no page to draw on, so those buttons are the same colours, solid. */
+  --button-paper: #f5f1e8;
+  --button-paper-hover: #fdd874;
+}
+
+/* The site's bordered buttons, inked on the page (docs/design/inked-buttons.md): a thin line drawn over a
+   guide, nearly straight, with cream inside it. The arrow buttons share it. The line is a
+   picture, drawn inward from the border's edge, so it takes no room of its own; the plain border under it
+   shows in forced colours. */
+.ink-btn,
 .arrow-btn {
   box-sizing: border-box;
+  border: 2px solid var(--color-ink);
+  border-image: var(--ink-frame) 32 / 8px stretch;
+  border-radius: 0;
+  background-color: var(--button-colour);
+  background-clip: padding-box;
+  color: var(--color-ink);
+  box-shadow: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast) ease-out, color var(--transition-fast) ease-out;
+}
+/* Two side by side aren't the same drawing twice. */
+.ink-btn + .ink-btn:not(.ink-btn--filled),
+.arrow-btn:nth-child(even) { border-image-source: var(--ink-frame-2); }
+.ink-btn--small,
+.arrow-btn--small,
+.arrow-btn--small:nth-child(even) { border-image-source: var(--ink-frame-small); }
+/* A main button: filled in with ink. */
+.ink-btn--filled {
+  border-image: var(--ink-fill) 32 fill / 8px stretch;
+  background-color: transparent;
+  color: var(--color-beige);
+}
+.arrow-btn--paper { background-color: var(--button-paper); }
+/* Hover only where the device can, so it doesn't stick after a tap on a phone. */
+@media (hover: hover) {
+  .ink-btn:hover,
+  .arrow-btn:not(.is-off):hover { background-color: var(--button-colour-hover); color: var(--color-ink); }
+  .arrow-btn--paper:not(.is-off):hover { background-color: var(--button-paper-hover); }
+  .ink-btn--filled:hover { border-image: var(--ink-frame) 32 / 8px stretch; }
+}
+/* Pressed, or on: inked in. */
+.ink-btn:active,
+.ink-btn[aria-pressed='true'],
+.arrow-btn:not(.is-off):active { background-color: var(--color-ink); color: var(--color-beige); }
+.ink-btn:focus,
+.arrow-btn:focus { outline: none; }
+.ink-btn:focus-visible,
+.arrow-btn:focus-visible { outline: 2px solid var(--color-dark-purple); outline-offset: 2px; }
+
+/* The arrow button: the same, holding one arrow, with or without a caption under it. */
+.arrow-btn {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -1351,33 +1416,15 @@ a:focus-visible {
   min-width: 44px;
   min-height: 44px;
   padding: 0;
-  background-color: var(--color-beige);
-  color: var(--color-ink);
-  border: 3px solid var(--color-ink);
-  border-radius: 0;
-  box-shadow: none;
-  font-family: 'Nunito', sans-serif;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--transition-fast) ease-out, color var(--transition-fast) ease-out,
-    border-color var(--transition-fast) ease-out;
 }
 .arrow-btn svg { width: 24px; height: 24px; flex: none; }
 .arrow-btn svg[data-arrow='first'],
 .arrow-btn svg[data-arrow='last'] { width: 32px; }
-/* Yellow on hover only where the device can hover, so it doesn't stick after a tap on a phone. */
-@media (hover: hover) {
-  .arrow-btn:not(.is-off):hover { background-color: var(--color-yellow); color: var(--color-ink); }
-}
-/* Pressed: inked in. */
-.arrow-btn:not(.is-off):active { background-color: var(--color-ink); color: var(--color-beige); }
-.arrow-btn:focus { outline: none; }
-.arrow-btn:focus-visible { outline: 2px solid var(--color-dark-purple); outline-offset: 2px; }
 /* Can't be used: an empty, dashed outline (exempt from contrast; aria-disabled and skipped by Tab). */
 .arrow-btn.is-off {
   border-style: dashed;
   border-color: rgba(43, 43, 43, 0.4);
+  border-image: none;
   color: rgba(43, 43, 43, 0.45);
   background-color: transparent;
   cursor: default;
@@ -1386,8 +1433,10 @@ a:focus-visible {
 /* The same button on dark (full screen). */
 .arrow-btn--dark {
   background-color: #161616;
+  background-clip: border-box;
   color: var(--color-beige);
-  border-color: var(--color-beige);
+  border: 3px solid var(--color-beige);
+  border-image: none;
 }
 @media (hover: hover) {
   .arrow-btn--dark:not(.is-off):hover { background-color: var(--color-yellow); color: var(--color-ink); border-color: var(--color-yellow); }
@@ -1397,5 +1446,11 @@ a:focus-visible {
 .arrow-btn--dark.is-off { border-color: #f5f1e877; color: #f5f1e877; background-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
+  .ink-btn,
   .arrow-btn { transition: none; }
+}
+/* The system's own colours: its border, not the ink's picture. */
+@media (forced-colors: active) {
+  .ink-btn,
+  .arrow-btn { border-image: none; }
 }

@@ -35,7 +35,7 @@ const email = settings.contact.email;
         <strong>{view.heading}</strong> {view.note}
       </p>
       {view.showOrdering && (
-        <a href={`mailto:${email}`} class="status-banner__btn">
+        <a href={`mailto:${email}`} class="ink-btn ink-btn--filled status-banner__btn">
           Contact me
         </a>
       )}
@@ -197,20 +197,12 @@ const email = settings.contact.email;
   }
 
   .status-banner__btn {
-    font-family: 'Nunito', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 0.9rem;
-    font-weight: 700;
     padding: 0.4rem 1rem;
-    border: 2px solid var(--color-ink, #2b2b2b);
-    background: var(--color-ink, #2b2b2b);
-    color: var(--color-beige, #f5f1e8);
-    text-decoration: none;
     max-width: 100%;
-    transition: background 0.15s;
-  }
-
-  .status-banner__btn:hover {
-    background: var(--color-dark-purple, #4a4063);
   }
 
   /* ── Section headings ── */
