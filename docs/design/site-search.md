@@ -180,6 +180,7 @@ Source: `mockups/site-search/mockups.html`. Frames 2 to 5 are illustrations of a
 | A social link removed in Site settings | It leaves `sameAs` with the next publish. |
 | A page removed | It leaves the sitemap with the next publish, and its address shows **Page not found**. |
 | A link to `newsite.kettlebird.com` after the move | Forwards to the same page on `kettlebird.com`. |
+| An old link to a Tumblr post through this address (`kettlebird.com/post/123`), from when it forwarded to Tumblr | Forwards to the same post on Star's Tumblr. |
 | A ticked story with safe search on | Search engines can leave it out; its link preview is as before. |
 
 ## Accessibility

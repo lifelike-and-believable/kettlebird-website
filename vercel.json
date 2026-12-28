@@ -70,6 +70,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/post/:path*",
+      "destination": "https://kettle-bird.tumblr.com/post/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/studio/:path*",

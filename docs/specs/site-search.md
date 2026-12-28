@@ -10,6 +10,7 @@ derived-from:
   - design-site-search#mature-or-explicit-content: d2a11d389dac
   - design-site-search#for-the-guide: 427e5de90400
   - design-site-search#the-move-to-kettlebirdcom: 5eae4f0e95c3
+  - design-site-search#states-and-errors: 6727f40383a9
   - docs-going-live#in-search-results-and-link-previews: 7e9d447ffd67
   - docs-editing-your-site#art: 8e0398a66773
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
@@ -60,6 +61,7 @@ Source: the sections of the guides (docs-going-live, docs-editing-your-site, doc
 | AC-11 | The story's **Mature or explicit content** help text ends with "Search engines are told too, so it can be left out for people searching with safe search on." | test: unit "help text" | docs-publishing-stories#mature-content-and-content-notes |
 | AC-12 | Star's guides say what the design's For the guide lists: `going-live.md` has "## In search results and link previews"; `site-settings.md`, `editing-your-site.md` and `publishing-stories.md` have their lines. No guide promises a result will show. | test: unit "guides"; manual: review of the guides | docs-going-live#in-search-results-and-link-previews, docs-site-settings#open-or-close-commissions, docs-site-settings#your-contact-email-and-social-links, docs-editing-your-site#art, docs-publishing-stories#mature-content-and-content-notes |
 | AC-13 | `docs/PROJECT_PLAN.md` lists the move to kettlebird.com as a launch item with the design's steps, and requirements-site's open question 2 is answered (a sitemap, link previews and the site's icon now exist). | manual: review | #the-move-to-kettlebirdcom |
+| AC-14 | An address starting `/post/` forwards permanently (308) to the same address on `https://kettle-bird.tumblr.com`, so links to Star's Tumblr posts through `kettlebird.com`, which forwarded there before the move, still work. Every other address is unaffected. | test: unit "old Tumblr links" | story-site-search-and-link-previews |
 
 ## Scope
 
