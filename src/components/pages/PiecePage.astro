@@ -99,7 +99,7 @@ const picture = model.picture && portfolioPreviewImage(model.item);
   .piece__date { margin: 0 0 1rem; font: 500 1rem 'DM Mono', monospace; color: var(--color-dark-purple); }
   .piece__description { max-width: 62ch; margin: 0 0 1.1rem; font-size: 1.08rem; line-height: 1.6; }
   .piece__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
-  .piece__tags li { padding: 0.2rem 0.6rem; border: 2px solid var(--color-ink); background: var(--color-yellow); font: 500 0.8rem 'DM Mono', monospace; }
+  .piece__tags li { padding: 0.2rem 0.6rem; border: 2px solid var(--color-ink); border-image: var(--ink-line); background: var(--color-yellow); background-clip: padding-box; font: 500 0.8rem 'DM Mono', monospace; }
   .piece__also { margin: 0 0 1.3rem; }
   .piece__also a { color: var(--color-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .piece__buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; }
@@ -120,8 +120,10 @@ const picture = model.picture && portfolioPreviewImage(model.item);
     width: 100%;
     min-height: 44px;
     padding: 0.4rem;
-    border: 2px solid var(--color-ink);
+    border: 3px solid var(--color-ink);
+    border-image: var(--ink-line);
     background: #fff;
+    background-clip: padding-box;
     font-family: 'DM Mono', monospace;
     font-size: 0.85rem;
   }

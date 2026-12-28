@@ -85,7 +85,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
               )}
               <div class="news-item__body">
                 <div class="news-item__meta">
-                  <span class="news-item__type" style={`background: ${typeColor}`}>{typeLabel}</span>
+                  <span class="news-item__type" style={`background-color: ${typeColor}`}>{typeLabel}</span>
                   {entry.date && (
                     <time class="news-item__date" datetime={entry.date}>
                       {formatDate(entry.date)}
@@ -151,6 +151,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     gap: 1.5rem;
     padding: 5rem 1rem;
     border: 3px dashed var(--color-dark-purple, #4a4063);
+    border-image: var(--ink-dash-purple);
     text-align: center;
   }
 
@@ -180,17 +181,20 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     gap: 1.25rem;
     padding: 1.5rem 0;
     border-bottom: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     align-items: start;
   }
 
   .news-item:first-child {
     border-top: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
   }
 
   .news-item__thumb {
     width: 100px;
     height: 100px;
     border: 2px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     overflow: hidden;
     flex-shrink: 0;
   }
@@ -226,6 +230,8 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     letter-spacing: 0.06em;
     padding: 0.15rem 0.5rem;
     border: 2px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
+    background-clip: padding-box;
   }
 
   .news-item__date {

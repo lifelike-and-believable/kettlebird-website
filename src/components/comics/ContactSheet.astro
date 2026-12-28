@@ -127,8 +127,10 @@ const links = [sheet.backToPage && { ...sheet.backToPage, back: true }, { label:
 
   .sheet__chapters {
     margin: 0 0 1rem;
-    border: 2px solid var(--color-ink);
+    border: 3px solid var(--color-ink);
+    border-image: var(--ink-line);
     background: var(--color-beige);
+    background-clip: padding-box;
   }
   .sheet__chapters summary {
     display: flex;
@@ -153,6 +155,7 @@ const links = [sheet.backToPage && { ...sheet.backToPage, back: true }, { label:
     padding: 0 0.75rem 0.5rem;
     list-style: none;
     border-top: 1px solid rgba(43, 43, 43, 0.2);
+    border-image: var(--ink-line-faint);
   }
   .sheet__chapters li {
     display: flex;
@@ -162,6 +165,7 @@ const links = [sheet.backToPage && { ...sheet.backToPage, back: true }, { label:
     gap: 0 0.5rem;
     min-height: 44px;
     border-bottom: 1px solid rgba(43, 43, 43, 0.13);
+    border-image: var(--ink-line-faint);
     font-family: 'Nunito', sans-serif;
     font-weight: 600;
   }
@@ -200,7 +204,9 @@ const links = [sheet.backToPage && { ...sheet.backToPage, back: true }, { label:
   .sheet__frame {
     display: block;
     border: 2px solid var(--color-ink);
+    border-image: var(--ink-line);
     background: var(--color-paper-dark);
+    background-clip: padding-box;
   }
   .sheet__frame img {
     display: block;

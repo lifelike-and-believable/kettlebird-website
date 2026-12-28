@@ -1,6 +1,6 @@
 ---
 id: spec-site-inked-lines
-status: approved
+status: implemented
 derived-from:
   - design-inked-buttons#every-other-line: 6870aaa89806
   - design-inked-buttons#the-states: 42393835b66e
@@ -9,6 +9,7 @@ derived-from:
   - design-inked-buttons#for-the-spec-to-check: a5473056a582
   - story-site-inked-buttons: 6be325330d4c
   - docs-reading-comics#turn-pages: 1c80f1da7829
+tests-commit: 739a8dcae860e5fade907162cc3a2a68db58a7dd
 unlocks:
   - tests/unit/inked-buttons.test.ts: the ink folder holds the drawings of the lines as well as the buttons', so its list of four files grows; each is still under 4 KB (AC-7)
   - tests/e2e/inked-buttons.spec.ts: an arrow that can't be used has its dashes drawn in ink, where the test expected no drawing; its border, colours and clear inside are still checked (AC-5)
