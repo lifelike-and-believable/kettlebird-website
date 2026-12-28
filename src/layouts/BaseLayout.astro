@@ -5,6 +5,7 @@ import { getSettings } from '../lib/site-settings-source';
 import type { Settings } from '../lib/site-settings';
 import type { PreviewInfo } from '../lib/preview/load';
 import PreviewFrame from '../components/PreviewFrame.astro';
+import { FEED_PATH, FEED_TITLE } from '../lib/feed';
 import { jsonLd, pageNoindex, SITE_CARD, siteHref } from '../lib/seo';
 
 const {
@@ -53,6 +54,8 @@ const previewImageAlt = preview?.image ? preview.imageAlt : SITE_CARD.alt;
     {robotsNoindex && <meta name="robots" content="noindex" />}
     {adult && <meta name="rating" content="adult" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <!-- Feed readers find the feed from any page (docs/specs/rss-feed.md AC-7). -->
+    <link rel="alternate" type="application/rss+xml" title={FEED_TITLE} href={FEED_PATH} />
     {preview && (
       <>
         <meta property="og:site_name" content="Kettlebird Creations" />

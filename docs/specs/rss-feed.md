@@ -1,6 +1,6 @@
 ---
 id: spec-rss-feed
-status: approved
+status: implemented
 derived-from:
   - design-rss-feed#whats-in-the-feed: 3546bd118708
   - design-rss-feed#when-something-counts-as-new: 6a3c9bfc84fb
@@ -10,6 +10,7 @@ derived-from:
   - design-rss-feed#accessibility: 5c9a9942e68d
   - docs-going-live#on-the-news-page-and-in-the-rss-feed: e32621f82619
   - story-site-follow-new-work: d17695dff8be
+tests-commit: b4bc1e9e2a17f9a2a07abbdf531a303a4905a6dd
 unlocks:
   - tests/fixtures/comics.ts: Kettle Tales' chapters gain an id and the time they were added, which News and the feed list them by (AC-8).
 ---

@@ -6,10 +6,13 @@ import {
   chapterLabel,
   endNote,
   pageCountOf,
+  pagePath,
   readerPages,
   seriesPath,
   shortLocation,
   showsChapterList,
+  visibleChapters,
+  type ComicChapter,
   type ComicSeries,
   type ReaderPage,
 } from './model';
@@ -82,6 +85,41 @@ export function seriesPreview(series: ComicSeries, site: string): LinkPreview {
     image: previewImage(series, site),
     url: absoluteUrl(site, seriesPath(series.slug!)),
   };
+}
+
+/** A chapter as News and the RSS feed list it (docs/specs/rss-feed.md AC-6). */
+export interface ComicEntry {
+  id: string;
+  series: ComicSeries;
+  title: string;
+  /** Its first page. */
+  path: string;
+  /** The series' description, on its first chapter only. */
+  description?: string;
+  /** When it was added in the editor, an ISO time. */
+  added: string;
+}
+
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** "Kettle Tales · Chapter 2: The Long Road", or the series alone when its one chapter has no name of its own. */
+function chapterEntryTitle(series: ComicSeries, chapter: ComicChapter): string {
+  const only = visibleChapters(series).length === 1;
+  const unnamed = !chapter.title || sameName(chapter.title, series.title);
+  return only && unnamed ? series.title : `${series.title} · ${chapterLabel(chapter)}`;
+}
+
+/** Every chapter a fan can open, in reading order within each series. */
+export function comicEntries(all: ComicSeries[]): ComicEntry[] {
+  return all.flatMap((series) => {
+    const slug = series.slug;
+    if (!slug) return [];
+    return visibleChapters(series).flatMap((chapter, i) => {
+      const { id, added } = chapter;
+      if (!id || !added) return [];
+      return [{ id, series, title: chapterEntryTitle(series, chapter), path: pagePath(slug, chapter.number, 1), description: i === 0 ? series.description : undefined, added }];
+    });
+  });
 }
 
 /** The series' newest page, for **Read the newest page**; only on ongoing series with more than one page. */

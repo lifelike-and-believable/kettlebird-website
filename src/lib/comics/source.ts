@@ -28,14 +28,14 @@ export interface SanitySeries {
   pageFlip?: unknown;
   pageSize?: unknown;
   largestPageWidth?: unknown;
-  chapters?: { number?: number; title?: string; openOn?: OpenOn; pages?: (SanityImage & { altText?: string; spread?: boolean; panels?: { x?: number; y?: number; width?: number; height?: number }[]; panelsBy?: string })[] }[];
+  chapters?: { _id?: string; _createdAt?: string; number?: number; title?: string; openOn?: OpenOn; pages?: (SanityImage & { altText?: string; spread?: boolean; panels?: { x?: number; y?: number; width?: number; height?: number }[]; panelsBy?: string })[] }[];
 }
 
 export const COMIC_SERIES_WITH_CHAPTERS_QUERY = `*[_type == "comicSeries"] | order(title asc) {
   title, slug, description, status, type, twoUp, pageFlip, pageSize, largestPageWidth,
   coverImage { asset, hotspot, "dimensions": asset->metadata.dimensions },
   "chapters": *[_type == "comicChapter" && series._ref == ^._id] | order(number asc) {
-    number, title, openOn,
+    _id, _createdAt, number, title, openOn,
     "pages": pages[] { asset, altText, spread, panels[] { x, y, width, height }, panelsBy, "dimensions": asset->metadata.dimensions }
   }
 }`;
@@ -82,6 +82,8 @@ export function fromSanity(raw: SanitySeries): ComicSeries {
     pageSize: readPageSize(raw.pageSize),
     largestPageWidth: readLargestPageWidth(raw.largestPageWidth),
     chapters: (raw.chapters ?? []).map((c) => ({
+      id: c._id,
+      added: c._createdAt,
       number: c.number ?? 0,
       title: c.title || undefined,
       // Two-page spreads (docs/specs/comic-reader-spread-and-flip.md AC-1): the right unless Star chose the left.

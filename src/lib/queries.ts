@@ -102,6 +102,25 @@ export async function getNewsFeed(): Promise<NewsPost[]> {
   return list(NEWS_QUERY);
 }
 
+// ── RSS feed ───────────────────────────────────────────────────────────────
+
+/** A piece of art as the feed needs it (docs/specs/rss-feed.md AC-2 to AC-4). */
+export interface FeedArtItem {
+  _id: string;
+  _createdAt: string;
+  title: string;
+  image?: { asset?: { _ref: string } };
+  description?: string;
+  altText?: string;
+  date?: string;
+}
+
+export const FEED_ART_QUERY = `*[_type == "galleryItem"] { _id, _createdAt, title, image { asset }, description, altText, date }`;
+
+export async function getFeedArt(): Promise<FeedArtItem[]> {
+  return list(FEED_ART_QUERY);
+}
+
 // ── Shop ───────────────────────────────────────────────────────────────────
 
 export interface Product {
