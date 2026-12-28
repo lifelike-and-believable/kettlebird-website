@@ -20,7 +20,7 @@ because it needs a signed-in editor and real files, which CI doesn't have (the W
 unit-tested with the sample documents). Before you start: this change is deployed; download the sample
 documents word-chapter.docx, gdocs-chapter.docx and edited.docx from the repository's tests/fixtures/word/,
 and have one of Star's own chapters as a .docx, with a picture, and a PDF of anything. Use the live address,
-https://newsite.kettlebird.com until the move to kettlebird.com. Every story you make here is deleted at the
+https://kettlebird.com. Every story you make here is deleted at the
 end. (docs/specs/story-import-word.md AC-28.) -->
 
 You'll upload a one-shot, check what came in and its pictures, add alt text, upload a new version and undo it, try a wrong file, publish, split the story into chapters by uploading each chapter, see the link warning, and delete the test stories.

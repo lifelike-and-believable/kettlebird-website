@@ -64,7 +64,7 @@ Saved changes you haven't published are drafts. The item shows the editor's "not
 
 ## In search results and link previews
 
-Until the site moves to kettlebird.com, search engines are asked not to list it. Once it has moved, they can.
+Search engines can list your site. A new page can take days or weeks to appear in their results.
 
 - A comic or a story shows its title, its short description and its cover, both in search results and when someone shares its link on a social site or in a message. Without a cover, it shows the site's own picture: the Kettlebird logo with "Kettlebird Creations".
 - The main pages (home, Portfolio, Comics, Writing, Shop, Commissions, About and News) have titles and descriptions that are part of the site, not the editor. To change one, ask the lead.

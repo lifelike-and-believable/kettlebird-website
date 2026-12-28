@@ -8,7 +8,7 @@ version is in the repository's history. -->
 ## Summary
 
 **Project:** Kettlebird Creations, the website of Star Goldberg (writer and illustrator)
-**Address:** https://newsite.kettlebird.com (set in `astro.config.mjs`, or with `SITE_URL`)
+**Address:** https://kettlebird.com (set with `SITE_URL` for Production in Vercel; without it, as in previews and tests, builds use `newsite.kettlebird.com` and ask search engines not to list them). `www` and the old address, `newsite.kettlebird.com`, forward to it.
 **Who decides:** Star, on the work and the content; the project lead, on what's built and when, by merging each step
 
 ### Goal
@@ -34,12 +34,12 @@ The project follows rules-for-robots (`.rfr/`, `docs/product/process.yml`):
 
 The look of the site is recorded in `docs/STYLE_GUIDE.md` and in the Kettlebird design system (on claude.ai), which tracks every change to the look and the pull request that built it.
 
-## Where things stand (2026-11-09)
+## Where things stand (2026-12-28)
 
 | Area | On the site | Where it's described |
 |---|---|---|
 | Home page | Tiles for each section over Star's photos and colours, the logo tile in the logo's own orange; the site's icon in browser tabs and on phones' home screens | design-home-tiles-and-icon |
-| Site-wide | Torn-paper header (shorter on phones, with a menu), one arrow style everywhere, keyboard focus and reduced motion respected, link previews on every page, a sitemap, and structured data for search engines, listed once the site is at kettlebird.com | design-phone-header, design-arrows, design-comic-share-and-announce, design-site-search |
+| Site-wide | Torn-paper header (shorter on phones, with a menu), one arrow style everywhere, keyboard focus and reduced motion respected, link previews on every page, a sitemap, and structured data for search engines, which can list the site since the move to kettlebird.com | design-phone-header, design-arrows, design-comic-share-and-announce, design-site-search |
 | Portfolio | Kraft folders with tabs, pieces whole, in rows at most 240 pixels tall; subfolders Star makes in the editor, each with its own address and its own order, newest or oldest first; any piece full screen, with zoom and moving between pieces | epic-portfolio-full-screen, epic-portfolio-folders, design-portfolio-size, design-portfolio-order |
 | Comics | Series and chapter pages; a reader with First, Previous, Next and Newest, all pages of a chapter on one sheet, sharing, screen reader announcements; two pages side by side and a page-flip on wide screens, per comic; panel by panel, with panels found when Star uploads and corrected by Star in the editor; on a computer, pages that fit the screen, the width or the height, set per comic by Star and choosable by fans | epic-comic-reader, epic-comic-reader-flip-and-panels, design-comic-page-width |
 | Writing | Stories read on the site, as one-shots or in chapters, with scene breaks and Star's pictures, on a white sheet that comes out of a typewriter as fans scroll; Star uploads each chapter as a Word document; stories with mature or explicit content ask before showing the text; news | epic-story-reader, design-story-import, design-story-mature-content, design-story-text-frame, design-story-typewriter |
@@ -48,7 +48,11 @@ The look of the site is recorded in `docs/STYLE_GUIDE.md` and in the Kettlebird 
 | About and contact | Star's about page, quick facts and social links | design-site-settings |
 | Star runs the site | Sign-in at `/studio`; an editor organised as Comics, Art, Writing, Shop, Commissions and Site settings; preview before publishing; knowing when a change is live; help links to Star's guides on every item | epic-content-editing |
 
-The newest changes (2026-12-26):
+The newest changes (2026-12-28):
+- **The site is at https://kettlebird.com** (design-site-search, The move to kettlebird.com). `www` and `newsite.kettlebird.com` forward to the same page there, search engines may list it, and email at the domain is unchanged.
+- **Old Tumblr links still work:** `kettlebird.com` used to forward to Star's Tumblr, so an address starting `/post/` goes to the same post there (docs/specs/site-search.md AC-14).
+
+Earlier (2026-12-26):
 - **A commission request form** (design-commission-request-form, docs/specs/commission-request-form.md): a first version on the live site for Star to react to. It asks for a name, email, what they'd like, the idea and up to 4 pictures, and emails them to commissions@kettlebird.com, a mailbox at DreamHost. It shows while commissions are open, and the site keeps no copy. Each request can also post a short alert in a Discord channel, with none of the client's details; it's off until the channel's webhook is set in Vercel.
 
 Earlier (2026-11-09):
@@ -82,27 +86,22 @@ Earlier (2026-11-08):
 
 ### The move to kettlebird.com (launch)
 
-Search engines list the site only once its address is `https://kettlebird.com`. The steps, their order and the way back are in design-site-search, The move to kettlebird.com; nothing in the site's code has to change. In short, on the lead's go-ahead:
+Done on 2026-12-28, on the lead's go-ahead. The steps and the way back are in design-site-search, The move to kettlebird.com. What's left needs a person:
 
-1. Ahead of the day: allow `https://kettlebird.com` in Sanity's CORS origins, with credentials (today only `newsite.kettlebird.com`, `kettlebird-website.vercel.app` and a local address are allowed); add `kettlebird.com`, and `www.kettlebird.com` forwarding to it, to the Vercel project.
-2. At DreamHost, change the `kettlebird.com` website from its forward to Tumblr to **DNS Only**, then add the records below. Leave the nameservers and every mail record alone: commissions@kettlebird.com depends on them.
-3. Once `https://kettlebird.com` opens the site: set `SITE_URL` to `https://kettlebird.com` for Production in Vercel, and redeploy.
-4. Make `newsite.kettlebird.com` forward to `kettlebird.com`, temporarily (307) until the checks pass, then permanently (308).
-5. Run the design's checks, the editor's sign-in and the commission email included.
-6. Add the site to Google Search Console and Bing Webmaster Tools.
+- sign in at `https://kettlebird.com/studio` and open a preview;
+- send a commission request from `https://kettlebird.com/commissions`, and an email to commissions@kettlebird.com from outside, and see both arrive;
+- add the site to Google Search Console and Bing Webmaster Tools, with `https://kettlebird.com/sitemap-index.xml`.
 
-| Record | Before (2026-12-28) | After |
+Then the forward from `newsite.kettlebird.com`, temporary (307) for now, becomes permanent (308).
+
+| Record at DreamHost | Before | Now |
 |---|---|---|
-| `kettlebird.com` A | `208.113.158.83` (DreamHost's forward) | `216.150.1.1` and `216.150.16.1` |
+| `kettlebird.com` A | `208.113.158.83` (DreamHost's forward to Tumblr) | `216.150.1.1` and `216.150.16.1` |
 | `www` | A `208.113.158.83` | CNAME `ba1f87d07febd769.vercel-dns-016.com.` |
 | `newsite` CNAME | `ba1f87d07febd769.vercel-dns-016.com.` | Unchanged |
 | MX, SPF, DKIM, `mail`, `webmail`, `autoconfig` and the other mail records | DreamHost's | Unchanged |
 
-The new values are the ones Vercel recommended for this project on 2026-12-28; check them again on the day. DNS Only also removes the `ssh` and `ftp` records, which the site doesn't use.
-
-Rehearsed 2026-12-28: a build of the test content with `SITE_URL=https://kettlebird.com` put every public page in the sitemap with the new address, dropped their noindex, and kept it on help and the **All pages** sheets.
-
-After the move: the `Site is live` check (`scripts/live-check.mjs`), the tutorials and Star's guides stop naming `newsite.kettlebird.com`.
+The nameservers stay at DreamHost, whose website for the domain is now **DNS Only**. That also removed the `ssh` and `ftp` records, which the site doesn't use.
 
 ### Waiting on Star
 
@@ -158,3 +157,4 @@ After the move: the `Site is live` check (`scripts/live-check.mjs`), the tutoria
 | 2026-12-26 | The Discord alert for commission requests. |
 | 2026-12-27 | The commission request form no longer asks for a deadline. |
 | 2026-12-28 | The move to kettlebird.com: the steps corrected and put in order, with the DNS records and the way back. |
+| 2026-12-28 | The site moved to kettlebird.com. |
