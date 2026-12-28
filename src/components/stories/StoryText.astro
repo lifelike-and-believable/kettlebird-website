@@ -159,7 +159,9 @@ const { text, label } = Astro.props as { text: TextBlock[]; label: string };
     view.append(big, close);
     view.addEventListener('close', () => {
       view.remove();
-      opener.focus();
+      // The browser has already put focus back in most cases, and this event comes a moment after the view hides,
+      // so someone who has moved on by now stays where they are.
+      if (!document.activeElement || document.activeElement === document.body) opener.focus();
     });
     document.body.append(view);
     view.showModal();
