@@ -12,6 +12,7 @@ derived-from:
   - design-know-when-live#flow: 97e0aab80d39
   - design-commission-request-form: 0e24c62b5dba
   - story-content-editing-site-settings: bf5491c1a296
+  - design-commissions-picture#in-the-editor: 348e6f3ca024
 ---
 
 # Commissions, your about page, the home page and your links
@@ -23,7 +24,7 @@ here. -->
 
 Everything here is in **Site settings**, the last section of the editor's menu. It has four items:
 
-- **Commissions**: whether commissions are open or closed.
+- **Commissions**: whether commissions are open or closed, and the picture at the top of that page.
 - **About page**: your portrait, bio, artist statement and quick facts.
 - **Home page**: the short artist text on the home page.
 - **Contact and social links**: the email address people write to, and your social links.
@@ -62,6 +63,19 @@ Your commission types themselves (names, prices, examples) are in the **Commissi
 Don't mention whether commissions are open in your home page text or your bio: the Commissions page says that, and changes when you do.
 
 Search results and shared links to the Commissions page also say whether commissions are open, after the next time those sites check the page.
+
+## The picture on your Commissions page
+
+The top of your Commissions page has a picture with your prices in it. It starts as the diner. To put up another:
+
+1. **Site settings**, then **Commissions**.
+2. In **Picture at the top**, upload your picture, or drag it onto the field.
+3. In **The picture in words**, write out everything the picture says, prices included. People who can't see the picture get your prices from this, so you can't publish without it.
+4. **Publish**.
+
+When your prices change, change both: the new picture, and its words. The old words stay until you change them.
+
+The whole picture is shown, never cropped. While commissions are closed, it moves under the banner. If you remove your picture, the diner comes back, with the prices drawn on it.
 
 ## Commission requests
 
