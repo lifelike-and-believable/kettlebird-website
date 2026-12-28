@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const sharp = require('sharp');
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const names = { m1: '1-page-tall-laptop', m2: '2-page-wide-laptop', m3: '3-page-phone', m4: '4-page-plain-phone', m5: '5-window-laptop', m6: '6-shared-and-found', m7: '7-other-look-plain-paper', m8: '8-editor-web-address', m9: '9-page-large-text', m10: '10-share-states', m11: '11-window-phone', m12: '12-missing-phone' };
+const names = { m1: '1-page-tall-laptop', m2: '2-page-wide-laptop', m3: '3-page-phone', m4: '4-page-plain-phone', m5: '5-preview-page', m6: '6-shared-and-found', m7: '7-other-look-plain-paper', m8: '8-editor-web-address', m9: '9-page-large-text', m10: '10-share-states', m11: '11-missing-phone' };
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 2000, height: 1200 }, deviceScaleFactor: Number(process.env.SCALE ?? 1) });
 await page.goto('file://' + path.join(dir, 'mockups.html'), { waitUntil: 'networkidle' });
