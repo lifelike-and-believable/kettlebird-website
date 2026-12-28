@@ -10,7 +10,7 @@ derived-from:
   - design-comic-sheet-and-controls#flow: 54dc5fcac36b
   - design-comic-publish-pages#flow: 954976ba8278
   - persona-fan#context-of-use: 38883e5abc09
-  - design-preview#flow: 6016502b9db5
+  - design-preview#flow: 18da4abb5060
   - persona-artist#skills-and-tools: 4e28d5374320
 ---
 

@@ -6,11 +6,11 @@ derived-from:
   - design-site-search#for-the-guide: 427e5de90400
   - design-help-links#the-help-page: 9b6650022c9f
   - design-site-settings#flow: 057431850691
-  - design-site-settings#fields: ef6bb1525451
-  - design-site-settings#what-changes-on-the-site: 8b3aacf39b4d
+  - design-site-settings#fields: d37e13071dbc
+  - design-site-settings#what-changes-on-the-site: b014f1d67500
   - design-site-settings#states-and-errors: 77a40c91e4c3
   - design-know-when-live#flow: 97e0aab80d39
-  - design-commission-request-form: 0e24c62b5dba
+  - design-commission-request-form: f1898e1ef003
   - story-content-editing-site-settings: bf5491c1a296
   - design-commissions-picture#in-the-editor: 348e6f3ca024
 ---
@@ -54,8 +54,8 @@ What visitors see:
 
 | | Open | Closed |
 |---|---|---|
-| The banner at the top of the Commissions page | Green: "Commissions are open. Email me to get started." with **Contact me** | Orange: "Commissions are closed." and your note |
-| The rest of the Commissions page | Your commission types and prices, How it works, Ready to order? with **Email me to get started**, and the form, **Request a commission** | "These are the kinds of commission I take, for when they open again.", then your commission types and prices. How it works, Ready to order?, the email buttons and the form are left out. At the end: "Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page." (left out if you have no social links) |
+| The banner at the top of the Commissions page | Green: "Commissions are open." | Orange: "Commissions are closed." and your note |
+| The rest of the Commissions page | How it works, which says to fill out the form or email you, your commission types and prices, and the form, **Request a commission** | Your commission types and prices. How it works, the form and the email link are left out. At the end: "To hear when they open, follow me on the social links at the bottom of the page." (left out if you have no social links) |
 | Get in touch, on the about page | Reads "For commission inquiries, collaboration ideas, or just to say hi:" | Reads "To ask about collaborations, or just to say hi:" |
 
 Your commission types themselves (names, prices, examples) are in the **Commissions** section of the menu, not here: see [Editing your art, writing, shop and commissions](editing-your-site.md).
@@ -79,7 +79,7 @@ The whole picture is shown, never cropped. While commissions are closed, it move
 
 ## Commission requests
 
-While commissions are open, your Commissions page ends with a form, **Request a commission**. It asks for:
+While commissions are open, your Commissions page has a form, **Request a commission**. It asks for:
 
 | Question | What the client gives |
 |---|---|
@@ -125,7 +125,7 @@ Anything you leave empty is left off the page entirely, with no empty heading or
 
 | Field | What it does |
 |---|---|
-| **Contact email** (required) | Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the Commissions page's buttons. |
+| **Contact email** (required) | Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the email link on the Commissions page. |
 | **Social links** | Shown in this order on the home page, in every page's footer, and on the about page. Each has a **Name**, as it shows on the button ("Instagram"), and a **Link**, the page it opens. |
 
 Each link's row shows its name and its link, like "Instagram · https://www.instagram.com/kettlebirdart". To change a link, choose its row, change its **Name** or **Link**, and choose **Done**. To add one, choose "+ Add a link" under the list. To change the order, drag the dotted grip (⠿) at the left of a link's row. Choose **Remove** to take a link away.

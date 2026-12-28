@@ -2,7 +2,7 @@
 id: design-commission-request-form
 status: approved
 derived-from:
-  - story-site-request-a-commission: 800c8fa9a725
+  - story-site-request-a-commission: d7f07a4acf82
   - persona-commission-client#goals: 94a5f248cb6c
   - persona-commission-client#frustrations: bf4363305ada
   - persona-artist#goals: f3044c738f84
@@ -23,7 +23,7 @@ docs/design/mockups/commission-request-form/. -->
 
 ## The form
 
-It sits on the Commissions page under **Ready to order?**, headed **Request a commission** (mock-up 1), and shows only while commissions are open. The email buttons stay. Step 1 of How it works, and Ready to order?, now name the form as well as email.
+It sits on the Commissions page after How it works (and the commission types, once there are some), headed **Request a commission** (mock-up 1), and shows only while commissions are open. The page's words are under The page's words, below.
 
 | Question | Kind | Needed |
 |---|---|---|
@@ -42,6 +42,22 @@ Then "Your request comes to me by email. The site doesn't keep a copy." and **Se
 - **Not sent** (mock-up 6): "Your request couldn't be sent. Nothing you wrote is lost: try again, or email me at …", with Star's contact email. The form stays filled in.
 - **In the editor's preview,** the form can be tried, and Send says "This is a preview, so nothing was sent."
 - **Without JavaScript,** a line says to email instead.
+
+## The page's words
+
+The lead asked (2026-12-28) for the page's text to be cleaned up: "It should basically be: fill out form or, alternately, email." It asked for a request in four places, and they disagreed: the banner said to email, step 1 and **Ready to order?** said the form or email, and then came the form. Now it's said once.
+
+- **The banner** says only "Commissions are open." Its **Contact me** button goes.
+- **How it works** stays as four numbered boxes, which the lead likes (2026-12-28), so a client can see what to expect:
+  1. **Get in touch:** "Fill out the form below or, if you'd rather, email me. Tell me your idea and what you'd like, and add any reference pictures." This is the only place that says how to ask, and **email me** is the only email link.
+  2. **Approval & payment:** "I'll confirm I'm available and send an invoice. Work starts once the deposit is paid."
+  3. **Sketch & feedback:** "You'll get a sketch to approve before I finish the piece." It doesn't promise linework and colour, because the menu sells sketches and lines on their own.
+  4. **Delivery:** "You'll get high-resolution digital files once the balance is paid."
+- **The form** comes next. Above its questions it only says "Everything is needed unless it says optional."
+- **Gone:** **Ready to order?**, with its email button.
+- **Closed:** the orange banner and Star's note, then, at the end, "To hear when they open, follow me on the social links at the bottom of the page." "These are the kinds of commission I take…" and a second "Commissions are closed for now." go.
+
+Mock-ups 1 to 6 are from before this, and mock-ups 7 and 8 show it.
 
 ## The look
 
@@ -77,6 +93,8 @@ Star asked (through the lead, 2026-12-26) to be told on Discord when a request c
 | 4 | Filled in, on a phone | `mockups/commission-request-form/4-filled-phone.png` |
 | 5 | Sent, on a phone | `mockups/commission-request-form/5-sent-phone.png` |
 | 6 | Not sent, on a laptop | `mockups/commission-request-form/6-not-sent-laptop.png` |
+| 7 | The page's words, on a laptop | `mockups/commission-request-form/7-words-laptop.png` |
+| 8 | The page's words, on a phone | `mockups/commission-request-form/8-words-phone.png` |
 
 ## For the guide
 

@@ -74,7 +74,7 @@ Low-fidelity. Mock-ups 1 to 4 are the editor (Sanity Studio). Mock-ups 5 to 8 ar
 
 | Field | Help text | Required |
 |---|---|---|
-| Contact email | Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the Commissions page's buttons. | Yes |
+| Contact email | Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the email link on the Commissions page. | Yes |
 | Social links | Shown in this order on the home page, in every page's footer, and on the about page. Choose a link to change it; drag to reorder; Remove to take one away. Each has a **Name**, as it shows on the button ("Instagram"), and a **Link**, the page it opens. | |
 
 All text is plain text: no bold or italics. Blank lines make new paragraphs. Text made only of spaces counts as empty.
@@ -84,8 +84,8 @@ All text is plain text: no bold or italics. Blank lines make new paragraphs. Tex
 ## What changes on the site
 
 - **Commissions page** (mock-up 5):
-  - **Open:** the banner, in green, reads "Commissions are open. Email me to get started." with **Contact me**. The rest is as now: the commission types, How it works, and Ready to order? with **Email me to get started**. (Today's "Commissions are currently open! — Reach out via email…" is reworded to the story's wording.)
-  - **Closed:** the banner, in orange, reads "Commissions are closed." and the note. Under it: "These are the kinds of commission I take, for when they open again.", then the commission types and prices. How it works, Ready to order? and every commission email button are left out. At the end: "Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page." (left out if there are no social links).
+  - **Open:** the banner, in green, reads "Commissions are open.". **Since 2026-12-28 (the lead's change)** the banner says only that; How it works says to fill out the form or email, and the commission types and the form follow (design-commission-request-form, The page's words). (Today's "Commissions are currently open! — Reach out via email…" is reworded to the story's wording.)
+  - **Closed:** the banner, in orange, reads "Commissions are closed." and the note. Under it: the commission types and prices. How it works, the form and the email link are left out. At the end: "To hear when they open, follow me on the social links at the bottom of the page." (left out if there are no social links).
 - **About page** (mock-up 6):
   - The portrait, **Hello!**, **The Work** and **At a glance** appear when filled in.
   - Anything empty is left out entirely, with no empty heading or frame.

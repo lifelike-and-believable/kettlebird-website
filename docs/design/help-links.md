@@ -5,7 +5,7 @@ derived-from:
   - story-content-editing-help-links: 34bd0da8a86a
   - design-sign-in: c37d6b732895
   - design-organised-editor: b6c698ee62eb
-  - design-preview: 7c72963f73e7
+  - design-preview: e52dc9d19202
   - design-know-when-live: b7f62b452b90
   - persona-artist#skills-and-tools: 4e28d5374320
 ---

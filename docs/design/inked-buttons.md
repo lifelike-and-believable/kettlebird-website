@@ -61,7 +61,7 @@ One style for every one of them (mock-up 2):
 | The Portfolio's rows | The two arrows |
 | The comic reader | **First**, **Previous**, **Next**, **Newest** or **Last**, the edge arrows, **All pages**, **Panel by panel**, **Page size**, **Share this page** |
 | Stories | **Previous chapter**, **Chapters**, **Next chapter** |
-| Commissions | **Add pictures**, **Remove**; filled in: **Contact me** |
+| Commissions | **Add pictures**, **Remove** (**Contact me** was filled in until 2026-12-28, when it went) |
 | Writing and the shop | Filled in: **Read**, **Read it**, **Buy on Ko-fi** |
 
 Not changed: the highlighter buttons and the menu, which are strokes of a highlighter. Every other line is below.

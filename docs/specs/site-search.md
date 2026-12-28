@@ -13,8 +13,8 @@ derived-from:
   - design-site-search#states-and-errors: 6727f40383a9
   - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
   - docs-editing-your-site#art: 4c9f749fc2af
-  - docs-site-settings#open-or-close-commissions: 319c23353ba8
-  - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
+  - docs-site-settings#open-or-close-commissions: b4f2fb316546
+  - docs-site-settings#your-contact-email-and-social-links: a536442fd17e
   - docs-publishing-stories#mature-content-and-content-notes: 57e020ecac9a
   - story-site-search-and-link-previews: dc03a8ed0de2
 tests-commit: 43f2b3b1730e8b39c4af62f4102a83b304adfdc3

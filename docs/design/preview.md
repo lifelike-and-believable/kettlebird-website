@@ -6,7 +6,7 @@ derived-from:
   - discovery-cms#decision: 889c200357ba
   - design-organised-editor: b6c698ee62eb
   - design-comic-publish-pages: 95c6beb99b35
-  - design-site-settings: 7dcee340872e
+  - design-site-settings: 77865b9f1b97
   - design-know-when-live: b7f62b452b90
   - design-sign-in: c37d6b732895
   - persona-fan#goals: 2b047e4cae5d
@@ -40,7 +40,7 @@ this design places it. -->
    - which page it is, and when the preview last caught up ("Updated just now");
    - **Computer** and **Phone**, and for an art piece, **Show its page** (**Show it opened** until 2026-12-28, design-portfolio-piece-pages);
    - a fixed line that doesn't scroll away: "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published."
-3. The parts Star has changed are outlined in dashes: a whole part, such as the picture, the title, the bio or the banner, even if only a word in it changed (lead, 2026-11-03). Anything Star changed that the page can't show, or removed, is listed in a yellow line under it. Examples: "Not visible on the page: alt text"; "Removed: Instagram link"; "Removed from the page: How it works".
+3. The parts Star has changed are outlined in dashes: a whole part, such as the picture, the title, the bio or the banner, even if only a word in it changed (lead, 2026-11-03). Anything Star changed that the page can't show, or removed, is listed in a yellow line under it. Examples: "Not visible on the page: alt text"; "Removed: Instagram link"; "Removed from the page: How it works, the request form and the email link".
 4. As Star types, changes a picture, or moves a crop, the preview catches up. Usually that takes a second or two after Star pauses, and "Updated just now" refreshes when it does.
 5. **Computer** shows the page at a laptop's width (1280 pixels), scaled to fit the space, so the layout is the computer one even in a narrow window. **Phone** shows it at a phone's width (375 pixels), full size. Star's choice is remembered.
 6. Links in the preview don't go anywhere. Pointing at one says "Links don't work in the preview". To preview another page of a chapter, Star opens it in the chapter.

@@ -2,17 +2,26 @@
 id: spec-commission-request-form
 status: implemented
 derived-from:
-  - design-commission-request-form#the-form: 2a17f671ca31
+  - design-commission-request-form#the-form: 4bd824ade481
   - design-commission-request-form#where-requests-go: c4596ea137ed
   - design-commission-request-form#accessibility: 987482ea09e1
-  - docs-site-settings#open-or-close-commissions: 319c23353ba8
-  - docs-site-settings#commission-requests: 1008b0d4c5be
-  - story-site-request-a-commission: 800c8fa9a725
+  - docs-site-settings#open-or-close-commissions: b4f2fb316546
+  - docs-site-settings#commission-requests: 6e4e1119bb23
+  - story-site-request-a-commission: d7f07a4acf82
 tests-commit: ac330ab4a75eeb101b4924ea9b5b68ed8237b665
 unlocks:
   - tests/unit/commission-request.test.ts: the lead removed the Deadline question (2026-12-27), so its checks, its line in the email and the month in words go (AC-3, AC-4).
   - tests/unit/commission-alert.test.ts: the Discord alert no longer gives a deadline (AC-12).
   - tests/e2e/commission-form.spec.ts: the check that the date box has iOS's button look off goes with the date box; every box is still checked to stay inside the form (AC-10).
+  - tests/unit/site-settings.test.ts: the banner, the closing sentence and the Contact email's help text have new words (AC-15, AC-16)
+  - tests/unit/site-settings-pages.test.ts: the page has one email link, no Contact me or Ready to order?, and says it's closed once (AC-15, AC-16)
+  - tests/e2e/site-settings.spec.ts: the banner has new words, and the one email link is in How it works (AC-15)
+  - tests/unit/arrows.test.ts: "Email me to get started" is gone, so the drawn arrow is checked on Send request, and that button's own file is the one that must share the drawing (AC-15)
+  - tests/unit/preview.test.ts: the preview's yellow line names what now goes from the page (AC-16)
+  - tests/e2e/preview.spec.ts: the preview's yellow line names what now goes from the page (AC-16)
+  - tests/unit/inked-buttons.test.ts: Contact me is gone, so its page has no filled button to check (AC-15)
+  - tests/e2e/inked-buttons.spec.ts: Contact me is gone; the filled style is still checked on Writing (AC-15)
+  - tests/e2e/inked-lines.spec.ts: the Ready to order? box is gone; the page's other boxes are still checked (AC-15)
 ---
 
 # Commission request form
@@ -33,7 +42,7 @@ The only way to ask for a commission is an email the client has to write from sc
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | While commissions are open, the Commissions page has the form **Request a commission** after Ready to order?, and the email buttons stay. While they're closed there is no form. | test: unit "on the page"; e2e | docs-site-settings#open-or-close-commissions |
+| AC-1 | While commissions are open, the Commissions page has the form **Request a commission** after How it works and any commission types (amended 2026-12-28). While they're closed there is no form. | test: unit "on the page"; e2e | docs-site-settings#open-or-close-commissions |
 | AC-2 | **What would you like?** lists each published commission type in Star's order, with its price range when it has one, then "Something else, or not sure yet". With no types, it is a text box. | test: unit "on the page" | docs-site-settings#commission-requests |
 | AC-3 | Name, email, what they'd like and the idea are needed; the name is at most 100 characters and the idea 5,000. Each problem shows under its question and is that question's accessible description; focus goes to the first; nothing is posted. The server makes the same checks. | test: unit "what is checked"; e2e "says what is missing" | docs-site-settings#commission-requests |
 | AC-4 | The email's subject is "Commission request from (name): (what they'd like)". Its text gives the name, address, what they'd like, the number of pictures and the idea. Its reply address is the client's. Line breaks in one-line answers become spaces. | test: unit "the email" | docs-site-settings#commission-requests |
@@ -47,11 +56,13 @@ The only way to ask for a commission is an email the client has to write from sc
 | AC-12 | After a request is emailed, and only then, one message is posted to the Discord webhook, if one is set: "**New commission request!** Reference pictures: (the number, or none). It's in your commissions email." It holds no name, address, choice or idea, and can't mention anyone. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
 | AC-13 | When Discord refuses, can't be reached or takes over 3 seconds, the client is still told that the request was sent. The log says why, and holds neither the webhook's address nor anything the client wrote. | test: unit "the Discord alert" | docs-site-settings#commission-requests |
 | AC-14 | A request sent on the deployed site shows in Star's channel. | manual: send one after the webhook is set | docs-site-settings#commission-requests |
+| AC-15 | While open, the page says how to ask once: the banner reads "Commissions are open."; **How it works** has four numbered steps, for getting in touch, the invoice and deposit, the sketch, and delivery; its first says to fill out the form or email, with the page's only email link. The form follows. There's no **Contact me** or Ready to order?. | test: unit "the page's words"; e2e "commissions open by default" | story-site-request-a-commission |
+| AC-16 | While closed, the page has the banner with Star's note, the types, and the line about the social links, and says that commissions are closed once. The preview's yellow line names what goes: "Removed from the page: How it works, the request form and the email link". | test: unit "the page's words", "closing commissions"; e2e "closing commissions" | docs-site-settings#open-or-close-commissions |
 
 ## Scope
 
 - In:
-  - `src/components/settings/CommissionForm.astro`, and its place and two sentences in `CommissionsContent.astro`;
+  - `src/components/settings/CommissionForm.astro`, and its place and the words around it in `CommissionsContent.astro`;
   - `src/lib/commissions/`: `request.ts` (the checks and the email, shared by page and server), `pictures.ts` (making pictures small), `receive.ts` (what the server does), `alert.ts` (the Discord message);
   - `src/pages/api/commission-request.ts`, made on request like the preview route; `nodemailer`;
   - `astro.config.mjs` and `.env.example`: the settings below;

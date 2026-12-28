@@ -160,7 +160,7 @@ From design-inked-buttons (`docs/design/inked-buttons.md`, with mock-ups in `doc
 - **Inside it:** cream, for now, thin enough for the paper's grain to show: `--button-colour`, `rgba(245,241,232,.85)`. Make it `transparent` for the line alone.
 - **Hover**, only under `@media (hover: hover)`: highlighter yellow, `--button-colour-hover`, `rgba(255,210,87,.8)`. The same after "Link copied".
 - **Pressed, or on:** inked in, `--color-ink` with beige words.
-- **A main button** (`.ink-btn--filled`: Read, Contact me, Buy on Ko-fi): a box filled in with ink, beige words; the inked line and yellow on hover.
+- **A main button** (`.ink-btn--filled`: Read, Buy on Ko-fi): a box filled in with ink, beige words; the inked line and yellow on hover.
 - **Over a picture** (`.arrow-btn--paper`): solid, `--button-paper` and `--button-paper-hover`, as there's no page to draw on.
 - **Always:** at least 44px tall, square, no shadow; no state moves or resizes it; the site's focus ring.
 - **Not these:** the highlighter buttons and the menu, which are strokes of a highlighter, not ink.
