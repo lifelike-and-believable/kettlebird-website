@@ -1,25 +1,38 @@
 ---
-// The picture at the top of the Commissions page: Star's diner, with the prices drawn on its menu board
-// (the lead, 2026-12-28: as it is for now, since Star may draw a new one). A new picture replaces the three files
-// in src/images, and needs its prices written in the alt text, for people who can't see it.
+// The picture at the top of the Commissions page: Star's own from Site settings, or the diner, with the prices drawn on
+// its menu board (docs/specs/commissions-picture.md).
 import large from '../../images/commissions-diner.webp';
 import medium from '../../images/commissions-diner-1120.webp';
 import small from '../../images/commissions-diner-760.webp';
+import type { Settings } from '../../lib/site-settings';
+
+const { picture } = Astro.props as { picture: Settings['commissionsPicture'] };
 
 const ALT = 'A diner drawn by Star: a green, tusked waitress takes a grinning red devil\'s order. The menu board behind them reads: '
   + 'Kettle Bird Commissions. Sketch: half $30, full $40. Lines: half $55, full $75. Color: half $80, full $100. '
   + 'Render: half $95, full $115. Add-ons. Extra character: 100% of the base price. Props or simple background: plus $25. '
   + 'Complex or full background: 100% of the base price. Want something not on the menu? Send me a DM with your idea and '
   + 'I\'ll send you a quote!';
+const shown = picture ?? {
+  src: large.src,
+  srcset: [small, medium, large].map((size) => `${size.src} ${size.width}w`).join(', '),
+  width: large.width,
+  height: large.height,
+  alt: ALT,
+};
+// As wide as the page, or as tall as the diner is at 760 px, whichever comes first.
+const most = Math.round(Math.min(1100, (1055 * shown.width) / shown.height));
 ---
 <img
   class="diner"
-  src={large.src}
-  srcset={`${small.src} ${small.width}w, ${medium.src} ${medium.width}w, ${large.src} ${large.width}w`}
-  sizes="(min-width: 792px) 760px, calc(100vw - 2rem)"
-  width={large.width}
-  height={large.height}
-  alt={ALT}
+  data-part="commission-picture"
+  style={`--most: ${most}px`}
+  src={shown.src}
+  srcset={shown.srcset}
+  sizes={`(min-width: ${most + 32}px) ${most}px, calc(100vw - 2rem)`}
+  width={shown.width}
+  height={shown.height}
+  alt={shown.alt}
   fetchpriority="high"
 />
 
@@ -27,7 +40,7 @@ const ALT = 'A diner drawn by Star: a green, tusked waitress takes a grinning re
   .diner {
     display: block;
     width: 100%;
-    max-width: 760px;
+    max-width: var(--most);
     height: auto;
     margin: 0 auto;
     box-shadow: 0 3px 9px rgba(0, 0, 0, 0.3);

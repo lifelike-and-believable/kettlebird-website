@@ -19,6 +19,8 @@ export const SETTINGS_FIELDS: Record<string, Record<string, FieldText>> = {
   commissionSettings: {
     status: { label: 'Commissions are…', description: 'Open or Closed. Changes the banner at the top of your Commissions page, and whether it shows how to order.' },
     note: { label: 'Note when closed', description: 'Shown after "Commissions are closed." exactly as you write it, like "Back in March." Leave empty for no note. Up to 120 characters.' },
+    topPicture: { label: 'Picture at the top', description: 'Shown at the top of your Commissions page. Leave it empty to show the diner.' },
+    topPictureWords: { label: 'The picture in words', description: "For people who can't see the picture. Write out everything it says, prices included. If you change the picture, change this too: the old words stay until you do." },
   },
   aboutPage: {
     portrait: { label: 'Portrait', description: "A picture of you, or a self-portrait. Shown at the top of the about page, and beside the home page's artist text. To choose what stays in view when it's cropped, choose the picture's Edit button." },
@@ -48,6 +50,7 @@ export const MESSAGES = {
   emailEmpty: 'Add the email address people should write to.',
   factPair: 'Fill in both the label and the value, or remove this fact.',
   noteLong: 'Keep the note under 120 characters, so it fits the banner on a phone.',
+  topPictureNoWords: "Write the picture out in words, prices included, for people who can't see it.",
   altMissing: 'Add alt text so people using screen readers know what the portrait shows.',
 };
 
@@ -60,6 +63,7 @@ const SHORT: Record<string, string> = {
   [MESSAGES.emailEmpty]: 'add the email address people should write to',
   [MESSAGES.factPair]: 'fill in both the label and the value',
   [MESSAGES.noteLong]: 'keep it under 120 characters',
+  [MESSAGES.topPictureNoWords]: 'write it out in words',
 };
 
 export const ADD_LABELS = { facts: '+ Add a fact', links: '+ Add a link' };
@@ -99,6 +103,12 @@ export function emailMessage(email: unknown): string | true {
 
 export function noteMessage(note: unknown): string | true {
   return typeof note === 'string' && note.trim().length > NOTE_LIMIT ? MESSAGES.noteLong : true;
+}
+
+/** The Commissions picture has the prices in it, so it isn't published without them in words (commissions-picture AC-2). */
+export function topPictureMessage(picture: unknown): string | true {
+  const { asset, alt } = (picture ?? {}) as { asset?: unknown; alt?: unknown };
+  return !asset || filled(alt) ? true : MESSAGES.topPictureNoWords;
 }
 
 type Marker = { path: unknown[]; message: string; level: string };

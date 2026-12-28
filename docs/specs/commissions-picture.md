@@ -8,7 +8,7 @@ derived-from:
   - design-commissions-picture#accessibility: d007a253dc7c
   - story-content-editing-commissions-picture: 428e3898c9d3
   - docs-site-settings#the-picture-on-your-commissions-page: 921604edce24
-tests-commit:
+tests-commit: 42f9e2faae8dd0d6b400965f4cf34cc041ee989e
 ---
 
 # The picture on the Commissions page

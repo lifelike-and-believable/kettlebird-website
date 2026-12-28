@@ -1,6 +1,7 @@
-// Site settings, Commissions: open or closed, and a note (content-editing-site-settings AC-2, AC-3, AC-6).
+// Site settings, Commissions: open or closed, a note (content-editing-site-settings AC-2, AC-3, AC-6), and the
+// picture at the top of the page (docs/specs/commissions-picture.md).
 import { defineField, defineType } from 'sanity';
-import { noteMessage, STARTING_VALUES } from '../../lib/site-settings';
+import { noteMessage, STARTING_VALUES, topPictureMessage } from '../../lib/site-settings';
 import { settingsText, withKeys } from './settingsField';
 
 export default defineType({
@@ -21,6 +22,13 @@ export default defineType({
       type: 'string',
       ...settingsText('commissionSettings', 'note'),
       validation: (Rule) => Rule.custom(noteMessage),
+    }),
+    defineField({
+      name: 'topPicture',
+      type: 'image',
+      ...settingsText('commissionSettings', 'topPicture'),
+      validation: (Rule) => Rule.custom(topPictureMessage),
+      fields: [defineField({ name: 'alt', type: 'text', rows: 6, ...settingsText('commissionSettings', 'topPictureWords') })],
     }),
   ],
   preview: { prepare: () => ({ title: 'Commissions' }) },

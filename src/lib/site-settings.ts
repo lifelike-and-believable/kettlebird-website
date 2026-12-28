@@ -5,9 +5,11 @@
 
 export interface Link { name: string; url: string }
 export interface Fact { label: string; value: string }
-export interface Picture { src: string; width: number; height: number }
+export interface Picture { src: string; width: number; height: number; srcset?: string }
 export interface Settings {
   commissions: { open: boolean; note: string };
+  /** Star's own picture for the top of the Commissions page, or null for the diner (docs/specs/commissions-picture.md). */
+  commissionsPicture: (Picture & { alt: string }) | null;
   about: { portrait: Picture | null; portraitAlt: string; bio: string[]; statement: string[]; facts: Fact[] };
   home: { text: string[] };
   contact: { email: string; links: Link[] };
@@ -50,14 +52,20 @@ export function paragraphs(value: unknown): string[] {
   return text(value).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 }
 
-export function readSettings(raw: RawSettings, picture: (image: unknown) => Picture | null = () => null): Settings {
+/** The widths the Commissions page's picture is offered in: a phone's, and a laptop's at once and twice the detail. */
+export const TOP_PICTURE_WIDTHS = [760, 1120, 1520, 2200];
+
+export function readSettings(raw: RawSettings, picture: (image: unknown, widths?: number[]) => Picture | null = () => null): Settings {
   const item = (type: string) => raw[type] ?? STARTING[type] ?? {};
   const commissions = item('commissionSettings');
   const about = item('aboutPage');
   const contact = item('contactSettings');
   const portrait = about.portrait as { asset?: unknown; alt?: unknown } | undefined;
+  const top = commissions.topPicture as { asset?: unknown; alt?: unknown } | undefined;
+  const topPicture = top?.asset ? picture(top, TOP_PICTURE_WIDTHS) : null;
   return {
     commissions: { open: commissions.status !== 'closed', note: text(commissions.note) },
+    commissionsPicture: topPicture && { ...topPicture, alt: text(top?.alt) },
     about: {
       portrait: portrait?.asset ? picture(portrait) : null,
       portraitAlt: text(portrait?.alt),

@@ -30,7 +30,7 @@ const email = settings.contact.email;
     </header>
 
     <!-- Star's picture, at the top; while closed it's under the banner, so its prices don't come before the news -->
-    {view.open && <DinerPicture />}
+    {view.open && <DinerPicture picture={settings.commissionsPicture} />}
 
     <!-- Open or closed, from Site settings (content-editing-site-settings AC-7) -->
     <div class={`status-banner status-banner--${view.open ? 'open' : 'closed'}`} data-part="commission-banner">
@@ -45,7 +45,7 @@ const email = settings.contact.email;
       )}
     </div>
 
-    {!view.open && <DinerPicture />}
+    {!view.open && <DinerPicture picture={settings.commissionsPicture} />}
 
     {view.intro && <p class="closed-intro">{view.intro}</p>}
 
