@@ -5,15 +5,13 @@
 import { devices, expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const PORTFOLIO = '/preview/galleryItem/piece-moon?sanity-preview-secret=fixture-preview-key';
 const PICTURE = readFileSync('public/assets/images/bkgd-artwork.jpg');
 test.use({ ...devices['Pixel 7'] });
 
 async function open(page: Page) {
   await page.route('https://cdn.sanity.io/**', (r) => r.fulfill({ status: 200, contentType: 'image/jpeg', body: PICTURE }));
-  await page.goto(PORTFOLIO);
-  await page.getByRole('region', { name: 'Original Work' }).getByRole('button', { name: 'View Night Market' }).tap();
-  await page.getByRole('dialog', { name: 'Night Market' }).getByRole('button', { name: 'Full screen' }).tap();
+  await page.goto('/portfolio/night-market');
+  await page.getByRole('button', { name: 'Full screen' }).tap();
   const view = page.getByRole('dialog', { name: 'Full screen' });
   await expect(view).toBeVisible();
   const cdp = await page.context().newCDPSession(page);

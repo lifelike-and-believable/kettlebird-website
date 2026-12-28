@@ -4,7 +4,9 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import GalleryGrid from '../../src/components/GalleryGrid';
+import PieceView from '../../src/components/PieceView';
 import { ARROWS } from '../../src/lib/arrows';
+import { pieceModel } from '../../src/lib/portfolio/pieces';
 import type { GalleryItem } from '../../src/lib/queries';
 
 const item = (id: string, title: string): GalleryItem => ({
@@ -45,9 +47,9 @@ describe('site-arrows#AC-2 no typed arrows', () => {
 
   it('full screen draws Previous and Next, with their captions, as dark arrow buttons', async () => {
     const user = userEvent.setup();
-    render(<GalleryGrid items={items} />);
-    await user.click(screen.getAllByRole('button', { name: 'View Late Night Alibi' })[0]);
-    await user.click(within(screen.getByRole('dialog', { name: 'Late Night Alibi' })).getByRole('button', { name: 'Full screen' }));
+    const { _id } = items.find((i) => i.title === 'Late Night Alibi')!;
+    render(<PieceView model={pieceModel(items, [], _id)!} url="https://kettlebird.com/portfolio/x" />);
+    await user.click(screen.getByRole('button', { name: 'Full screen' }));
     const view = screen.getByRole('dialog', { name: 'Full screen' });
     const previous = within(view).getByRole('button', { name: 'Previous' });
     const next = within(view).getByRole('button', { name: 'Next' });

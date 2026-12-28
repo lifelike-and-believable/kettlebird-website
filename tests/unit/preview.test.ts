@@ -46,7 +46,7 @@ describe('content-editing-preview#AC-2 AC-10 AC-11 preview pane text', () => {
       hide: 'Hide preview',
       computer: 'Computer',
       phone: 'Phone',
-      showOpened: 'Show it opened',
+      showOpened: 'Show its page',
       ribbon: "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published.",
       published: 'Published. The site matches this preview once the status at the top right says Live.',
       updated: 'Updated just now',
@@ -66,7 +66,7 @@ describe('content-editing-preview#AC-2 AC-10 AC-11 preview pane text', () => {
   it('names the region for screen readers', () => {
     expect(regionName('the Commissions page')).toBe('Preview of the Commissions page');
   });
-  it('builds the preview address with the key, the open page and Show it opened', () => {
+  it('builds the preview address with the key, the open page and Show its page', () => {
     expect(previewUrl('https://newsite.kettlebird.com', 'commissionSettings', 'commissionSettings', { secret: 'abc' })).toBe(
       'https://newsite.kettlebird.com/preview/commissionSettings/commissionSettings?sanity-preview-secret=abc',
     );
@@ -99,10 +99,10 @@ describe('content-editing-preview#AC-4 AC-10 preview targets', () => {
     expect(previewTarget(doc('aboutPage', { bio: 'x' }), { firstChanged: 'bio' })).toEqual({ page: 'about', name: 'the about page', anchor: 'about-bio' });
     expect(previewTarget(doc('aboutPage', {}))).toEqual({ page: 'about', name: 'the about page' });
   });
-  it('an art piece opens the portfolio at its first section, or opened', () => {
+  it('an art piece opens the portfolio at its first section, or its own page', () => {
     const piece = doc('galleryItem', { title: 'Fox', image: { asset: { _ref: 'i' } }, category: ['fanart', 'featured'] }, 'g1');
     expect(previewTarget(piece)).toEqual({ page: 'portfolio', name: 'the Portfolio', anchor: 'section-fanart' });
-    expect(previewTarget(piece, { opened: true })).toEqual({ page: 'portfolio', name: 'the Portfolio, with this piece opened', anchor: 'section-fanart' });
+    expect(previewTarget(piece, { opened: true })).toEqual({ page: 'piece', name: "this piece's page" });
   });
   it("an art piece without a section or a picture can't be shown", () => {
     expect(previewTarget(doc('galleryItem', { image: { asset: { _ref: 'i' } }, category: [] })).message).toBe(

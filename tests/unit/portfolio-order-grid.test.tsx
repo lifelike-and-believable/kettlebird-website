@@ -37,7 +37,7 @@ describe('portfolio-order#AC-2 AC-3 the thumbnail', () => {
     expect(gridIds(link)).toEqual(['m1', 'm2', 'm3', 'm4']);
     // Its newest piece (June) is newer than Officer (May 15), so it comes first.
     const order = Array.from(folder.querySelectorAll('.carousel__track > *')).map((el) => el.getAttribute('aria-label'));
-    expect(order).toEqual(['Murderbot, 5 pieces', 'View Officer']);
+    expect(order).toEqual(['Murderbot, 5 pieces', 'Officer']);
   });
   it('shows the newest pieces when newest first or unset', () => {
     for (const order of ['newest', undefined] as const) {
@@ -54,9 +54,9 @@ describe('portfolio-order#AC-4 the open row', () => {
     render(<GalleryGrid items={items} subfolders={murderbot('oldest')} />);
     await user.click(screen.getByRole('link', { name: 'Murderbot, 5 pieces' }));
     const open = region('Fan Work: Murderbot');
-    expect(within(open).getAllByRole('button', { name: /^View / }).map((b) => b.getAttribute('aria-label'))).toEqual([
-      'View Arrival', 'View Tea', 'View Feed', 'View Night Shift', 'View Station',
+    expect(Array.from(open.querySelectorAll('.gallery-card')).map((b) => b.getAttribute('aria-label'))).toEqual([
+      'Arrival', 'Tea', 'Feed', 'Night Shift', 'Station',
     ]);
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('View Arrival');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Arrival');
   });
 });

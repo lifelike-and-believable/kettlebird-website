@@ -31,7 +31,6 @@ unlocks:
   - tests/unit/organised-editor.test.ts: Web address is one of a piece's fields, not a hidden one, and the help for Title, Description and Tags names the piece's page (AC-4).
   - tests/e2e/portfolio-folders.spec.ts: a piece in a row is a link named after the piece, and full screen is opened from its page (AC-11, AC-13).
   - tests/e2e/portfolio-size.spec.ts: a piece in a row is a link named after the piece (AC-13).
-  - tests/e2e/portfolio-reflow.spec.ts: a piece in a row is a link named after the piece (AC-13).
   - tests/e2e/arrows.spec.ts: full screen is opened from the piece's page (AC-11).
   - tests/e2e/portfolio-full-screen.spec.ts: full screen is opened from the piece's page and closes back to it (AC-11).
   - tests/e2e/portfolio-full-screen-touch.spec.ts: full screen is opened from the piece's page and closes back to it (AC-11).

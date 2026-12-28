@@ -85,14 +85,16 @@ const EXPECTED: Record<ItemType, [string, string, string][]> = {
     ['chapters', 'Chapters', 'In number order. Choose one to open it and its pages.'],
   ],
   galleryItem: [
-    ['title', 'Title (required)', "Shown when someone points at the picture, and as the heading when it's opened."],
+    // Web address, and the help for Title, Description and Tags: portfolio-piece-pages AC-4.
+    ['title', 'Title (required)', "Shown when someone points at the picture, and as the heading on the piece's page."],
+    ['slug', 'Web address', "Made from the title the first time you publish. Leave it as it is once people may have shared links to it. The piece's page is kettlebird.com/portfolio/ and this."],
     // The Picture's help and Subfolders: portfolio-folders AC-20, AC-24.
     ['image', 'Picture (required)', "Upload the original file; the site makes smaller copies. Pieces show whole; in a subfolder's grid they're cropped square. To keep the important part in view there, choose the picture's Edit button, then drag the circle over the part that matters."],
     ['altText', 'Alt text', "What the picture shows, for people using screen readers. If it's empty, they hear only the title."],
     ['category', 'Portfolio sections (choose at least one)', 'The sections of your portfolio it appears in: Original Work, Fan Work, Past Clients, Featured, Work in Progress. A piece can be in more than one.'],
     ['subfolders', 'Subfolders', 'Optional. At most one in each section this piece is in. Left as Loose, the piece shows on its own in that section.'],
-    ['description', 'Description', 'Shown when someone opens the picture on your portfolio.'],
-    ['tags', 'Tags', "Words shown under the picture when it's opened, like a character's name. Type one, then press Enter."],
+    ['description', 'Description', "Shown on the piece's page, and in search results and shared links after its title."],
+    ['tags', 'Tags', "Words shown on the piece's page, like a character's name. Type one, then press Enter."],
     // portfolio-order AC-7: a subfolder can be oldest first.
     ['date', 'Date', 'When you made it. The portfolio shows newest first, except in a subfolder set to oldest first; pieces without a date come last.'],
   ],
@@ -153,7 +155,7 @@ describe('content-editing-organised-editor#AC-3 AC-5 field labels and help', () 
   }
   it('hides the fields the site doesn\'t use', () => {
     expect(HIDDEN).toEqual({
-      comicSeries: [], galleryItem: ['slug', 'featured'], portfolioSubfolder: [], writtenWork: [], product: ['slug', 'tags', 'inventory'], commissionType: [],
+      comicSeries: [], galleryItem: ['featured'], portfolioSubfolder: [], writtenWork: [], product: ['slug', 'tags', 'inventory'], commissionType: [],
     });
   });
   it('refuses a field it has no text for', () => {

@@ -61,7 +61,7 @@ test('portfolio-folders#AC-3 AC-5 AC-7 the row', async ({ page }) => {
   const row = region(page, 'Original Work').locator('.folder-row');
   // 240 since portfolio-size AC-1 (it was 480).
   expect(Math.round((await row.boundingBox())!.height)).toBe(240);
-  const card = region(page, 'Original Work').getByRole('button', { name: 'View Night Market' });
+  const card = region(page, 'Original Work').getByRole('link', { name: 'Night Market' });
   const pic = (await card.boundingBox())!;
   expect(Math.round(pic.height)).toBeGreaterThanOrEqual(235);
   expect(pic.width / pic.height).toBeCloseTo(1.5, 1);
@@ -75,10 +75,8 @@ test('portfolio-folders#AC-3 AC-5 AC-7 the row', async ({ page }) => {
   await expect(right).toHaveAttribute('aria-disabled', 'false');
   await right.click();
   await expect(left).toHaveAttribute('aria-disabled', 'false');
-  // Choosing a piece opens its dialog, as today.
-  await card.click();
-  await expect(page.getByRole('dialog', { name: 'Night Market' })).toBeVisible();
-  await page.keyboard.press('Escape');
+  // A piece is a link to its page; nothing opens over the Portfolio (portfolio-piece-pages AC-13).
+  await expect(card).toHaveAttribute('href', '/portfolio/night-market');
 
   // A phone: 9/16 of the width; a 16:9 piece fills it; arrows under the row.
   await page.setViewportSize(PHONE);
@@ -86,7 +84,7 @@ test('portfolio-folders#AC-3 AC-5 AC-7 the row', async ({ page }) => {
   const clients = region(page, 'Past Clients');
   const phoneRow = (await clients.locator('.folder-row').boundingBox())!;
   expect(Math.round(phoneRow.height)).toBe(219);
-  const wide = (await clients.getByRole('button', { name: 'View Shopfront' }).boundingBox())!;
+  const wide = (await clients.getByRole('link', { name: 'Shopfront' }).boundingBox())!;
   expect(Math.abs(wide.width - PHONE.width)).toBeLessThanOrEqual(4);
   const phoneRight = (await clients.getByRole('button', { name: 'Scroll right' }).boundingBox())!;
   expect(phoneRight.y).toBeGreaterThanOrEqual(phoneRow.y + phoneRow.height);
@@ -96,7 +94,7 @@ test('portfolio-folders#AC-6 pictures', async ({ page }) => {
   await page.setViewportSize(LAPTOP);
   const asked = await cdn(page);
   await page.goto(PORTFOLIO);
-  await expect(region(page, 'Original Work').getByRole('button', { name: 'View Night Market' }).locator('img')).toBeVisible();
+  await expect(region(page, 'Original Work').getByRole('link', { name: 'Night Market' }).locator('img')).toBeVisible();
   const lantern = asked.find((u) => u.pathname.includes('Lantern1'))!;
   expect(Number(lantern.searchParams.get('h'))).toBe(240);
   expect(lantern.searchParams.get('fit')).not.toBe('crop');
@@ -120,7 +118,7 @@ test('portfolio-folders#AC-8 AC-9 AC-10 subfolders', async ({ page }) => {
   await link.click();
   const open = region(page, 'Past Clients: Book covers');
   // Preview never moves focus (content-editing-preview); the component tests check focus on the page.
-  await expect(open.getByRole('button', { name: 'View Harbour Cover' })).toBeVisible();
+  await expect(open.getByRole('link', { name: 'Harbour Cover' })).toBeVisible();
   await expect(open.getByRole('link', { name: 'Back to Past Clients' })).toBeVisible();
   await expect(open.locator('.folder-label')).toHaveText('Book covers');
   await expect(open.getByRole('link', { name: 'Back to Past Clients' })).toHaveText('Past Clients');
@@ -163,7 +161,7 @@ test('portfolio-folders#AC-23 preview', async ({ page }) => {
   expect(fb.x + fb.width).toBeGreaterThan(ft.x + ft.width);
   await page.goto(COVER);
   const open = region(page, 'Past Clients: Book covers');
-  await expect(open.getByRole('button', { name: 'View Orchard Cover' })).toBeInViewport();
+  await expect(open.getByRole('link', { name: 'Orchard Cover' })).toBeInViewport();
 });
 
 for (const width of [320, 390, 1280]) {
