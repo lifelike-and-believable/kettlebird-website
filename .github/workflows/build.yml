@@ -99,6 +99,15 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # A pull request that changes only documents the site isn't built from skips the browser tests
+      # and tutorials below; the unit tests always run. Pushes to main and develop run everything.
+      - name: Which tests this pull request needs
+        id: scope
+        if: github.event_name == 'pull_request'
+        run: node .github/scripts/ci-scope.mjs
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -110,9 +119,11 @@ jobs:
         run: npm ci
 
       - name: Install Chromium for Playwright
+        if: steps.scope.outputs.browser != 'false'
         run: npx playwright install --with-deps chromium
 
       - name: End-to-end tests (fixture build)
+        if: steps.scope.outputs.browser != 'false'
         run: npm run test:e2e
 
       # After the end-to-end tests, so the unit tests can also scan the fixture build in dist/.
@@ -120,12 +131,14 @@ jobs:
         run: npm run test:unit
 
       - name: Checkout rules-for-robots (tutorial runner)
+        if: steps.scope.outputs.browser != 'false'
         uses: actions/checkout@v4
         with:
           repository: lifelike-and-believable/rules-for-robots
           path: .rfr
 
       - name: Run tutorials against the fixture build
+        if: steps.scope.outputs.browser != 'false'
         # The end-to-end step leaves a fixture build in dist/, served by the Node adapter's own server.
         run: |
           HOST=127.0.0.1 PORT=4325 node dist/server/entry.mjs &

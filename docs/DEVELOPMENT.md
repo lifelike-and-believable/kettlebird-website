@@ -84,6 +84,18 @@ Legacy static assets (`assets/`, `css/`, `js/`) are retained for reference and c
 3. Run `npm run check` and `npm run build` before opening a PR.
 4. Request review; deploy previews via Vercel/Netlify once secrets are set.
 
+### Which checks a pull request runs
+
+`.github/scripts/ci-scope.mjs` reads the changed files and skips the slow checks they can't affect:
+
+| Check | Runs when |
+| --- | --- |
+| Mutation testing (35 to 55 minutes) | The logic it covers (`mutate` in `stryker.config.mjs`), an existing unit test of that logic, or a test fixture changes |
+| Browser tests and tutorials (about 4 minutes) | Any file changes other than `docs/` (outside `docs/user/` and `docs/tutorials/`), `README.md`, `CLAUDE.md` or `LICENSE` |
+| Everything else, unit tests included | Always |
+
+Pushes to `main` run the browser tests and tutorials whatever changed. Mutation testing only ever runs on pull requests.
+
 ## Deployment targets
 
 - **Vercel:** uses `vercel.json` (`npm run build`, output `dist`).
