@@ -28,6 +28,9 @@ const preview = seriesPreview(series, Astro.site!.href);
 const structuredData = seriesData(Astro.site!.href, series);
 /** In the preview route: what the preview shows and outlines (docs/specs/content-editing-preview.md). */
 const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
+/** The cover opens the first page when there is one. Start reading, beside it, is the link keyboards and screen readers get. */
+const CoverFrame = start ? 'a' : 'div';
+const coverLink = start ? { href: start, tabindex: '-1', 'aria-hidden': 'true' as const } : {};
 ---
 
 <BaseLayout
@@ -40,9 +43,11 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
 >
   <article class="series">
     <div class="series__cover" data-part="series-cover">
-      {series.cover
-        ? <img src={series.cover.src} srcset={series.cover.srcset} sizes="(max-width: 700px) 60vw, 33vw" alt="" width={series.cover.width} height={series.cover.height} />
-        : <div class="series__cover-placeholder" aria-hidden="true"><span>{series.title}</span></div>}
+      <CoverFrame class="series__cover-frame" {...coverLink}>
+        {series.cover
+          ? <img src={series.cover.src} srcset={series.cover.srcset} sizes="(max-width: 700px) 60vw, 33vw" alt="" width={series.cover.width} height={series.cover.height} />
+          : <div class="series__cover-placeholder" aria-hidden="true"><span>{series.title}</span></div>}
+      </CoverFrame>
     </div>
 
     <div class="series__details">
@@ -103,6 +108,9 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
   .series__start, .series__coming-soon { order: 4; }
   .series__description { order: 5; }
   .series__chapters { order: 6; }
+
+  /* As wide as the picture, so the space beside it on a phone isn't part of the link. */
+  .series__cover-frame { display: block; width: fit-content; max-width: 100%; color: inherit; text-decoration: none; }
 
   .series__cover img,
   .series__cover-placeholder {
@@ -170,6 +178,7 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     .series { grid-template-columns: 1fr 2fr; align-items: start; }
     .series__details { display: flex; flex-direction: column; gap: 1rem; grid-column: 2; grid-row: 1; }
     .series__cover { grid-column: 1; grid-row: 1; }
+    .series__cover-frame { width: auto; }
     .series__cover img, .series__cover-placeholder { max-height: none; width: 100%; height: auto; }
     .series__description { order: 4; }
     .series__start, .series__coming-soon { order: 5; }
