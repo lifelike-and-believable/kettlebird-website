@@ -9,7 +9,7 @@ derived-from:
   - design-site-search#structured-data: 0c0296ee2e6c
   - design-site-search#mature-or-explicit-content: d2a11d389dac
   - design-site-search#for-the-guide: 427e5de90400
-  - design-site-search#the-move-to-kettlebirdcom: 5b40723ff6e5
+  - design-site-search#the-move-to-kettlebirdcom: 5eae4f0e95c3
   - docs-going-live#in-search-results-and-link-previews: 7e9d447ffd67
   - docs-editing-your-site#art: 8e0398a66773
   - docs-site-settings#open-or-close-commissions: 319c23353ba8

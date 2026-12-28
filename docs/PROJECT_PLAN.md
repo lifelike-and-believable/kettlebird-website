@@ -82,12 +82,27 @@ Earlier (2026-11-08):
 
 ### The move to kettlebird.com (launch)
 
-Search engines list the site only once its address is `https://kettlebird.com` (design-site-search, The move to kettlebird.com). On the day, the lead:
+Search engines list the site only once its address is `https://kettlebird.com`. The steps, their order and the way back are in design-site-search, The move to kettlebird.com; nothing in the site's code has to change. In short, on the lead's go-ahead:
 
-1. Adds `kettlebird.com` and `www.kettlebird.com` to the Vercel project, with `www` forwarding to `kettlebird.com`, and waits until Vercel shows both as set up; only then points the domain at Vercel and stops its forwarding to Tumblr at the registrar.
-2. In one sitting: sets `SITE_URL` to `https://kettlebird.com` in Vercel's production settings; redeploys production, which turns listing on; and makes `newsite.kettlebird.com` forward permanently to the same address on `kettlebird.com`.
-3. Adds the site to Google Search Console and Bing Webmaster Tools (each checks ownership with a DNS record) and gives each `https://kettlebird.com/sitemap-index.xml`.
-4. Checks the live site: `robots.txt` names the sitemap; a page's source has no noindex, and has its canonical address and preview tags; a shared link shows its card; `https://newsite.kettlebird.com/writing` forwards to `https://kettlebird.com/writing`; `https://kettlebird.com/help` still has its noindex.
+1. Ahead of the day: allow `https://kettlebird.com` in Sanity's CORS origins, with credentials (today only `newsite.kettlebird.com`, `kettlebird-website.vercel.app` and a local address are allowed); add `kettlebird.com`, and `www.kettlebird.com` forwarding to it, to the Vercel project.
+2. At DreamHost, change the `kettlebird.com` website from its forward to Tumblr to **DNS Only**, then add the records below. Leave the nameservers and every mail record alone: commissions@kettlebird.com depends on them.
+3. Once `https://kettlebird.com` opens the site: set `SITE_URL` to `https://kettlebird.com` for Production in Vercel, and redeploy.
+4. Make `newsite.kettlebird.com` forward to `kettlebird.com`, temporarily (307) until the checks pass, then permanently (308).
+5. Run the design's checks, the editor's sign-in and the commission email included.
+6. Add the site to Google Search Console and Bing Webmaster Tools.
+
+| Record | Before (2026-12-28) | After |
+|---|---|---|
+| `kettlebird.com` A | `208.113.158.83` (DreamHost's forward) | `216.150.1.1` and `216.150.16.1` |
+| `www` | A `208.113.158.83` | CNAME `ba1f87d07febd769.vercel-dns-016.com.` |
+| `newsite` CNAME | `ba1f87d07febd769.vercel-dns-016.com.` | Unchanged |
+| MX, SPF, DKIM, `mail`, `webmail`, `autoconfig` and the other mail records | DreamHost's | Unchanged |
+
+The new values are the ones Vercel recommended for this project on 2026-12-28; check them again on the day. DNS Only also removes the `ssh` and `ftp` records, which the site doesn't use.
+
+Rehearsed 2026-12-28: a build of the test content with `SITE_URL=https://kettlebird.com` put every public page in the sitemap with the new address, dropped their noindex, and kept it on help and the **All pages** sheets.
+
+After the move: the `Site is live` check (`scripts/live-check.mjs`), the tutorials and Star's guides stop naming `newsite.kettlebird.com`.
 
 ### Waiting on Star
 
@@ -142,3 +157,4 @@ Search engines list the site only once its address is `https://kettlebird.com` (
 | 2026-12-26 | The first commission request form, live for Star's feedback, and the decisions it leaves. |
 | 2026-12-26 | The Discord alert for commission requests. |
 | 2026-12-27 | The commission request form no longer asks for a deadline. |
+| 2026-12-28 | The move to kettlebird.com: the steps corrected and put in order, with the DNS records and the way back. |

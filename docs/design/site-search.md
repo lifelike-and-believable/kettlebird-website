@@ -118,20 +118,25 @@ The field's help text in the editor gains one sentence, so Star knows when ticki
 
 ## The move to kettlebird.com
 
-Not part of the build. Steps for the lead on the day, for the launch checklist (`docs/PROJECT_PLAN.md` gains them as a launch item):
+Not part of the build. Steps for the day, on the lead's go-ahead (`docs/PROJECT_PLAN.md` has them as a launch item, with the exact DNS records). Corrected 2026-12-28, after reading how the domain is set up: it's registered with DreamHost's nameservers, its website there is only a forward to Star's Tumblr, and DreamHost also handles its email, commissions@kettlebird.com among it.
 
-1. Add `kettlebird.com` and `www.kettlebird.com` to the Vercel project, with `www` forwarding to `kettlebird.com`, and wait until Vercel shows both as set up. Only then point the domain at Vercel and stop its forwarding to Tumblr at the registrar, so there's no gap.
-2. In one sitting:
-   - change the site's address to `https://kettlebird.com` (`SITE_URL` in Vercel's production settings, or `astro.config.mjs`);
-   - redeploy production (changing `SITE_URL` alone does nothing until the next build), which turns listing on;
-   - make `newsite.kettlebird.com` forward permanently to the same address on `kettlebird.com`, so links already shared keep working and the old address isn't listed beside the new one.
-3. Add the site to Google Search Console and Bing Webmaster Tools (each checks ownership with a DNS record) and give each `https://kettlebird.com/sitemap-index.xml`.
-4. Check, on the live site:
+1. **Ahead of the day** (nothing visible changes):
+   - in Sanity, allow `https://kettlebird.com` to sign in (API, CORS origins, with **Allow credentials**), or the editor won't open at the new address;
+   - in Vercel, add `kettlebird.com` to the project, and `www.kettlebird.com` forwarding to it. Vercel shows both as not set up until the DNS changes in step 2; that's expected.
+2. **Point the domain at the site.** Save a copy of the DNS records. At DreamHost, change the website for `kettlebird.com` from a forward to **DNS Only**, which removes the old website records and leaves email alone; then add Vercel's records for `kettlebird.com` and `www`. The nameservers stay at DreamHost. Check that the mail records match the copy, and wait until `https://kettlebird.com` opens the site. The address may not answer for a few minutes in between.
+3. **Make it the site's address**, once step 2 works: set `SITE_URL` to `https://kettlebird.com` in Vercel's production settings and redeploy production (changing `SITE_URL` alone does nothing until the next build). This turns listing on.
+4. **Forward the old address:** make `newsite.kettlebird.com` forward to the same address on `kettlebird.com`, so links already shared keep working and the old address isn't listed beside the new one. Use a temporary forward (307) until the checks pass, then a permanent one (308): browsers remember a permanent forward, which would make going back harder.
+5. **Check**, on the live site:
    - `https://kettlebird.com/robots.txt` names the sitemap;
    - a page's source has no noindex, has its canonical address and its preview tags;
    - a shared link shows its card (most social sites have a card checker);
-   - `https://newsite.kettlebird.com/writing` forwards to `https://kettlebird.com/writing`;
-   - `https://kettlebird.com/help` still has its noindex.
+   - `https://newsite.kettlebird.com/writing` and `https://www.kettlebird.com/writing` forward to `https://kettlebird.com/writing`;
+   - `https://kettlebird.com/help` still has its noindex;
+   - someone can sign in at `https://kettlebird.com/studio`, and a preview opens there;
+   - a commission request sent from the new address arrives, and an email to commissions@kettlebird.com from outside does too.
+6. **Tell search engines:** add the site to Google Search Console and Bing Webmaster Tools (each checks ownership with a DNS record) and give each `https://kettlebird.com/sitemap-index.xml`.
+
+**Going back:** undo the steps in reverse: stop the forward from `newsite`, remove `SITE_URL` and redeploy, remove Vercel's two DNS records, and set the DreamHost website back to a forward to Tumblr, with a certificate (browsers that opened the new site will insist on `https`). `newsite.kettlebird.com` works throughout.
 
 ## Mock-ups
 
