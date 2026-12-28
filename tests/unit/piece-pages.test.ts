@@ -244,6 +244,11 @@ describe('portfolio-piece-pages#AC-16 found and shared', () => {
     expect(pieceDescription(items[1])).toBe('Beta, by Star Goldberg (Kettlebird).');
     expect(pieceDescription({ ...items[1], description: ' \n ' })).toBe('Beta, by Star Goldberg (Kettlebird).');
   });
+  it('leaves out spaces at the ends of the title', () => {
+    const spaced = model('b', items.map((i) => (i._id === 'b' ? { ...i, title: ' Beta ' } : i)));
+    expect(spaced.item.title).toBe('Beta');
+    expect(pieceData(SITE, spaced)['@graph'][0].name).toBe('Beta');
+  });
 });
 
 describe('portfolio-piece-pages#AC-17 found and shared', () => {

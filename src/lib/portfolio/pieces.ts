@@ -71,7 +71,9 @@ const lean = ({ _id, title, slug, image, altText }: GalleryItem): GalleryItem =>
 
 /** AC-6 to AC-11: everything a piece's page shows, or undefined for a piece that isn't in the Portfolio. */
 export function pieceModel(items: GalleryItem[], subfolders: Subfolder[], id: string): PieceModel | undefined {
-  const item = items.find((i) => i._id === id);
+  const found = items.find((i) => i._id === id);
+  // A space typed after a title would show before the dot in the page's title, and in search results; a draft may have no title yet.
+  const item = found && { ...found, title: (found.title ?? '').trim() };
   const views = buildFolders(items, subfolders);
   const home = homeOf(id, views);
   if (!item || !home) return undefined;
