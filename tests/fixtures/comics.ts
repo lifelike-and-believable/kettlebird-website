@@ -32,10 +32,10 @@ export const FIXTURE_SERIES: ComicSeries[] = [
     cover: page('Kettle Tales cover', 500, 700),
     chapters: [
       // Deliberately out of order: the site sorts by number.
-      { number: 2, title: 'The Long Road', pages: [p('KT 2-1', 'The fox sets out at dawn.'), p('KT 2-2', 'Rain on the road.')] },
-      { number: 1, title: 'The Kettle', pages: [p('KT 1-1', 'A fox looks up at a kettle on a high shelf.'), p('KT 1-2', 'The kettle wobbles.'), p('KT 1-3', 'It falls.')] },
-      { number: 3, title: 'Not Ready Yet', pages: [] },
-      { number: 4, title: 'Homeward', pages: [p('KT 4-1', 'Home at last.')] },
+      { id: 'chapter-kt-2', added: '2026-10-25T15:00:00Z', number: 2, title: 'The Long Road', pages: [p('KT 2-1', 'The fox sets out at dawn.'), p('KT 2-2', 'Rain on the road.')] },
+      { id: 'chapter-kt-1', added: '2026-10-05T15:00:00Z', number: 1, title: 'The Kettle', pages: [p('KT 1-1', 'A fox looks up at a kettle on a high shelf.'), p('KT 1-2', 'The kettle wobbles.'), p('KT 1-3', 'It falls.')] },
+      { id: 'chapter-kt-3', added: '2026-11-10T15:00:00Z', number: 3, title: 'Not Ready Yet', pages: [] },
+      { id: 'chapter-kt-4', added: '2026-11-05T15:00:00Z', number: 4, title: 'Homeward', pages: [p('KT 4-1', 'Home at last.')] },
     ],
   },
   {
