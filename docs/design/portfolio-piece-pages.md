@@ -2,7 +2,7 @@
 id: design-portfolio-piece-pages
 status: approved
 derived-from:
-  - story-portfolio-a-page-for-each-piece: 1e0f8c023348
+  - story-portfolio-a-page-for-each-piece: 97cc1bd88d0a
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65
   - persona-fan#frustrations: 078d5295ca3a
@@ -65,10 +65,11 @@ It looks as it does now. What's new: the piece's address is in the browser's add
 
 What someone sees when they open the link:
 
-1. The site's header, then **the folder the piece is in**, drawn as on the Portfolio: kraft paper with its tab. For a piece in a subfolder there are two tabs, the subfolder's in front and the section's behind it, as when the subfolder is open. Each tab is a link back to it on the Portfolio.
-2. **The piece, whole**, never cropped, and never taller than the window, so once it's scrolled into view all of it can be seen at once. Nothing is drawn over it: in the window, **Full screen** sits on the picture's corner and covers a little of the art. Choosing the picture opens it full screen.
-3. On a sheet of paper beside it or under it: the title, the month and year, Star's description, the tags, any other sections it's in ("Also in Past Clients", a link to each; Featured isn't named), and two buttons, **Full screen** and **Share this piece**. On a computer the sheet is beside a tall or square piece (mock-up 1) and under a wide one (mock-up 2). On a phone it's always under (mock-ups 3 and 4).
-4. **More from** and the subfolder's or section's name: the row as it is on the Portfolio, in its usual order and with its arrows, without this piece. Each piece opens its own page.
+1. The site's header, then **Back to Portfolio**, a button with the site's arrow, at the top left whichever side the folder's tab is on. It opens the whole Portfolio, at its start. It's there again at the end of the page, so nobody has to scroll up for it.
+2. **The folder the piece is in**, drawn as on the Portfolio: kraft paper with its tab. For a piece in a subfolder there are two tabs, the subfolder's in front and the section's behind it, as when the subfolder is open. Each tab is a link back to it on the Portfolio.
+3. **The piece, whole**, never cropped, and never taller than the window, so once it's scrolled into view all of it can be seen at once. Nothing is drawn over it: in the window, **Full screen** sits on the picture's corner and covers a little of the art. Choosing the picture opens it full screen.
+4. On a sheet of paper beside it or under it: the title, the month and year, Star's description, the tags, any other sections it's in ("Also in Past Clients", a link to each; Featured isn't named), and two buttons, **Full screen** and **Share this piece**. On a computer the sheet is beside a tall or square piece (mock-up 1) and under a wide one (mock-up 2). On a phone it's always under (mock-ups 3 and 4).
+5. **More from** and the subfolder's or section's name: the row as it is on the Portfolio, in its usual order and with its arrows, without this piece. Each piece opens its own page.
 
 - **Which folder:** a piece can be in several sections. Its page shows it in one, chosen like this:
   1. Featured is left out, unless the piece is in nothing else: it's a pick of pieces that belong somewhere already.
@@ -155,6 +156,7 @@ Full screen looks the same from a page as from the window (design-portfolio-full
 ## Accessibility
 
 - The page has one main heading, the piece's title; **More from** is a heading under it.
+- **Back to Portfolio** comes first on the page, before the tabs. It's a link, named in words, at least 44 pixels tall.
 - The tabs are a labelled group of links, "In the Portfolio", read in order: the section, then the subfolder.
 - The picture has its **Alt text**, or the title when there's none, as today. A separate piece of work would write the seven that are missing.
 - **Full screen**, **Share this piece** and the arrows are buttons with names, at least 44 pixels each way; "Link copied" is announced.
@@ -196,6 +198,10 @@ Each says what the design does unless the answer is different.
 1. **The look** (Star): the piece in its folder (mock-up 1), or on plain paper (mock-up 7). *The design uses the folder, so someone who arrives from a link sees Star's Portfolio, not a bare picture.*
 2. **Choosing a piece in the Portfolio** (the lead): keep the window, or go straight to the page. *The design keeps the window: a fan looking through a row doesn't lose their place.*
 3. **Clients' characters** (Star): each commissioned piece gets a page that can be found by the character's name. They're already public in the Portfolio, but not findable on their own. *The design gives every piece a page.* If a client would mind, the design would add a way to leave a piece out.
+
+## Changes from the lead's review
+
+- **2026-12-27, a way back to the Portfolio.** "With the kraft folder approach, it's unclear how I get back to the main portfolio page." The first draft had only the tabs, which go to the folder, and the site's menu. The page now has **Back to Portfolio** at the top and the end, in the words the stories' pages use ("Back to Writing").
 
 ## Persona walkthrough
 

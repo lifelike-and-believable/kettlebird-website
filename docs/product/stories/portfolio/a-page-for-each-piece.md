@@ -23,6 +23,6 @@ As a fan or a commission client, I want each piece of Star's art to have its own
 - Looking through the Portfolio works as it does now: choosing a piece opens it over the Portfolio, and closing it leaves me where I was.
 - While a piece is open, the address in my browser is that piece's. Someone I send it to sees that piece first.
 - A shared link shows the piece itself, its title and a short description before it's opened.
-- From a piece's page I can see it full screen, go to the folder it's in, and choose another piece from that folder.
+- From a piece's page I can see it full screen, go back to the Portfolio or to the folder it's in, and choose another piece from that folder.
 - Search engines can list each piece's page, under the piece's name and the name of its subfolder or folder.
 - Star fills in nothing new. Publishing a piece gives it its address, and renaming it later doesn't break links people already have.
