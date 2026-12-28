@@ -20,6 +20,7 @@ derived-from:
   - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
 tests-commit: 9104ca6fdf5e705236e8b00b54033b34a500b290
 unlocks:
+  - tests/unit/piece-pages.test.ts: a title typed with a space at its end shows without it, on the page and in what search engines read (AC-16).
   - tests/unit/gallery-lightbox.test.tsx: the dialog is gone (AC-13), so its keyboard test checks instead that a piece is a link to its page and that no dialog opens.
   - tests/unit/line-breaks-lightbox.test.tsx: the description's line breaks are checked on the piece's page, where the description now is (AC-6, AC-13).
   - tests/unit/full-screen-view.test.tsx: full screen opens from the piece's page, not the dialog (AC-11), and goes through the page's folder; closing leaves focus on Full screen, or opens the page of the piece last shown.
@@ -89,7 +90,7 @@ A piece of Star's art can't be found, linked to or bookmarked: it only opens in 
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-16 | The page's title is "<title> · <its subfolder or section> • Kettlebird Creations", its description "<title>, by Star Goldberg (Kettlebird)." and then Star's description on one line, its canonical address its own, and its link picture the piece whole, 1200 × 630 on paper, with its alt text or title. | test: unit "found and shared"; e2e "the page" | docs-going-live#in-search-results-and-link-previews |
+| AC-16 | The page's title is "<title> · <its subfolder or section> • Kettlebird Creations", its description "<title>, by Star Goldberg (Kettlebird)." and then Star's description on one line, its canonical address its own, and its link picture the piece whole, 1200 × 630 on paper, with its alt text or title. Spaces at the ends of a title are left out. | test: unit "found and shared"; e2e "the page" | docs-going-live#in-search-results-and-link-previews |
 | AC-17 | Its structured data is a `VisualArtwork` (name, url, creator Star, and when given date, description and tags as keywords) whose image is an `ImageObject` with its address, creator and the credit "Star Goldberg (Kettlebird)", and no copyright or licence; and a `BreadcrumbList` Portfolio › section › subfolder › piece. The sitemap lists the page once and names its picture. | test: unit "found and shared"; e2e "sitemap" | docs-going-live#in-search-results-and-link-previews |
 | AC-18 | News and the RSS feed link a piece to its page, by the same addresses as AC-3. A feed entry keeps its identity, so feed readers don't show old pieces as new. | test: unit "news and the feed" | story-portfolio-a-page-for-each-piece |
 
