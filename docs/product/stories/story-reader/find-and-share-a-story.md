@@ -3,7 +3,7 @@ id: story-story-reader-find-and-share-a-story
 status: approved
 derived-from:
   - epic-story-reader#outcome: 5b8ea42e2e6b
-  - requirements-writing#REQ-writing-3: 723e918bb64e
+  - requirements-writing#REQ-writing-3: 6b975228c10e
   - persona-fan#goals: 2b047e4cae5d
 ---
 

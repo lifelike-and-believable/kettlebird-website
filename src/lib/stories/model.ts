@@ -41,6 +41,8 @@ export interface StoryImage {
 }
 
 export interface StoryChapter {
+  /** Its Sanity id: its lasting identity in the RSS feed (docs/specs/rss-feed.md AC-3). */
+  id?: string;
   number: number;
   title?: string;
   /** Date posted, YYYY-MM-DD. */
@@ -63,6 +65,8 @@ export interface Story {
   link?: string;
   /** Date posted, YYYY-MM-DD. */
   date?: string;
+  /** When it was added in the editor, an ISO time (rss-feed AC-4). */
+  added?: string;
   /** A one-shot's text. */
   text: TextBlock[];
   chapters: StoryChapter[];

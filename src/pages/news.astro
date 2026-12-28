@@ -1,8 +1,10 @@
 ---
-// The news page: art and stories, newest first, with a story's later chapters as their own entries
-// (docs/specs/story-reader-pages.md AC-10).
+// The news page: art, stories and comic chapters, newest first, with a story's later chapters as their own
+// entries (docs/specs/story-reader-pages.md AC-10, docs/specs/rss-feed.md AC-8).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getNewsFeed, type NewsPost } from '../lib/queries';
+import { getComicSeries } from '../lib/comics/source';
+import { FEED_PATH } from '../lib/feed';
 import { urlFor } from '../lib/sanity';
 import { newsEntries } from '../lib/stories/sharing';
 import { getStories } from '../lib/stories/source';
@@ -14,16 +16,18 @@ try {
 } catch (e) {
   console.warn('[news] Could not fetch news feed:', e);
 }
-const entries = newsEntries(posts, await getStories());
+const entries = newsEntries(posts, await getStories(), 20, await getComicSeries());
 
 const TYPE_LABELS: Record<string, string> = {
   writtenWork: 'Writing',
   galleryItem: 'Art',
+  comicChapter: 'Comics',
 };
 
 const TYPE_COLORS: Record<string, string> = {
   writtenWork: 'var(--color-green)',
   galleryItem: 'var(--color-orange)',
+  comicChapter: 'var(--color-yellow)',
 };
 
 function formatDate(dateStr?: string) {
@@ -34,7 +38,7 @@ function formatDate(dateStr?: string) {
 }
 // site-search AC-4 to AC-8: the canonical address and link preview.
 const pageTitle = 'News • Kettlebird Creations';
-const pageDescription = 'Latest updates, new artwork, and writing from Kettlebird Creations.';
+const pageDescription = 'Latest updates, new artwork, comics, and writing from Kettlebird Creations.';
 const canonical = canonicalUrl(siteHref(Astro.site), '/news');
 ---
 
@@ -48,6 +52,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     <header class="page-header">
       <h1 class="page-title">News</h1>
       <p class="page-subtitle">What's new from the kettle</p>
+      <p class="page-feed">Use a feed reader? Follow along with the <a href={FEED_PATH}>RSS feed</a>.</p>
     </header>
 
     {entries.length === 0 ? (
@@ -58,12 +63,12 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     ) : (
       <ol class="news-feed" reversed>
         {entries.map((entry) => {
-          const type = entry.kind === 'post' ? entry.post._type : 'writtenWork';
+          const type = entry.kind === 'post' ? entry.post._type : entry.kind === 'comic' ? 'comicChapter' : 'writtenWork';
           const imgUrl = entry.kind === 'post'
             ? (entry.post.coverImage?.asset ? urlFor(entry.post.coverImage).width(300).height(300).fit('crop').auto('format').url() : null)
-            : entry.story.cover?.src ?? null;
+            : (entry.kind === 'comic' ? entry.comic.series : entry.story).cover?.src ?? null;
           const title = entry.kind === 'post' ? entry.post.title : entry.title;
-          const excerpt = entry.kind === 'post' ? entry.post.excerpt : undefined;
+          const excerpt = entry.kind === 'post' ? entry.post.excerpt : entry.kind === 'comic' ? entry.comic.description : undefined;
           const isExternal = entry.kind === 'post' && entry.external;
           const typeColor = TYPE_COLORS[type] ?? 'var(--color-yellow)';
           const typeLabel = TYPE_LABELS[type] ?? type;
@@ -126,6 +131,14 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     margin: 0;
   }
 
+  .page-feed {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .page-feed a { color: inherit; text-decoration: underline; white-space: nowrap; }
+
   /* ── Empty state ── */
   .empty-state {
     display: flex;
@@ -159,8 +172,8 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
   }
 
   .news-item {
-    display: grid;
-    grid-template-columns: auto 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.25rem;
     padding: 1.5rem 0;
     border-bottom: 3px solid var(--color-ink, #2b2b2b);
@@ -169,11 +182,6 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
 
   .news-item:first-child {
     border-top: 3px solid var(--color-ink, #2b2b2b);
-  }
-
-  /* When no thumbnail, span full width */
-  .news-item:not(:has(.news-item__thumb)) {
-    grid-template-columns: 1fr;
   }
 
   .news-item__thumb {
@@ -191,7 +199,10 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/news');
     display: block;
   }
 
+  /* Beside the picture, or under it when enlarged text leaves too little room. */
   .news-item__body {
+    flex: 1 1 8rem;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;

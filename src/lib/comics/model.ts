@@ -32,6 +32,10 @@ export interface ComicPage {
 
 
 export interface ComicChapter {
+  /** Its Sanity id: its lasting identity in the RSS feed (docs/specs/rss-feed.md AC-3). */
+  id?: string;
+  /** When it was added in the editor, an ISO time: its date in News and the feed (rss-feed AC-4). */
+  added?: string;
   number: number;
   title?: string;
   /** How pages pair on a wide screen; the right when missing. */

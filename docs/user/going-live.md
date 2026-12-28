@@ -10,6 +10,7 @@ derived-from:
   - design-know-when-live#states-and-errors: 63669b250f5a
   - story-content-editing-know-when-live: 709ddfb00d36
   - design-site-search#for-the-guide: 427e5de90400
+  - design-rss-feed#for-the-guide: 00125ccaaac8
 ---
 
 # When your change is live
@@ -73,3 +74,18 @@ Search engines can list your site. A new page can take days or weeks to appear i
 - A story with **Mature or explicit content** ticked can be left out for people searching with safe search on.
 
 Search engines and social sites check again in their own time, so a change can take days to show there. There's nothing you need to do to make them check.
+
+## On the News page and in the RSS feed
+
+New work shows up in two places without you doing anything:
+
+- **The News page** lists your newest art, stories and comic chapters, up to 20.
+- **The RSS feed** gives the same work to fans who use a feed reader, an app that collects new posts from sites they like. They add kettlebird.com to it once, and your new work appears there with its picture.
+
+What counts as new:
+
+- **Art:** each piece. News places it by its **Date**. The feed goes by the day you added it if that's later, so an older drawing you put up today still reaches the people following.
+- **Stories:** each story, and each chapter posted after it.
+- **Comics:** each chapter, once it has pages. Its date is the day you started it in the editor. Pages you add later to a chapter that's already up don't count as new; a new chapter does.
+
+Correcting a title or a description doesn't send it out again. If you delete something, it leaves both, but someone's feed reader may keep the copy it already has.

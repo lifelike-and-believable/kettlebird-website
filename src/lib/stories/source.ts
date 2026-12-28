@@ -9,6 +9,7 @@ interface SanityImage { asset?: { _ref: string }; hotspot?: { x: number; y: numb
 /** A story as the query returns it. */
 export interface SanityStory {
   _id: string;
+  _createdAt?: string;
   title: string;
   slug?: { current?: string };
   excerpt?: string;
@@ -20,16 +21,16 @@ export interface SanityStory {
   externalLink?: string;
   publishDate?: string;
   content?: unknown[];
-  chapters?: { number?: number; title?: string; publishDate?: string; content?: unknown[] }[];
+  chapters?: { _id?: string; number?: number; title?: string; publishDate?: string; content?: unknown[] }[];
 }
 
 // A text's blocks, with each picture's size (story-import-word AC-21).
 const CONTENT = 'content[]{ ..., _type == "storyPicture" => { _key, _type, alt, decorative, image, "dimensions": image.asset->metadata.dimensions } }';
 
 export const STORIES_QUERY = `*[_type == "writtenWork"] {
-  _id, title, slug, excerpt, genre, mature, contentNotes, status, externalLink, publishDate, ${CONTENT},
+  _id, _createdAt, title, slug, excerpt, genre, mature, contentNotes, status, externalLink, publishDate, ${CONTENT},
   coverImage { asset, hotspot, "dimensions": asset->metadata.dimensions },
-  "chapters": *[_type == "storyChapter" && story._ref == ^._id] | order(number asc) { number, title, publishDate, ${CONTENT} }
+  "chapters": *[_type == "storyChapter" && story._ref == ^._id] | order(number asc) { _id, number, title, publishDate, ${CONTENT} }
 }`;
 
 const COVER_WIDTHS = [300, 500, 800];
@@ -94,8 +95,9 @@ export function fromSanity(raw: SanityStory): Story {
     status: known<StoryStatus>(raw.status, STATUS_TITLES),
     link: raw.externalLink,
     date: raw.publishDate,
+    added: raw._createdAt,
     text: blocks(raw.content),
-    chapters: (raw.chapters ?? []).map((c) => ({ number: c.number ?? 0, title: c.title || undefined, date: c.publishDate, text: blocks(c.content) })),
+    chapters: (raw.chapters ?? []).map((c) => ({ id: c._id, number: c.number ?? 0, title: c.title || undefined, date: c.publishDate, text: blocks(c.content) })),
   };
 }
 
