@@ -21,13 +21,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
+  # Mutation testing takes 35 to 55 minutes, so it runs only when a pull request changes the logic it
+  # covers or an existing test of it. This job always runs, because skipping it could skip `process`.
+  scope:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      mutation: ${{ steps.scope.outputs.mutation }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: scope
+        if: github.event_name == 'pull_request'
+        run: node .github/scripts/ci-scope.mjs
+
   process:
+    needs: scope
+    if: ${{ !cancelled() }}
     # @main follows rules-for-robots as it changes. For stable CI, pin this and rules-ref below to
     # the same release tag or commit.
     uses: lifelike-and-believable/rules-for-robots/.github/workflows/rfr-process.yml@main
     with:
-      # Stryker on the unit-tested logic (stryker.config.mjs).
-      mutation: true
+      # Stryker on the unit-tested logic (stryker.config.mjs), unless `scope` says it can be skipped.
+      mutation: ${{ needs.scope.outputs.mutation != 'false' }}
       # astro check on every pull request, so a type error in a test shows before review (rfr-process 0.10.2).
       typecheck: npm run check
       # The editor's own packages, for tests that load its code (mutation and typecheck jobs).
