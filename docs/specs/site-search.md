@@ -9,9 +9,9 @@ derived-from:
   - design-site-search#structured-data: 0c0296ee2e6c
   - design-site-search#mature-or-explicit-content: d2a11d389dac
   - design-site-search#for-the-guide: 427e5de90400
-  - design-site-search#the-move-to-kettlebirdcom: 5eae4f0e95c3
+  - design-site-search#the-move-to-kettlebirdcom: a7068d09ebdf
   - design-site-search#states-and-errors: 6727f40383a9
-  - docs-going-live#in-search-results-and-link-previews: 7e9d447ffd67
+  - docs-going-live#in-search-results-and-link-previews: 3f0da32aad7d
   - docs-editing-your-site#art: 8e0398a66773
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
@@ -21,6 +21,7 @@ tests-commit: 43f2b3b1730e8b39c4af62f4102a83b304adfdc3
 unlocks:
   - tests/unit/comic-sharing-edges.test.ts, tests/unit/stories-sharing.test.ts, tests/e2e/comic-share-and-announce.spec.ts: a comic or story without a cover now falls back on the site card, not the square logo (site-search AC-6), as design-site-search says.
   - tests/unit/story-mature.test.ts, tests/unit/story-editor.test.ts, tests/unit/organised-editor.test.ts: the Mature or explicit content help text gains the design's sentence about search engines (site-search AC-11).
+  - tests/unit/site-search.test.ts: the site moved to kettlebird.com on 2026-12-28, so Star's guide now says search engines can list the site, not "Until the site moves", as the design's For the guide says for after the move (AC-12).
 ---
 
 # Search engines and link previews
