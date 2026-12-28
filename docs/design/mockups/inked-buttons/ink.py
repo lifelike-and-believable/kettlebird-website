@@ -1,5 +1,5 @@
-"""Draws the ink pictures for the site's buttons: python3 ink.py <folder> writes four SVGs there.
-Each is then saved as a PNG at 4 times its size (transparent, 64 colours) in public/assets/images/.
+"""Draws the ink pictures for the site's buttons, text boxes and tags: python3 ink.py <folder> writes
+their SVGs there. Each is then saved as a PNG at 4 times its size (transparent, 64 colours) in src/styles/ink/.
 
 The line is modelled on Star's caption boxes and panel borders (A Fool's Errand, page 2): drawn along a
 straight guide, so only its weight and its edge vary, with corners just softened and a few specks the ink
@@ -74,6 +74,48 @@ def frame(w, h, seed, solid=False, t=1.95, m=.55, swell=.055, grain=.04):
     return f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}'><path fill='{INK}' fill-rule='evenodd' d='{d}'/></svg>"
 
 
+def line(n, seed, colour=INK, dash=None, alpha=1, t=1.95, m=.1, corner=8, swell=.045, grain=.028):
+    """The line for everything else: a square outline whose sides, between the corners, join end to end, so the
+    browser repeats them along a long side instead of stretching them. It's drawn for a 2 px border, and grows
+    with the border's width: at 3 px it's a panel border. dash is the length of each dash and each gap."""
+    g = np.random.default_rng(seed)
+    step, span = .25, n - 2 * corner
+    k = int(span / step)
+    wave = min(90, k / 5)
+    # Each side's outer and inner edge, the same at both ends of its middle.
+    sides = [[t * swell * noise(k, wave, g) + t * grain * noise(k, 2.6, g) for _ in range(2)] for _ in range(4)]
+    d = ''
+
+    def at(i, which, u):
+        return np.clip(sides[i][which][int(round((u - corner) / step)) % k], -.25 * t, .25 * t)
+
+    def place(i, u, off):
+        return ((u, off), (n - off, u), (n - u, n - off), (off, n - u))[i]
+
+    if dash:
+        for i in range(4):
+            # Dashes sit in the middle of their share of the side, so none crosses a join.
+            for c in np.arange(corner + dash, n - corner, 2 * dash):
+                us = np.arange(c - dash / 2, c + dash / 2 + step / 2, step)
+                d += path([place(i, u, m - at(i, 0, u)) for u in us] + [place(i, u, m + t + at(i, 1, u)) for u in us[::-1]])
+        for i in range(4):
+            a, b = m, m + t
+            d += path([place(i, a + .5, a), place(i, corner - 1, a), place(i, corner - 1.2, b), place(i, b, b), place(i, a, b)])
+            d += path([place(i, n - a - .5, a), place(i, n - corner + 1, a), place(i, n - corner + 1.2, b), place(i, n - b, b)])
+    else:
+        for which, inset, r, sign in ((0, m, 1.3, -1), (1, m + t, .4, 1)):
+            d += path([place(i, u, inset + sign * at(i, which, u)) for i in range(4)
+                       for u in np.arange(inset + r, n - inset - r + step / 2, step)])
+        for i in range(4):
+            for _ in range(int(span * t * .05)):
+                u, off, r = g.uniform(corner + 1, n - corner - 1), m + g.uniform(.12, .88) * t, abs(g.normal(.13, .07)) + .05
+                x, y = place(i, u, off)
+                long = r * g.uniform(1, 2.4)
+                d += f'M{x - long:.2f} {y:.2f}L{x:.2f} {y - r:.2f}L{x + long:.2f} {y + r * .3:.2f}L{x:.2f} {y + r:.2f}Z'
+    rule = 'nonzero' if dash else 'evenodd'
+    return f"<svg xmlns='http://www.w3.org/2000/svg' width='{n}' height='{n}' viewBox='0 0 {n} {n}'><path fill='{colour}' fill-opacity='{alpha}' fill-rule='{rule}' d='{d}'/></svg>"
+
+
 if __name__ == '__main__':
     for name, args in {
         'ink-frame': (200, 46, 11),
@@ -83,3 +125,15 @@ if __name__ == '__main__':
     }.items():
         with open(f'{sys.argv[1]}/{name}.svg', 'w') as f:
             f.write(frame(*args))
+    for name, args in {
+        'ink-line': (120, 21),
+        'ink-line-red': (120, 21, '#a3182a'),
+        'ink-line-beige': (120, 21, '#f5f1e8'),
+        'ink-line-faint': (120, 21, INK, None, .35),
+        'ink-line-beige-faint': (120, 21, '#f5f1e8', None, .3),
+        'ink-dash': (56, 22, INK, 5, .45),
+        'ink-dash-beige': (56, 22, '#f5f1e8', 5, .5),
+        'ink-dash-purple': (56, 22, '#4a4063', 5),
+    }.items():
+        with open(f'{sys.argv[1]}/{name}.svg', 'w') as f:
+            f.write(line(*args))
