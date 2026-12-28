@@ -98,6 +98,7 @@ What someone sees when they open the link:
 ### Elsewhere on the site
 
 - **News:** a piece's entry links to its page instead of the top of the Portfolio. (REQ-writing-3 says "Art links to the portfolio"; a piece's page is the part of the Portfolio it now links to.)
+- **The RSS feed**, once it's on the site: a piece's entry links to its page too. Entries keep their own identity, so feed readers don't show old pieces as new when their links change.
 - **Unchanged:** the folders, rows, subfolders, their order, sizes and addresses; full screen; what the Portfolio's and subfolders' own links show.
 
 ### What Star sees in the editor (mock-up 8)
@@ -185,6 +186,7 @@ Full screen looks the same from a page as from the window (design-portfolio-full
 - Phones' share menus use the page's canonical address where there is one, so while the window is open that has to be the piece's.
 - The structured data and the pictures in the sitemap against the search engines' own current documentation, including pictures kept at another address (`cdn.sanity.io`).
 - One canonical address for each piece; every published piece with a picture in the sitemap once.
+- The feed and News both read each piece's web address: `ART_PATH` in `src/lib/feed.ts`, `FEED_ART_QUERY` in `src/lib/queries.ts` (it doesn't read the address yet) and `newsEntries` in `src/lib/stories/sharing.ts` (the feed is pull request 225).
 - Existing tests that name a piece's button in the row, News' link to `/portfolio`, or the editor's hidden web address change.
 
 ## Decisions for the lead and Star
