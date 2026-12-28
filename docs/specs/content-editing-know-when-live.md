@@ -10,7 +10,7 @@ derived-from:
   - docs-going-live#what-the-status-can-say: 304a28d99a6c
   - docs-editing-your-site#remove-something: f11ed0fde606
   - docs-going-live#publishing-several-things: c0109320afc8
-  - docs-going-live#where-view-on-site-goes: 5e3ba2185523
+  - docs-going-live#where-view-on-site-goes: 2750f3ed610e
 tests-commit:
   - 487c4b0486ec2cb6f5fc8131012edb836cbdfb76
 unlocks:

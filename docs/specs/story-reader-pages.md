@@ -17,10 +17,10 @@ derived-from:
   - docs-publishing-stories#mature-content-and-content-notes: 57e020ecac9a
   - docs-publishing-stories#start-a-new-story: 495b769709a1
   - docs-publishing-stories#add-a-chapter-to-a-story: 656607209cf4
-  - docs-going-live#in-search-results-and-link-previews: 3f0da32aad7d
+  - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
   - docs-publishing-stories#check-it-then-publish: 5cc9188892d4
-  - docs-previewing#which-page-you-see: f87aa1e0aaf4
-  - docs-going-live#where-view-on-site-goes: 5e3ba2185523
+  - docs-previewing#which-page-you-see: 6228ebc4a828
+  - docs-going-live#where-view-on-site-goes: 2750f3ed610e
   - story-story-reader-read-a-story: 033d16540d7d
   - story-story-reader-read-by-chapter: 8d31c3859be5
   - story-story-reader-find-and-share-a-story: ee6200751bf0

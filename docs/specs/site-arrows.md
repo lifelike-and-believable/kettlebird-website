@@ -11,9 +11,9 @@ derived-from:
   - docs-reading-comics#turn-pages: 1c80f1da7829
   - docs-reading-comics#see-all-the-pages-in-a-chapter: df122316bbee
   - docs-reading-comics#using-a-screen-reader-or-a-keyboard: 75dcab8ec343
-  - docs-viewing-artwork#find-a-piece: d768bb63e241
-  - docs-viewing-artwork#go-to-the-next-piece: a46a71bec73e
-  - docs-viewing-artwork#using-a-screen-reader-or-a-keyboard: 3e3a2a481749
+  - docs-viewing-artwork#find-a-piece: d2aa626d8af0
+  - docs-viewing-artwork#go-to-the-next-piece: 0c6fa709438e
+  - docs-viewing-artwork#using-a-screen-reader-or-a-keyboard: cbd4a6602c6b
   - story-comic-reader-play-controls: 62a27f4a8594
 tests-commit: 1068af420ddd5c5b9b8be59b738479b0ded0211d
 unlocks:

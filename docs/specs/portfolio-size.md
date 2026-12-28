@@ -2,10 +2,10 @@
 id: spec-portfolio-size
 status: implemented
 derived-from:
-  - design-portfolio-size#the-change: 9741c6cf65e9
+  - design-portfolio-size#the-change: f1a09806a6f9
   - design-portfolio-size#where-it-applies: 52dc3e5787ef
   - design-portfolio-size#states-and-errors: b4929bc3c2ed
-  - docs-viewing-artwork#find-a-piece: d768bb63e241
+  - docs-viewing-artwork#find-a-piece: d2aa626d8af0
   - docs-viewing-artwork#open-a-subfolder: 797eded3e6b1
   - docs-editing-your-site#subfolders: 5b9bb3c3e2aa
   - story-portfolio-folders-browse-the-folders: a8fb25e025c8

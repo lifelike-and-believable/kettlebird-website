@@ -2,22 +2,22 @@
 id: spec-portfolio-piece-pages
 status: implemented
 derived-from:
-  - design-portfolio-piece-pages#how-it-works: 000000000000
-  - design-portfolio-piece-pages#states-and-errors: 000000000000
-  - design-portfolio-piece-pages#accessibility: 000000000000
-  - design-portfolio-piece-pages#for-the-guides: 000000000000
-  - design-portfolio-piece-pages#what-this-replaces: 000000000000
-  - story-portfolio-a-page-for-each-piece: 000000000000
-  - docs-viewing-artwork#find-a-piece: 000000000000
-  - docs-viewing-artwork#look-at-a-piece: 000000000000
-  - docs-viewing-artwork#share-a-piece: 000000000000
-  - docs-viewing-artwork#see-a-piece-full-screen: 000000000000
-  - docs-viewing-artwork#go-to-the-next-piece: 000000000000
-  - docs-viewing-artwork#leave-full-screen: 000000000000
-  - docs-viewing-artwork#using-a-screen-reader-or-a-keyboard: 000000000000
-  - docs-editing-your-site#art: 000000000000
-  - docs-previewing#which-page-you-see: 000000000000
-  - docs-going-live#in-search-results-and-link-previews: 000000000000
+  - design-portfolio-piece-pages#how-it-works: 85bfd2cda4a6
+  - design-portfolio-piece-pages#states-and-errors: 810c31b050d9
+  - design-portfolio-piece-pages#accessibility: 5db592f49ee2
+  - design-portfolio-piece-pages#for-the-guides: bcd181e7257d
+  - design-portfolio-piece-pages#what-this-replaces: 15cfc2ffc74d
+  - story-portfolio-a-page-for-each-piece: db87fff158e5
+  - docs-viewing-artwork#find-a-piece: d2aa626d8af0
+  - docs-viewing-artwork#look-at-a-piece: f358716aa211
+  - docs-viewing-artwork#share-a-piece: 94951cbc7d91
+  - docs-viewing-artwork#see-a-piece-full-screen: 163c4bc17c0d
+  - docs-viewing-artwork#go-to-the-next-piece: 0c6fa709438e
+  - docs-viewing-artwork#leave-full-screen: 23beaa371fcc
+  - docs-viewing-artwork#using-a-screen-reader-or-a-keyboard: cbd4a6602c6b
+  - docs-editing-your-site#art: 4c9f749fc2af
+  - docs-previewing#which-page-you-see: 6228ebc4a828
+  - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
 tests-commit: 9104ca6fdf5e705236e8b00b54033b34a500b290
 unlocks:
   - tests/unit/gallery-lightbox.test.tsx: the dialog is gone (AC-13), so its keyboard test checks instead that a piece is a link to its page and that no dialog opens.

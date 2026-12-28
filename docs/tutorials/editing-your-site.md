@@ -3,12 +3,12 @@ id: tutorial-editing-your-site
 status: draft
 runner: manual
 derived-from:
-  - docs-editing-your-site#art: 8e0398a66773
+  - docs-editing-your-site#art: 4c9f749fc2af
   - docs-editing-your-site#shop: b33cdf34e074
   - docs-editing-your-site#commissions: 4fc1781e03fb
   - docs-editing-your-site#publish: 095e41b97127
   - docs-editing-your-site#remove-something: f11ed0fde606
-  - docs-editing-your-site#if-something-goes-wrong: 44c01a07022b
+  - docs-editing-your-site#if-something-goes-wrong: 8612ecdeb42f
 ---
 
 # Tutorial: find your way round the editor

@@ -11,8 +11,8 @@ derived-from:
   - design-site-search#for-the-guide: 427e5de90400
   - design-site-search#the-move-to-kettlebirdcom: 27b1a7c8de0f
   - design-site-search#states-and-errors: 6727f40383a9
-  - docs-going-live#in-search-results-and-link-previews: 3f0da32aad7d
-  - docs-editing-your-site#art: 8e0398a66773
+  - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
+  - docs-editing-your-site#art: 4c9f749fc2af
   - docs-site-settings#open-or-close-commissions: 319c23353ba8
   - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
   - docs-publishing-stories#mature-content-and-content-notes: 57e020ecac9a

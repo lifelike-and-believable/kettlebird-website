@@ -11,7 +11,7 @@ derived-from:
   - docs-reading-comics#share-a-page: 91c51c01056e
   - docs-reading-comics#using-a-screen-reader-or-a-keyboard: 75dcab8ec343
   - docs-reading-comics#if-something-doesnt-look-right: 167766a0e165
-  - docs-going-live#in-search-results-and-link-previews: 3f0da32aad7d
+  - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
   - story-comic-reader-newest-and-share: 2900c6fe8f4e
   - story-comic-reader-assistive-technology: 1db666e12004
 tests-commit:

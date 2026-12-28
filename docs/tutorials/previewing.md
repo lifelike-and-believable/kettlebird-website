@@ -3,7 +3,7 @@ id: tutorial-previewing
 status: draft
 runner: manual
 derived-from:
-  - docs-previewing#open-the-preview: 73fde7ecea04
+  - docs-previewing#open-the-preview: e7c06eea9beb
   - docs-previewing#what-the-preview-shows: b93065f22acc
   - docs-previewing#computer-and-phone: dca9dc4e088c
   - docs-previewing#after-you-publish: 39110c97c97a

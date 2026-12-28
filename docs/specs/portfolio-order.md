@@ -5,9 +5,9 @@ derived-from:
   - design-portfolio-order#on-the-site: 71064a8a6710
   - design-portfolio-order#in-the-editor: e726f1e55ff9
   - design-portfolio-order#words: 1476ebe79dcf
-  - docs-viewing-artwork#find-a-piece: d768bb63e241
+  - docs-viewing-artwork#find-a-piece: d2aa626d8af0
   - docs-viewing-artwork#open-a-subfolder: 797eded3e6b1
-  - docs-editing-your-site#art: 8e0398a66773
+  - docs-editing-your-site#art: 4c9f749fc2af
   - docs-editing-your-site#subfolders: 5b9bb3c3e2aa
 tests-commit: 72baa1906a104ea3d869dfa2847e6ff3d2d4e5b3
 unlocks:
