@@ -23,6 +23,7 @@ unlocks:
   - tests/e2e/comic-reader.spec.ts: design-comic-sheet-and-controls replaces the Previous page / Next page pair with four controls that keep their place when they can't be used (links without an address, `aria-disabled`). AC-9 and AC-10 now check that the first page's **Previous page** and the last page's **Next page** have no address, instead of being absent, and AC-16 reads a control's name from `aria-label` before its text. Recorded with docs/specs/comic-reader-sheet-and-controls.md.
   - tests/e2e/comic-reader.spec.ts: the AC-1 test checked for the "No Address" card after navigating away from /comics, so it could never pass; the checks now run on /comics before the click. The criterion is unchanged.
   - tests/e2e/comic-reader.spec.ts: runs in a 900 × 800 window, narrower than the width at which pages pair (comic-reader-spread-and-flip AC-3), so it still checks one page at a time; Playwright's default 1280 × 720 now shows two. The criteria are unchanged.
+  - tests/e2e/comic-reader.spec.ts: adds a test that the series page's cover opens the first page, as **Start reading** does (AC-19). No existing test changes.
 ---
 
 # Comic reader: start reading and turn pages
@@ -65,6 +66,7 @@ Source: the sections of the fans' guide (docs-reading-comics) that describe each
 | AC-16 | The series page and a reader page have no serious or critical axe issues, and every link and button is reachable with Tab. | test: e2e "accessibility" | docs-reading-comics#using-a-screen-reader-or-a-keyboard, story-comic-reader-assistive-technology |
 | AC-17 | The editor has a Chapter type (series, number, optional title, pages with alt text and panel regions); a series' web address is required. | command: `npm run check` in `sanity-studio/` (schema compiles); review of the schema files | design-comic-start-reading#what-star-enters |
 | AC-18 | A runnable tutorial walks a fan from **Comics** to the second chapter. | command: `node .rfr/checks/tutorial-run.mjs . --base-url <preview>` | process stage 12 |
+| AC-19 | On a series with pages, choosing the cover (or the panel that stands in for a missing one) opens the same page as **Start reading**. Only the picture is the link, not the space beside it. Keyboards and screen readers get **Start reading** alone, never a second link to the same page. A series with no pages has a cover that isn't a link. | test: e2e "the cover starts the comic" | story-comic-reader-start-reading |
 
 ## Scope
 
@@ -102,3 +104,4 @@ Source: the sections of the fans' guide (docs-reading-comics) that describe each
 
 - Removing `comicPage` and `comicSeries.pages` is a schema change, safe only because the dataset is empty (checked 2026-11-01). If content appears first, this needs a migration.
 - Adds the project's first test setup (Vitest, Playwright) and a `test` script that runs them; `npm run check` keeps `astro check`.
+- The cover is a link too (AC-19, the lead's report, 2026-12-28: "I find myself instinctively clicking on the comic preview image"). It is hidden from screen readers and skipped by Tab because **Start reading** is beside it, as the covers on **Writing** already are; the cover's empty alternative text (design-comic-start-reading, "Accessibility") stands.
