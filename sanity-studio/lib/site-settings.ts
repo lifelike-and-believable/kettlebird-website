@@ -35,7 +35,7 @@ export const SETTINGS_FIELDS: Record<string, Record<string, FieldText>> = {
     artistText: { label: 'Artist text', description: "A sentence or two about you, under the home page's social links, beside your portrait (from About page). Leave a blank line between paragraphs. Don't mention whether commissions are open: the Commissions page says that, and changes when you do. Leave empty to leave the block out." },
   },
   contactSettings: {
-    email: { label: 'Contact email', description: "Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the Commissions page's buttons." },
+    email: { label: 'Contact email', description: "Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the email link on the Commissions page." },
     links: { label: 'Social links', description: "Shown in this order on the home page, in every page's footer, and on the about page. Choose a link to change it; drag to reorder; Remove to take one away." },
     linkName: { label: 'Name', description: 'As it shows on the button, like "Instagram".' },
     linkUrl: { label: 'Link', description: "The page it opens. Copy it from your browser's address bar." },

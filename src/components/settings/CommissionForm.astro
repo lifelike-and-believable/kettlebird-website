@@ -16,10 +16,10 @@ const { types, email } = Astro.props;
 
 <section class="request" id="request" aria-labelledby="request-heading">
   <h2 class="request__heading" id="request-heading">Request a commission</h2>
-  <noscript><p class="request__lead">This form needs JavaScript. You can email me instead, with the button above.</p></noscript>
+  <noscript><p class="request__lead">This form needs JavaScript. You can send an email instead.</p></noscript>
 
   <form class="request__form" action="/api/commission-request" method="post" enctype="multipart/form-data" novalidate hidden data-email={email}>
-    <p class="request__lead">Tell me what you have in mind. Everything is needed unless it says optional.</p>
+    <p class="request__lead">Everything is needed unless it says optional.</p>
 
     <div class="request__pair">
       <div class="field">

@@ -88,21 +88,20 @@ export function linkColour(index: number): string {
   return COLOURS[index % COLOURS.length];
 }
 
-export interface CommissionsView { open: boolean; heading: string; note: string; intro: string; showOrdering: boolean; outro: string }
+export interface CommissionsView { open: boolean; heading: string; note: string; showOrdering: boolean; outro: string }
 
 /** What the Commissions page says, open or closed (AC-7). */
 export function commissionsView(s: Settings): CommissionsView {
   if (s.commissions.open) {
-    return { open: true, heading: 'Commissions are open.', note: 'Email me to get started.', intro: '', showOrdering: true, outro: '' };
+    return { open: true, heading: 'Commissions are open.', note: '', showOrdering: true, outro: '' };
   }
   return {
     open: false,
     heading: 'Commissions are closed.',
     note: s.commissions.note,
-    intro: 'These are the kinds of commission I take, for when they open again.',
     showOrdering: false,
     outro: s.contact.links.length
-      ? 'Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page.'
+      ? 'To hear when they open, follow me on the social links at the bottom of the page.'
       : '',
   };
 }
