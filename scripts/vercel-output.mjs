@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // After `astro build` (Vercel adapter) and the editor's build: copy the editor into the deployed files,
-// and add vercel.json's headers and rewrites to the adapter's routing, which Vercel uses instead of
+// and add vercel.json's headers, rewrites and redirects to the adapter's routing, which Vercel uses instead of
 // vercel.json. Spec: docs/specs/content-editing-preview.md (AC-12).
 // Usage: node --experimental-strip-types scripts/vercel-output.mjs
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
