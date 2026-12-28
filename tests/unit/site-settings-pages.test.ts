@@ -18,36 +18,34 @@ const TYPES = [{ name: 'Full colour illustration', priceRange: '$80–150', desc
 const count = (html: string, text: string) => html.split(text).length - 1;
 
 describe('content-editing-site-settings#AC-7 commissions', () => {
-  it('open: green banner with Contact me, and the page as now', async () => {
+  it('open: green banner, and one email link, in How it works', async () => {
     const html = await render(CommissionsContent, { settings: settings({ contactSettings: { email: 'star@example.com', links: [{ name: 'Bluesky', url: 'https://bsky.app' }] } }), types: TYPES });
     expect(html).toContain('status-banner--open');
-    expect(html).toMatch(/Commissions are open\.<\/strong>\s*Email me to get started\./);
+    expect(html).toMatch(/Commissions are open\.<\/strong>\s*<\/p>/);
     expect(html).toMatch(/class="status-banner__dot" aria-hidden="true"/);
-    expect(html).toMatch(/href="mailto:star@example\.com"[^>]*>\s*Contact me/);
     expect(html).toContain('How it works');
-    expect(html).toContain('Ready to order?');
-    expect(html).toMatch(/Email me to get started\s*<svg/);
-    expect(count(html, 'mailto:star@example.com')).toBe(2);
+    expect(html).toMatch(/<a[^>]*href="mailto:star@example\.com"[^>]*>email me<\/a>/);
+    for (const gone of ['Contact me', 'Ready to order?', 'Email me to get started']) expect(html).not.toContain(gone);
+    expect(count(html, 'mailto:star@example.com')).toBe(1);
     expect(html).toContain('Full colour illustration');
-    expect(html).not.toContain('for when they open again');
     expect(html).not.toContain('Commissions are closed');
   });
   it('closed: orange banner with the note, types and prices, and no way to order', async () => {
     const html = await render(CommissionsContent, { settings: settings({ commissionSettings: { status: 'closed', note: 'Back in March.' } }), types: TYPES });
     expect(html).toContain('status-banner--closed');
     expect(html).toMatch(/Commissions are closed\.<\/strong>\s*Back in March\./);
-    expect(html).toContain('These are the kinds of commission I take, for when they open again.');
     expect(html).toContain('Full colour illustration');
     expect(html).toContain('$80–150');
     expect(html).not.toContain('How it works');
-    expect(html).not.toContain('Ready to order?');
+    expect(html).not.toContain('Request a commission');
     expect(html).not.toContain('mailto:');
     expect(html).not.toContain('Contact me');
-    expect(html).toContain('Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page.');
+    expect(html).toContain('To hear when they open, follow me on the social links at the bottom of the page.');
+    expect(count(html, 'Commissions are closed')).toBe(1);
   });
   it('closed with no links or note: no closing sentence, no note', async () => {
     const html = await render(CommissionsContent, { settings: settings({ commissionSettings: { status: 'closed' }, contactSettings: { email: 'a@b.co', links: [] } }), types: [] });
-    expect(html).not.toContain('Commissions are closed for now');
+    expect(html).not.toContain('To hear when they open');
     expect(html).toMatch(/Commissions are closed\.<\/strong>\s*<\/p>/);
   });
 });

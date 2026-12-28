@@ -36,7 +36,7 @@ test('content-editing-preview#AC-3 AC-5 preview pages: closing commissions', asy
   await expect(page.getByText('Back in March.')).toBeVisible();
   expect(await info(page)).toEqual({
     name: 'the Commissions page',
-    notes: ['Removed from the page: How it works, Ready to order? and the commission email buttons'],
+    notes: ['Removed from the page: How it works, the request form and the email link'],
   });
   // The public page still shows what's published.
   await page.goto('/commissions');

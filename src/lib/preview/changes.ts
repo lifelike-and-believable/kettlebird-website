@@ -66,7 +66,7 @@ export function previewChanges(published: RawDoc | undefined, draft: RawDoc, con
     }
   }
   if (published?.status === 'open' && draft._type === 'commissionSettings' && draft.status === 'closed') {
-    notes.push('Removed from the page: How it works, Ready to order? and the commission email buttons');
+    notes.push('Removed from the page: How it works, the request form and the email link');
   }
   if (context.otherSections?.length) notes.push(`Also in: ${context.otherSections.join(', ')}`);
   if (context.seriesUnpublished) notes.push("The series isn't published yet; it's shown as it will be.");

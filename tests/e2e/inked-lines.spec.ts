@@ -73,7 +73,7 @@ test('site-inked-lines#AC-2 AC-3 boxes and tags', async ({ page }) => {
     for (const name of ['share', 'clipboard']) Object.defineProperty(navigator, name, { value: undefined, configurable: true });
   });
   const boxes: [string, string[]][] = [
-    ['/commissions', ['.request', '.field input', '.field textarea', '.status-banner', '.step', '.cta-block']],
+    ['/commissions', ['.request', '.field input', '.field textarea', '.status-banner', '.step']],
     ['/about', ['.contact-block']],
     ['/writing', ['.work-card']],
     ['/comics', ['.series-card']],

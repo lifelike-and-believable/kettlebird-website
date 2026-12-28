@@ -4,7 +4,7 @@ status: draft
 runner: manual
 derived-from:
   - docs-previewing#open-the-preview: e7c06eea9beb
-  - docs-previewing#what-the-preview-shows: b93065f22acc
+  - docs-previewing#what-the-preview-shows: b8c11ada6969
   - docs-previewing#computer-and-phone: dca9dc4e088c
   - docs-previewing#after-you-publish: 39110c97c97a
   - docs-previewing#if-the-preview-cant-show-something: dc90fdc49e7e
@@ -25,7 +25,7 @@ You'll preview a Site settings change and an art piece, at computer and phone wi
 
 1. Open `/studio` and sign in. Choose **Site settings**, then **Commissions**. At the top of the item, above the fields, there's **Preview**. Beside **Publish** there's no Preview.
 2. Choose **Preview**. A second pane opens beside the form, and the menu and list narrow. Above the page: "Preview of the Commissions page · Updated just now", **Computer** and **Phone**, and "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published." The button at the top of the item now reads **Hide preview**.
-3. Choose **Closed** and write "Back in March." in **Note when closed**. Wait a second or two: the page dims, then shows the orange banner with a dashed outline, and a yellow line reads "Removed from the page: How it works, Ready to order? and the commission email buttons". Open the public Commissions page in another tab: it's still open.
+3. Choose **Closed** and write "Back in March." in **Note when closed**. Wait a second or two: the page dims, then shows the orange banner with a dashed outline, and a yellow line reads "Removed from the page: How it works, the request form and the email link". Open the public Commissions page in another tab: it's still open.
 4. Choose **Phone**: the page is shown at a phone's width. Choose **Computer** again. Point at a link in the preview: it says "Links don't work in the preview", and choosing it does nothing.
 5. Choose **Hide preview**. The preview closes and the menu and list widen. Choose **Preview** again: it opens at the width you chose last.
 6. Put **Commissions are…** back to **Open**, clear the note, and wait: the outline and the yellow line go.

@@ -4,7 +4,7 @@ status: implemented
 derived-from:
   - design-inked-buttons#the-line: 7f4b2213cdde
   - design-inked-buttons#the-states: 42393835b66e
-  - design-inked-buttons#where-it-applies: 4471bffa6532
+  - design-inked-buttons#where-it-applies: 9d0c70fadf5c
   - design-inked-buttons#states-and-errors: e6108af6ae3c
   - design-inked-buttons#accessibility: b5047865f7d6
   - design-inked-buttons#what-this-replaces: 8be33096b6f5
@@ -34,7 +34,7 @@ The site's bordered buttons are drawn eight separate ways, with ruled borders an
 
 ## Acceptance criteria
 
-"The outlined buttons" are **Back to Portfolio**, **Full screen** and **Share this piece** on a piece's page; the arrows of the Portfolio's rows; the comic reader's four controls, **All pages**, **Panel by panel**, **Page size**, **Share this page** and edge arrows; a story's **Previous chapter**, **Chapters** and **Next chapter**; and **Add pictures** and **Remove** on the commission request form. "The filled buttons" are **Read** and **Read it** on Writing, **Buy on Ko-fi** in the shop and **Contact me** on Commissions. "Cream" is `rgba(245, 241, 232, 0.85)`, "yellow" is `rgba(255, 210, 87, 0.8)`, "ink" is `#2b2b2b` and "beige" is `#f5f1e8`.
+"The outlined buttons" are **Back to Portfolio**, **Full screen** and **Share this piece** on a piece's page; the arrows of the Portfolio's rows; the comic reader's four controls, **All pages**, **Panel by panel**, **Page size**, **Share this page** and edge arrows; a story's **Previous chapter**, **Chapters** and **Next chapter**; and **Add pictures** and **Remove** on the commission request form. "The filled buttons" are **Read** and **Read it** on Writing, and **Buy on Ko-fi** in the shop. "Cream" is `rgba(245, 241, 232, 0.85)`, "yellow" is `rgba(255, 210, 87, 0.8)`, "ink" is `#2b2b2b` and "beige" is `#f5f1e8`.
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|

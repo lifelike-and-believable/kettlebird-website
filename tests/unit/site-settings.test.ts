@@ -74,7 +74,7 @@ describe('content-editing-site-settings#AC-2 AC-5 fields', () => {
     expect(SETTINGS_FIELDS.homePage.artistText.description).toMatch(/^A sentence or two about you, under the home page's social links, beside your portrait \(from About page\)\./);
     expect(SETTINGS_FIELDS.contactSettings.email).toEqual({
       label: 'Contact email',
-      description: "Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the Commissions page's buttons.",
+      description: "Where every email button on the site sends people: the footer's Contact, the about page's Get in touch, and the email link on the Commissions page.",
     });
     expect(SETTINGS_FIELDS.contactSettings.links.label).toBe('Social links');
     expect(SETTINGS_FIELDS.contactSettings.links.description).toBe("Shown in this order on the home page, in every page's footer, and on the about page. Choose a link to change it; drag to reorder; Remove to take one away.");
@@ -194,15 +194,14 @@ describe('content-editing-site-settings#AC-12 text', () => {
 describe('content-editing-site-settings#AC-7 AC-8 commissions view and about view', () => {
   it('says open or closed as the design does', () => {
     const open = commissionsView(readSettings({}));
-    expect(open).toEqual({ open: true, heading: 'Commissions are open.', note: 'Email me to get started.', intro: '', showOrdering: true, outro: '' });
+    expect(open).toEqual({ open: true, heading: 'Commissions are open.', note: '', showOrdering: true, outro: '' });
     const closed = commissionsView(readSettings({ commissionSettings: { status: 'closed', note: 'Back in March.' } }));
     expect(closed).toEqual({
       open: false,
       heading: 'Commissions are closed.',
       note: 'Back in March.',
-      intro: 'These are the kinds of commission I take, for when they open again.',
       showOrdering: false,
-      outro: 'Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page.',
+      outro: 'To hear when they open, follow me on the social links at the bottom of the page.',
     });
     const noLinks = commissionsView(readSettings({ commissionSettings: { status: 'closed' }, contactSettings: { email: 'a@b.co', links: [] } }));
     expect(noLinks.outro).toBe('');

@@ -71,7 +71,7 @@ test('site-inked-buttons#AC-1 AC-2 AC-6 AC-8 outlined', async ({ page }) => {
 });
 
 test('site-inked-buttons#AC-1 AC-3 AC-4 filled', async ({ page }) => {
-  for (const [path, name] of [['/writing', 'Read'], ['/writing', 'Read it'], ['/commissions', 'Contact me']] as const) {
+  for (const [path, name] of [['/writing', 'Read'], ['/writing', 'Read it']] as const) {
     await open(page, path);
     const l = page.getByRole('link', { name, exact: true }).first();
     await l.scrollIntoViewIfNeeded();

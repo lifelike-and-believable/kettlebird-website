@@ -22,4 +22,5 @@ As a commission client, I want to send Star my idea, with my reference pictures,
 - Star gets the request as an email with my pictures, and replying to it reaches me.
 - Star can also get a short alert on Discord when a request arrives. It has none of my words, my name or my address.
 - I'm told that my request was sent, or that it wasn't and how to reach Star instead.
+- The page asks for one thing: fill out the form or, if I'd rather, email. It says that once, and tells me what happens after I ask.
 - While commissions are closed, there's no form.

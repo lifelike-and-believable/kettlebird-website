@@ -2,7 +2,7 @@
 id: spec-content-editing-preview
 status: implemented
 derived-from:
-  - design-preview#flow: 6016502b9db5
+  - design-preview#flow: 18da4abb5060
   - design-preview#how-it-works: 11a7966f162b
   - design-preview#states-and-errors: 1ef10d577e15
   - design-preview#which-page-the-preview-shows-and-where-it-scrolls: 4afc5020100a
@@ -11,7 +11,7 @@ derived-from:
   - docs-previewing#open-the-preview: e7c06eea9beb
   - docs-previewing#computer-and-phone: dca9dc4e088c
   - docs-previewing#after-you-publish: 39110c97c97a
-  - docs-previewing#what-the-preview-shows: b93065f22acc
+  - docs-previewing#what-the-preview-shows: b8c11ada6969
   - docs-previewing#if-the-preview-cant-show-something: dc90fdc49e7e
   - docs-previewing#which-page-you-see: 6228ebc4a828
   - story-content-editing-preview: be2784e6f165
@@ -46,7 +46,7 @@ Source: the sections of the guide (docs-previewing) that describe each behaviour
 | AC-2 | The preview shows `/preview/<kind>/<id>` from the site in a frame, at **Computer** (1280 px wide, scaled to fit) or **Phone** (375 px, full size), with the choice remembered; above it, the page's name and "Updated just now" (refreshed with each update), and the fixed line "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published." After **Publish**, the line turns green and reads "Published. The site matches this preview once the status at the top right says Live." | test: unit "preview pane text"; manual | docs-previewing#open-the-preview, docs-previewing#computer-and-phone, docs-previewing#after-you-publish |
 | AC-3 | The preview page is the site's own page, made by the same components, from published content with only this item's draft in place of its published version. The one exception: a chapter whose series has never been published also uses the series' draft, and says "The series isn't published yet; it's shown as it will be." | test: unit "overlay"; e2e "preview pages" | docs-previewing#what-the-preview-shows, docs-previewing#if-the-preview-cant-show-something |
 | AC-4 | The page, and where it scrolls, follow the design's table: art piece (portfolio, first section, carousel at the piece; **Show its page** shows its page: portfolio-piece-pages AC-20), chapter (the reader at the open page, or page 1), series, Commissions, About page (the changed part), Home page (the artist text), Contact and social links (the links and footer), story, product, commission type. | test: unit "preview targets"; e2e "preview pages" | docs-previewing#which-page-you-see |
-| AC-5 | Each changed top-level part is outlined in dashes; changes the page can't show (alt text, the contact email, panel regions) and removals ("Removed: Instagram link", "Removed from the page: How it works") are listed in the yellow line; an art piece's other sections are named ("Also in: Featured"). | test: unit "changes"; e2e "preview pages" | docs-previewing#what-the-preview-shows |
+| AC-5 | Each changed top-level part is outlined in dashes; changes the page can't show (alt text, the contact email, panel regions) and removals ("Removed: Instagram link", "Removed from the page: How it works, the request form and the email link") are listed in the yellow line; an art piece's other sections are named ("Also in: Featured"). | test: unit "changes"; e2e "preview pages" | docs-previewing#what-the-preview-shows |
 | AC-6 | The preview catches up after Star pauses, once the draft is saved (about one to two seconds); the old preview stays, dimmed, until the new one has loaded; "Preview updated" is announced politely only then. | test: unit "update timing"; manual | docs-previewing#what-the-preview-shows, docs-previewing#if-the-preview-cant-show-something |
 | AC-7 | Links in the preview don't navigate; pointing at one says "Links don't work in the preview". The preview page never scrolls the editor or takes focus from the form. | test: e2e "preview pages"; manual | docs-previewing#computer-and-phone |
 | AC-8 | Without a valid key, `/preview/…` answers **Page not found** (404). The key is a Sanity preview secret the editor creates when the preview opens, valid for an hour and renewed while it's open. Preview pages send `Cache-Control: private, no-store`, `X-Robots-Tag: noindex, nofollow` and `Referrer-Policy: no-referrer`. | test: unit "access"; e2e "access and headers" | story-content-editing-preview |

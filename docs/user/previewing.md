@@ -6,7 +6,7 @@ derived-from:
   - design-help-links#the-help-page: 9b6650022c9f
   - design-portfolio-piece-pages#for-the-guides: bcd181e7257d
   - design-preview#how-it-works: 11a7966f162b
-  - design-preview#flow: 6016502b9db5
+  - design-preview#flow: 18da4abb5060
   - design-preview#which-page-the-preview-shows-and-where-it-scrolls: 4afc5020100a
   - design-preview#states-and-errors: 1ef10d577e15
   - story-content-editing-preview: be2784e6f165
@@ -42,7 +42,7 @@ To close it, choose **Hide preview**, where **Preview** was. The menu and list w
 
 - Your changes, outlined. The parts you've changed have a dashed outline, so you can find them at a glance: a whole part, like the picture, the title or your bio, even if you changed one word in it. The outline isn't on the real site.
 - Only this item's changes. Everything else on the page is as it is on the site now. If you're halfway through your bio in another tab, it doesn't show up while you preview a comic page. The preview shows exactly what **Publish** on this item will do.
-- Changes the page can't show. Some changes don't appear on the page itself, like alt text, or something you removed. These are listed in a yellow line under the top line, for example "Not visible on the page: alt text", "Removed: Instagram link" or "Removed from the page: How it works". Check them in the form.
+- Changes the page can't show. Some changes don't appear on the page itself, like alt text, or something you removed. These are listed in a yellow line under the top line, for example "Not visible on the page: alt text", "Removed: Instagram link" or "Removed from the page: How it works, the request form and the email link". Check them in the form.
 
 As you type, change a picture or move a crop, the preview catches up, usually a second or two after you pause. "Updated just now" refreshes when it has.
 

@@ -5,7 +5,7 @@ import type { PreviewKind } from './targets';
 const part = (name: string) => `[data-part="${name}"]`;
 
 const FIELD_PARTS: Partial<Record<PreviewKind, Record<string, string>>> = {
-  commissionSettings: { status: 'commission-banner', note: 'commission-banner' },
+  commissionSettings: { status: 'commission-banner', note: 'commission-banner', topPicture: 'commission-picture' },
   homePage: { artistText: 'artist-text' },
   contactSettings: { links: 'social-links' },
   aboutPage: { portrait: 'about-portrait', bio: 'about-bio', statement: 'about-statement', facts: 'about-facts' },

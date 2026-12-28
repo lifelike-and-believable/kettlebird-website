@@ -19,7 +19,7 @@ The page lists each commission type, in Star's chosen order, with its name, pric
 
 ## REQ-commissions-3: How ordering works
 
-The page explains the steps of a commission (email, invoice and deposit, sketch approval, delivery) and ends with the request form and an email link to start one.
+The page explains the steps of a commission (getting in touch by the request form or by email, invoice and deposit, sketch approval, delivery), says how to ask only once, and ends with the form.
 
 ## REQ-commissions-4: Requesting a commission
 

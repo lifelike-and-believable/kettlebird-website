@@ -2,20 +2,28 @@
 // starting values for the fixture build (KETTLEBIRD_FIXTURES=1) and whenever Sanity can't be reached
 // (content-editing-site-settings AC-6; REQ-site-5).
 import { sanityClient, urlFor } from './sanity';
-import { readSettings, type Picture, type RawSettings, type Settings } from './site-settings';
+import { readSettings, TOP_PICTURE_WIDTHS, type Picture, type RawSettings, type Settings } from './site-settings';
 
 const TYPES = ['commissionSettings', 'aboutPage', 'homePage', 'contactSettings'];
 const QUERY = '*[_id in $ids]';
 const PORTRAIT_WIDTH = 640;
 
-/** A Sanity image as a picture, keeping its shape from the asset's id (image-<id>-<w>x<h>-<ext>). */
-export function picture(image: unknown): Picture | null {
+export { TOP_PICTURE_WIDTHS };
+
+/**
+ * A Sanity image as a picture, keeping its shape from the asset's id (image-<id>-<w>x<h>-<ext>). With `widths`, it's
+ * offered in each of them up to its own (commissions-picture AC-4).
+ */
+export function picture(image: unknown, widths?: number[]): Picture | null {
   const ref = (image as { asset?: { _ref?: string } }).asset?._ref ?? '';
   const size = /-(\d+)x(\d+)-/.exec(ref);
   if (!size) return null;
   const [w, h] = [Number(size[1]), Number(size[2])];
-  const width = Math.min(PORTRAIT_WIDTH, w);
-  return { src: urlFor(image as object).width(width).fit('max').auto('format').url(), width, height: Math.round((h * width) / w) };
+  const width = Math.min(widths ? Math.max(...widths) : PORTRAIT_WIDTH, w);
+  const at = (size: number) => urlFor(image as object).width(size).fit('max').auto('format').url();
+  const shown = { src: at(width), width, height: Math.round((h * width) / w) };
+  if (!widths) return shown;
+  return { ...shown, srcset: [...widths.filter((size) => size < width), width].map((size) => `${at(size)} ${size}w`).join(', ') };
 }
 
 let cache: Promise<Settings> | undefined;

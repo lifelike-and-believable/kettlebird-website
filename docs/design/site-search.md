@@ -15,7 +15,7 @@ derived-from:
   - design-comic-share-and-announce#for-the-spec-to-check: 65d1bf8d2414
   - design-story-mature-content#the-change: 23eafbff95f4
   - design-help-links: 333e2d238e6a
-  - design-preview: 7c72963f73e7
+  - design-preview: e52dc9d19202
 ---
 
 # Search engines and link previews: design

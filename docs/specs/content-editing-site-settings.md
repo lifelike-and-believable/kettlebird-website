@@ -3,17 +3,17 @@ id: spec-content-editing-site-settings
 status: implemented
 derived-from:
   - design-site-settings#flow: 057431850691
-  - design-site-settings#fields: ef6bb1525451
+  - design-site-settings#fields: d37e13071dbc
   - design-site-settings#states-and-errors: 77a40c91e4c3
-  - design-site-settings#what-changes-on-the-site: 8b3aacf39b4d
+  - design-site-settings#what-changes-on-the-site: b014f1d67500
   - design-site-settings#accessibility: 35ae42e85c3b
   - design-site-settings#for-the-spec-to-check: 980b27642e95
   - design-know-when-live: b7f62b452b90
   - docs-editing-your-site#site-settings: ce06254d5b64
-  - docs-site-settings#open-or-close-commissions: 319c23353ba8
+  - docs-site-settings#open-or-close-commissions: b4f2fb316546
   - docs-site-settings#your-about-page: b0c8d2ba279d
   - docs-site-settings#the-home-page: 84165fe26b5d
-  - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
+  - docs-site-settings#your-contact-email-and-social-links: a536442fd17e
   - docs-site-settings#if-something-goes-wrong: 442ab49781fe
   - docs-site-settings#before-you-start-check-your-quick-facts: b0697feedfef
   - docs-site-settings#writing-the-text: 835cf6493cc7
@@ -55,11 +55,11 @@ Source: the sections of the guides (docs-site-settings, docs-editing-your-site, 
 | AC-4 | While an item has errors, **Publish** is blocked, a box at the top reads "Fix this before publishing:" with one line per problem (a link's problem starts with its name, like "Instagram: the link isn't a web address"), and a badge beside **Publish** reads "1 thing to fix before publishing" (or "N things"). Other items publish as usual. | test: unit "summary"; manual | docs-site-settings#if-something-goes-wrong |
 | AC-5 | Facts and links are edited in Sanity's dialog; their rows read "Label · Value" and "Name · Link", can be dragged (also by keyboard) and removed; the add buttons read **+ Add a fact** and **+ Add a link**. | test: unit "fields" (labels, previews); manual | docs-site-settings#your-about-page, docs-site-settings#your-contact-email-and-social-links |
 | AC-6 | Each item starts with today's site: commissions open with no note; the four quick facts; no portrait, bio, statement or home text; the contact email; the four social links, with Ko-fi named "Ko-fi" (amended 2026-12-04 at the lead's request: it was "Ko-fi ☕"). Until an item is published, or if it's missing, the site uses these same values. | test: unit "starting values" | docs-site-settings#before-you-start-check-your-quick-facts, docs-site-settings#your-contact-email-and-social-links |
-| AC-7 | Commissions page. **Open:** a green banner "Commissions are open. Email me to get started." with **Contact me**, then the page as now. **Closed:** an orange banner "Commissions are closed." and the note; "These are the kinds of commission I take, for when they open again."; the types and prices; no How it works, Ready to order? or commission email buttons; at the end "Commissions are closed for now. To hear when they open, follow me on the social links at the bottom of the page." (left out with no links). The dot is hidden from screen readers. | test: unit "commissions view"; e2e "commissions" | docs-site-settings#open-or-close-commissions |
+| AC-7 | Commissions page. **Open:** a green banner "Commissions are open." (amended 2026-12-28 at the lead's request; the rest of the page is commission-request-form AC-15). **Closed:** an orange banner "Commissions are closed." and the note; the types and prices; no How it works, form or email link; at the end "To hear when they open, follow me on the social links at the bottom of the page." (left out with no links). The dot is hidden from screen readers. | test: unit "commissions view"; e2e "commissions" | docs-site-settings#open-or-close-commissions |
 | AC-8 | About page: the portrait (with its alt text, or as decoration without it), **Hello!**, **The Work** and **At a glance** appear only when filled in; **About the Artist** and **Get in touch** always appear. Get in touch reads "For commission inquiries, collaboration ideas, or just to say hi:" while open and "To ask about collaborations, or just to say hi:" while closed. Headings keep their order. | test: unit "about view"; e2e "about" | docs-site-settings#your-about-page, docs-site-settings#open-or-close-commissions |
 | AC-9 | Home page: the artist text, under the social links, with the portrait beside it if there is one; nothing when the text is empty. | test: unit "home view"; e2e "home" | docs-site-settings#the-home-page |
 | AC-10 | Social links come from the one list, in order, on the home page's row, every page's footer and the about page; they open in a new tab; their colours go green, yellow, orange, pink and repeat; with no links, the home row and the footer's **Connect** heading are left out. | test: unit "links"; e2e "links" | docs-site-settings#your-contact-email-and-social-links |
-| AC-11 | The contact email is used by every email button and link: the footer's Contact, the about page's Get in touch, and the Commissions page's buttons. | test: e2e "email" | docs-site-settings#your-contact-email-and-social-links |
+| AC-11 | The contact email is used by every email button and link: the footer's Contact, the about page's Get in touch, and the Commissions page's email link. | test: e2e "email" | docs-site-settings#your-contact-email-and-social-links |
 | AC-12 | Text is plain; blank lines separate paragraphs; text made only of spaces counts as empty. | test: unit "text" | docs-site-settings#writing-the-text |
 | AC-13 | Publishing any of the four items starts a site update and counts as the latest change; **View on site** opens the Commissions page, the about page, or the home page (for Home page, and for Contact and social links). | test: unit "live status" | docs-going-live#after-you-publish, docs-going-live#where-view-on-site-goes |
 
