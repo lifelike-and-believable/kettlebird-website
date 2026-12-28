@@ -60,7 +60,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
                 {(work.genres.length > 0 || mature) && (
                   <ul class="tag-list" aria-label="About this story">
                     {work.genres.map((g, i) => (
-                      <li class="tag" style={`background: var(${GENRE_COLORS[i % GENRE_COLORS.length]})`}>{g}</li>
+                      <li class="tag" style={`background-color: var(${GENRE_COLORS[i % GENRE_COLORS.length]})`}>{g}</li>
                     ))}
                     {mature && <li class="tag tag--mature">{mature}</li>}
                   </ul>
@@ -91,6 +91,8 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
   .work-card__title a { color: inherit; }
   .work-card__line { margin: 0.25rem 0; font-family: 'DM Mono', monospace; font-size: 0.9rem; }
   .tag--mature { background: var(--color-beige); }
+  /* The colour stays inside the line; on the item, because each background above and below sets it back. */
+  li.tag { background-clip: padding-box; }
   .work-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
   .work-card__also { font-family: 'Nunito', sans-serif; font-weight: 700; color: var(--color-ink); }
   .work-card__cover a { display: block; height: 100%; }
@@ -125,6 +127,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
     gap: 1.5rem;
     padding: 5rem 1rem;
     border: 3px dashed var(--color-dark-purple, #4a4063);
+    border-image: var(--ink-dash-purple);
     text-align: center;
   }
 
@@ -156,7 +159,9 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
     grid-template-columns: 160px minmax(0, 1fr);
     gap: 1.5rem;
     border: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     background: var(--color-beige, #f5f1e8);
+    background-clip: padding-box;
     transition: transform 0.2s, box-shadow 0.2s;
   }
 
@@ -169,6 +174,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
     aspect-ratio: 5/7;
     overflow: hidden;
     border-right: 3px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
     flex-shrink: 0;
   }
 
@@ -219,6 +225,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
     font-weight: 700;
     padding: 0.2rem 0.6rem;
     border: 2px solid var(--color-ink, #2b2b2b);
+    border-image: var(--ink-line);
   }
 
   .work-card__excerpt {
@@ -251,6 +258,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/writing');
     .work-card__cover {
       border-right: none;
       border-bottom: 3px solid var(--color-ink, #2b2b2b);
+      border-image: var(--ink-line);
       aspect-ratio: 16/9;
     }
 

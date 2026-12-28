@@ -1162,8 +1162,10 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     width: 100%;
     min-height: 44px;
     padding: 0.4rem;
-    border: 2px solid var(--color-ink);
+    border: 3px solid var(--color-ink);
+    border-image: var(--ink-line);
     background: #fff;
+    background-clip: padding-box;
     font-family: 'DM Mono', monospace;
     font-size: 0.85rem;
   }
@@ -1286,8 +1288,10 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
     max-height: calc(100vh - 7rem);
     overflow-y: auto;
     padding: 0.5rem 0;
-    border: 2px solid var(--color-ink);
+    border: 3px solid var(--color-ink);
+    border-image: var(--ink-line);
     background: var(--color-beige);
+    background-clip: padding-box;
     box-shadow: 0 6px 18px rgba(43, 43, 43, 0.25);
     font: 600 1rem 'Nunito', sans-serif;
     color: var(--color-ink);
@@ -1311,7 +1315,7 @@ const previewInfo = (Astro.props as { previewInfo?: PreviewInfo }).previewInfo;
   .reader__size-tick { width: 18px; flex: none; text-align: center; font-weight: 800; }
   .reader__size-menu svg { flex: none; }
   .reader__size-words small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--color-ink-light); }
-  .reader__size-rule { display: block; border-top: 1px solid rgba(43, 43, 43, 0.2); margin: 0.35rem 0; }
+  .reader__size-rule { display: block; border-top: 1px solid rgba(43, 43, 43, 0.2); border-image: var(--ink-line-faint); height: 4px; margin: 0.35rem 0 calc(0.35rem - 3px); }
   .reader__size-note { display: block; padding: 0.2rem 0.9rem 0.3rem; font-weight: 400; font-size: 0.85rem; color: var(--color-ink-light); }
 </style>
 

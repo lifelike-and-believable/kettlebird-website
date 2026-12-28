@@ -21,7 +21,7 @@ const { title, description, isIndex = false } = Astro.props as { title: string; 
 
 <style>
   .help { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; font-family: 'DM Sans', sans-serif; line-height: 1.6; }
-  .help__crumb { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--color-dark-purple); border-bottom: 2px dashed var(--color-dark-purple); padding-bottom: 0.4rem; margin: 0 0 1.25rem; }
+  .help__crumb { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--color-dark-purple); border-bottom: 2px dashed var(--color-dark-purple); border-image: var(--ink-dash-purple); padding-bottom: 0.4rem; margin: 0 0 1.25rem; }
   .help h1 { font-family: 'Nunito', sans-serif; font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; margin: 0 0 1rem; overflow-wrap: anywhere; }
   .help a { color: var(--color-ink); font-weight: 700; }
   .help a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
@@ -29,9 +29,11 @@ const { title, description, isIndex = false } = Astro.props as { title: string; 
   .help :global(h2) { font-family: 'Nunito', sans-serif; font-size: 1.4rem; line-height: 1.2; margin: 2rem 0 0.5rem; scroll-margin-top: 1rem; }
   .help :global(h3) { font-family: 'Nunito', sans-serif; font-size: 1.15rem; margin: 1.5rem 0 0.4rem; scroll-margin-top: 1rem; }
   .help :global(code) { font-family: 'DM Mono', monospace; font-size: 0.95em; overflow-wrap: anywhere; }
-  .help :global(.help-table) { overflow-x: auto; border: 2px solid var(--color-ink); margin: 1rem 0; }
+  .help :global(.help-table) { overflow-x: auto; border: 3px solid var(--color-ink); border-image: var(--ink-line); margin: 1rem 0; }
   .help :global(.help-table:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-  .help :global(table) { border-collapse: collapse; min-width: 34rem; font-size: 0.95rem; }
-  .help :global(th), .help :global(td) { border: 1px solid var(--color-ink-light); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  .help :global(table) { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 34rem; font-size: 0.95rem; }
+  .help :global(th), .help :global(td) { border: 0 solid var(--color-ink-light); border-width: 0 1px 1px 0; border-image: var(--ink-line-faint); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  .help :global(tr > :last-child) { border-right-width: 0; }
+  .help :global(tbody tr:last-child > *) { border-bottom-width: 0; }
   .help :global(th) { background: var(--color-beige); }
 </style>

@@ -85,6 +85,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/');
 
   .grid-tile {
     border: 3px solid var(--color-ink);
+    border-image: var(--ink-line);
     overflow: hidden;
     position: relative;
     min-height: 75px;
@@ -107,7 +108,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/');
   .grid-tile-portfolio {
     grid-column: span 2;
     grid-row: span 2;
-    background: #8b7355 url('/assets/images/bkgd-artwork.jpg') center / cover;
+    background: #8b7355 url('/assets/images/bkgd-artwork.jpg') center / cover padding-box;
   }
 
   /* The logo's own orange, the mark inside the border, square as the old picture made it, so the grid's rows
@@ -115,44 +116,44 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/');
   .grid-tile-logo {
     grid-column: span 2;
     grid-row: span 4;
-    background: #ffbb58;
+    background: #ffbb58 padding-box;
     aspect-ratio: 1;
   }
 
   .grid-tile-merch {
     grid-column: span 2;
     grid-row: span 2;
-    background: var(--color-orange);
+    background: var(--color-orange) padding-box;
   }
 
   .grid-tile-comics {
     grid-column: span 2;
     grid-row: span 3;
-    background: #c8c8c8 url('/assets/images/bkgd-Comics.jpg') center / cover;
+    background: #c8c8c8 url('/assets/images/bkgd-Comics.jpg') center / cover padding-box;
   }
 
   .grid-tile-commissions {
     grid-column: span 2;
     grid-row: span 2;
-    background: #a8a8a8 url('/assets/images/bkgd-commissions.jpeg') center / cover;
+    background: #a8a8a8 url('/assets/images/bkgd-commissions.jpeg') center / cover padding-box;
   }
 
   .grid-tile-writing {
     grid-column: 1 / span 2;
     grid-row: 6 / span 2;
-    background: #d94f3d url('/assets/images/bkgd-writing.jpg') center / cover;
+    background: #d94f3d url('/assets/images/bkgd-writing.jpg') center / cover padding-box;
   }
 
   .grid-tile-contact {
     grid-column: 3 / span 2;
     grid-row: 5 / span 3;
-    background: linear-gradient(135deg, #cc5544 0%, #d94f3d 100%);
+    background: linear-gradient(135deg, #cc5544 0%, #d94f3d 100%) padding-box;
   }
 
   .grid-tile-about {
     grid-column: 5 / span 1;
     grid-row: 5 / span 3;
-    background: var(--color-green);
+    background: var(--color-green) padding-box;
   }
 
   .grid-tile-about .tile-content { justify-content: flex-start; }
@@ -160,7 +161,7 @@ const canonical = canonicalUrl(siteHref(Astro.site), '/');
   .grid-tile-news {
     grid-column: 6 / span 1;
     grid-row: 5 / span 3;
-    background: var(--color-yellow);
+    background: var(--color-yellow) padding-box;
   }
 
   .grid-tile-news .tile-content { justify-content: flex-end; }

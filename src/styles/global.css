@@ -1348,6 +1348,15 @@ a:focus-visible {
   --ink-frame-small: url('./ink/ink-frame-small.png');
   --ink-fill: url('./ink/ink-fill.png');
 
+  /* Every other line on the site (docs/design/inked-buttons.md): put one of these beside an ordinary border,
+     as border-image. It draws only the sides that have a border, as heavy as the border is wide (3 px is a
+     panel's), and repeats along a long side. The box has to be at least 4 borders deep, or the line thins.
+     The plain border shows in forced colours. */
+  --ink-line: url('./ink/ink-line.png') 32 / 4 round;
+  --ink-line-faint: url('./ink/ink-line-faint.png') 32 / 4 round;
+  --ink-dash: url('./ink/ink-dash.png') 32 / 4 round;
+  --ink-dash-purple: url('./ink/ink-dash-purple.png') 32 / 4 round;
+
   /* What's inside the line: cream, for now (the lead, 2026-12-28), and highlighter yellow on hover, both thin
      enough for the paper's grain to show. For the line alone, make --button-colour transparent. */
   --button-colour: rgba(245, 241, 232, 0.85);
@@ -1424,33 +1433,34 @@ a:focus-visible {
 .arrow-btn.is-off {
   border-style: dashed;
   border-color: rgba(43, 43, 43, 0.4);
-  border-image: none;
+  border-image: var(--ink-dash);
   color: rgba(43, 43, 43, 0.45);
   background-color: transparent;
   cursor: default;
 }
 
-/* The same button on dark (full screen). */
-.arrow-btn--dark {
+/* The same button on dark (full screen; its beige ink is in portfolio.css). Filled in, it needs no line. */
+.arrow-btn.arrow-btn--dark {
   background-color: #161616;
   background-clip: border-box;
   color: var(--color-beige);
   border: 3px solid var(--color-beige);
-  border-image: none;
+  border-image: var(--ink-line-beige);
 }
 @media (hover: hover) {
-  .arrow-btn--dark:not(.is-off):hover { background-color: var(--color-yellow); color: var(--color-ink); border-color: var(--color-yellow); }
+  .arrow-btn--dark:not(.is-off):hover { background-color: var(--color-yellow); color: var(--color-ink); border-color: var(--color-yellow); border-image: none; }
 }
-.arrow-btn--dark:not(.is-off):active { background-color: var(--color-beige); color: var(--color-ink); border-color: var(--color-beige); }
+.arrow-btn--dark:not(.is-off):active { background-color: var(--color-beige); color: var(--color-ink); border-color: var(--color-beige); border-image: none; }
 .arrow-btn--dark:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
-.arrow-btn--dark.is-off { border-color: #f5f1e877; color: #f5f1e877; background-color: transparent; }
+.arrow-btn--dark.is-off { border-style: dashed; border-color: #f5f1e877; border-image: var(--ink-dash-beige); color: #f5f1e877; background-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   .ink-btn,
   .arrow-btn { transition: none; }
 }
-/* The system's own colours: its border, not the ink's picture. */
+/* The system's own colours: its borders, not the ink's pictures, on everything. */
 @media (forced-colors: active) {
-  .ink-btn,
-  .arrow-btn { border-image: none; }
+  *,
+  ::before,
+  ::after { border-image: none !important; }
 }

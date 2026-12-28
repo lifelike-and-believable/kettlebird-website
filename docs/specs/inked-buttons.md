@@ -3,13 +3,13 @@ id: spec-site-inked-buttons
 status: implemented
 derived-from:
   - design-inked-buttons#the-line: 7f4b2213cdde
-  - design-inked-buttons#the-states: c1f6255541ba
-  - design-inked-buttons#where-it-applies: 5d567c13f151
+  - design-inked-buttons#the-states: 42393835b66e
+  - design-inked-buttons#where-it-applies: 4471bffa6532
   - design-inked-buttons#states-and-errors: e6108af6ae3c
-  - design-inked-buttons#accessibility: 3f01d2a23862
-  - design-inked-buttons#what-this-replaces: 9445dc170f53
-  - design-inked-buttons#for-the-spec-to-check: 7d453cf2bf90
-  - story-site-inked-buttons: 178b41991658
+  - design-inked-buttons#accessibility: b5047865f7d6
+  - design-inked-buttons#what-this-replaces: 8be33096b6f5
+  - design-inked-buttons#for-the-spec-to-check: a5473056a582
+  - story-site-inked-buttons: 6be325330d4c
   - requirements-site#REQ-site-4: 5970ab67a115
   - docs-reading-comics#turn-pages: 1c80f1da7829
   - docs-viewing-artwork#share-a-piece: 94951cbc7d91
@@ -44,13 +44,13 @@ The site's bordered buttons are drawn eight separate ways, with ruled borders an
 | AC-4 | With the pointer over it, where the device can hover, either kind has the inked line, yellow inside and words in ink; on a touch phone a tapped button goes back to how it was. Pressed, or on (**Panel by panel**), it's filled with ink with beige words. After sharing copies the link, the button is yellow until its words change back. | test: e2e "states", "a touch phone" | story-site-inked-buttons, docs-viewing-artwork#share-a-piece |
 | AC-5 | The arrows over a picture, at a comic page's edges and at the ends of a Portfolio row from 640 px wide, are solid: beige at rest, `#fdd874` under the pointer. Below 640 px, where a row's arrows are under its pictures, they're like the others. | test: e2e "over a picture" | story-site-inked-buttons |
 | AC-6 | No state changes a button's size or place. Every one is at least 44 px tall. Keyboard focus shows a 2 px dark purple outline 2 px outside it. With reduced motion colours change at once. In the system's high-contrast colours the ink's drawing is left out, and a plain 2 px border shows. | test: e2e "outlined", "filled", "states", "accessibility"; unit "one style" | story-site-inked-buttons |
-| AC-7 | An arrow that can't be used keeps its dashed, faded border, with nothing inside and no ink; full screen's buttons keep their look on dark. | test: e2e "arrows that can't be used" and the tests of site-arrows AC-3 and AC-4 | story-site-inked-buttons, docs-reading-comics#turn-pages |
-| AC-8 | The four drawings of the ink are each under 4 KB, so the build puts them in the style sheet and they never load on their own. | test: unit "the ink"; e2e "outlined" | story-site-inked-buttons |
+| AC-7 | An arrow that can't be used keeps its dashed, faded border, with nothing inside, its dashes drawn in ink (spec-site-inked-lines AC-5); full screen's buttons keep their colours on dark. | test: e2e "arrows that can't be used" and the tests of site-arrows AC-3 and AC-4 | story-site-inked-buttons, docs-reading-comics#turn-pages |
+| AC-8 | The drawings of the ink are each under 4 KB, so the build puts them in the style sheet and they never load on their own. | test: unit "the ink"; e2e "outlined" | story-site-inked-buttons |
 
 ## Scope
 
 - In: `src/styles/global.css` (the shared style and its colours), `src/styles/ink/` (the four drawings, made by `docs/design/mockups/inked-buttons/ink.py`), `src/styles/portfolio.css`, and the pages and components that hold the buttons, which lose their own borders, fills and hover colours.
-- Out: the highlighter buttons and the menu, full screen, the phone's menu button, tags, text boxes, panels and picture frames.
+- Out: the highlighter buttons and the menu. Every other line is in `docs/specs/inked-lines.md`.
 
 ## Risks and decisions
 

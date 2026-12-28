@@ -121,6 +121,8 @@ const coverLink = start ? { href: start, tabindex: '-1', 'aria-hidden': 'true' a
     aspect-ratio: 5 / 7;
     object-fit: cover;
     border: 3px solid var(--color-ink);
+    border-image: var(--ink-line);
+    background-clip: padding-box;
   }
 
   .series__cover-placeholder {
@@ -130,7 +132,7 @@ const coverLink = start ? { href: start, tabindex: '-1', 'aria-hidden': 'true' a
     justify-content: center;
     padding: 1rem;
     text-align: center;
-    background: var(--color-paper-dark);
+    background-color: var(--color-paper-dark);
     font-family: 'Nunito', sans-serif;
     font-weight: 700;
   }
@@ -142,11 +144,13 @@ const coverLink = start ? { href: start, tabindex: '-1', 'aria-hidden': 'true' a
     font-size: 0.85rem;
     padding: 0.15rem 0.6rem;
     border: 2px solid var(--color-ink);
+    border-image: var(--ink-line);
     background: var(--color-beige);
+    background-clip: padding-box;
   }
-  .tag--status[data-status='ongoing'] { background: var(--color-green); }
-  .tag--status[data-status='complete'] { background: var(--color-yellow); }
-  .tag--status[data-status='hiatus'] { background: var(--color-orange); }
+  .tag--status[data-status='ongoing'] { background-color: var(--color-green); }
+  .tag--status[data-status='complete'] { background-color: var(--color-yellow); }
+  .tag--status[data-status='hiatus'] { background-color: var(--color-orange); }
 
   .series__start, .series__coming-soon, .series__description { margin: 0; }
   .series__start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
@@ -163,12 +167,13 @@ const coverLink = start ? { href: start, tabindex: '-1', 'aria-hidden': 'true' a
 
   .series__chapters h2 { margin: 1rem 0 0.5rem; }
 
-  .chapter-list { padding-left: 0; list-style: none; margin: 0; border-top: 2px solid var(--color-ink); }
+  .chapter-list { padding-left: 0; list-style: none; margin: 0; border-top: 2px solid var(--color-ink); border-image: var(--ink-line); }
   .chapter-list li {
     display: flex;
     flex-direction: column;
     padding: 0.75rem 0;
     border-bottom: 2px solid var(--color-ink);
+    border-image: var(--ink-line);
   }
   .chapter-list a { font-family: 'Nunito', sans-serif; font-weight: 700; color: var(--color-ink); }
   .chapter-list__count { font-size: 0.9rem; color: var(--color-ink-light); }
