@@ -2,6 +2,7 @@ import { defineField, defineType } from 'sanity';
 import { MissingSummary } from '../../components/MissingSummary';
 import { PieceSubfoldersInput } from '../../components/SubfolderInputs';
 import { altTextRule } from '../../lib/comic-pages';
+import { OTHER_PIECES_QUERY, pieceAddressProblem, takenAddresses, type AddressedPiece } from '../../lib/piece-address';
 import { fieldText, ITEM_NAMES, listDetail, PIECE_ALT_TEXT_WARNING, PORTFOLIO_SECTIONS, requiredMessage, subfolderProblems } from '../../lib/editor-content';
 
 // A piece in the portfolio (Art). Labels and help: design-organised-editor (Art).
@@ -16,6 +17,24 @@ export default defineType({
       type: 'string',
       ...fieldText('galleryItem', 'title'),
       validation: (Rule) => Rule.required().error(requiredMessage('galleryItem', 'title')),
+    }),
+    // The last part of its page's address. Publish fills in an empty one (actions/pieceAddress.tsx). With no
+    // source there's no Generate button, which would change an address people may have shared
+    // (portfolio-piece-pages AC-4).
+    defineField({
+      name: 'slug',
+      type: 'slug',
+      ...fieldText('galleryItem', 'slug'),
+      // Checked below, in the design's words.
+      options: { isUnique: () => true },
+      validation: (Rule) =>
+        Rule.custom(async (value, context) => {
+          const address = (value as { current?: string } | undefined)?.current;
+          if (!address) return true;
+          const id = (context.document?._id ?? '').replace(/^drafts\./, '');
+          const others = await context.getClient({ apiVersion: '2024-01-01' }).fetch<AddressedPiece[]>(OTHER_PIECES_QUERY, { id, draft: `drafts.${id}` });
+          return pieceAddressProblem(address, takenAddresses(others)) ?? true;
+        }),
     }),
     defineField({
       name: 'image',
@@ -77,13 +96,7 @@ export default defineType({
       type: 'date',
       ...fieldText('galleryItem', 'date'),
     }),
-    // Hidden, values kept: the portfolio has no page per piece, and the home page has no gallery.
-    defineField({
-      name: 'slug',
-      type: 'slug',
-      hidden: true,
-      options: { source: 'title', maxLength: 120 },
-    }),
+    // Hidden, values kept: the home page has no gallery.
     defineField({
       name: 'featured',
       type: 'boolean',

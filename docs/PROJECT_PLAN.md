@@ -40,7 +40,7 @@ The look of the site is recorded in `docs/STYLE_GUIDE.md` and in the Kettlebird 
 |---|---|---|
 | Home page | Tiles for each section over Star's photos and colours, the logo tile in the logo's own orange; the site's icon in browser tabs and on phones' home screens | design-home-tiles-and-icon |
 | Site-wide | Torn-paper header (shorter on phones, with a menu), one arrow style everywhere, keyboard focus and reduced motion respected, link previews on every page, a sitemap, and structured data for search engines, which can list the site since the move to kettlebird.com; a News page of new art, stories and comics, and the same as an RSS feed | design-phone-header, design-arrows, design-comic-share-and-announce, design-site-search, design-rss-feed |
-| Portfolio | Kraft folders with tabs, pieces whole, in rows at most 240 pixels tall; subfolders Star makes in the editor, each with its own address and its own order, newest or oldest first; any piece full screen, with zoom and moving between pieces | epic-portfolio-full-screen, epic-portfolio-folders, design-portfolio-size, design-portfolio-order |
+| Portfolio | Kraft folders with tabs, pieces whole, in rows at most 240 pixels tall; subfolders Star makes in the editor, each with its own address and its own order, newest or oldest first; a page for every piece, to find, share and come back to; any piece full screen, with zoom and moving between pieces | epic-portfolio-full-screen, epic-portfolio-folders, design-portfolio-size, design-portfolio-order, design-portfolio-piece-pages |
 | Comics | Series and chapter pages; a reader with First, Previous, Next and Newest, all pages of a chapter on one sheet, sharing, screen reader announcements; two pages side by side and a page-flip on wide screens, per comic; panel by panel, with panels found when Star uploads and corrected by Star in the editor; on a computer, pages that fit the screen, the width or the height, set per comic by Star and choosable by fans | epic-comic-reader, epic-comic-reader-flip-and-panels, design-comic-page-width |
 | Writing | Stories read on the site, as one-shots or in chapters, with scene breaks and Star's pictures, on a white sheet that comes out of a typewriter as fans scroll; Star uploads each chapter as a Word document; stories with mature or explicit content ask before showing the text | epic-story-reader, design-story-import, design-story-mature-content, design-story-text-frame, design-story-typewriter |
 | Shop | Products by category, each linking to Ko-fi | requirements-shop (REQ-shop-1) |
@@ -49,6 +49,7 @@ The look of the site is recorded in `docs/STYLE_GUIDE.md` and in the Kettlebird 
 | Star runs the site | Sign-in at `/studio`; an editor organised as Comics, Art, Writing, Shop, Commissions and Site settings; preview before publishing; knowing when a change is live; help links to Star's guides on every item | epic-content-editing |
 
 The newest changes (2026-12-28):
+- **A page for each portfolio piece** (design-portfolio-piece-pages, docs/specs/portfolio-piece-pages.md), at `/portfolio/` and its title: the piece whole in its folder, Star's words, full screen, a way to share it and more from the same folder. It takes the place of the pop-up window, News and the RSS feed link to it, and **Back to Portfolio** returns people to where they were. The pieces published before it work out their addresses from their titles until they're filled in once in the editor (AC-5), which waits on the lead's go-ahead.
 - **The site is at https://kettlebird.com** (design-site-search, The move to kettlebird.com). `www` and `newsite.kettlebird.com` forward to the same page there, search engines may list it, and email at the domain is unchanged.
 - **Old Tumblr links still work:** `kettlebird.com` used to forward to Star's Tumblr, so an address starting `/post/` goes to the same post there (docs/specs/site-search.md AC-14).
 - **An RSS feed** at `/rss.xml` (design-rss-feed, docs/specs/rss-feed.md): the 20 newest pieces of art, stories and comic chapters, for fans who use a feed reader. The News page points to it, and lists comic chapters now too.
@@ -109,6 +110,7 @@ The nameservers stay at DreamHost, whose website for the domain is now **DNS Onl
 
 ### Checks only a person can do
 
+- A new piece's **Web address** filling itself in on the first Publish, and **View on site** opening its page (portfolio-piece-pages AC-2, AC-19).
 - The editor's subfolder steps, which the tests can't sign in to try (portfolio-folders AC-19 to AC-22). Making and publishing a subfolder and setting its order were confirmed in use on 2026-11-09. Still to try: untick a piece's section and publish (the note, then the piece leaving the subfolder), and delete a subfolder (the question with its count).
 - The Word upload tutorial (`docs/tutorials/publishing-stories.md`) with one of Star's own chapters, including its pictures and a phone photo's location data being removed (story-import-word AC-12, AC-28).
 - A read of the new "In search results and link previews" section of Star's guide `going-live.md`, and the lines added to the other guides (site-search AC-12).
@@ -155,3 +157,4 @@ The nameservers stay at DreamHost, whose website for the domain is now **DNS Onl
 | 2026-12-28 | The move to kettlebird.com: the steps corrected and put in order, with the DNS records and the way back. |
 | 2026-12-28 | The site moved to kettlebird.com. |
 | 2026-12-28 | The RSS feed, and comics in the News list. |
+| 2026-12-28 | A page for each portfolio piece. |

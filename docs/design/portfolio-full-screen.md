@@ -2,10 +2,10 @@
 id: design-portfolio-full-screen
 status: approved
 derived-from:
-  - story-portfolio-full-screen-view-a-piece-full-screen: 19f9bca00ea0
+  - story-portfolio-full-screen-view-a-piece-full-screen: 1c66c22f239b
   - story-portfolio-full-screen-move-between-pieces-full-screen: 496c24c72cca
   - epic-portfolio-full-screen#open-questions: 83007f815905
-  - requirements-portfolio#REQ-portfolio-4: 136ce70ca3a4
+  - requirements-portfolio#REQ-portfolio-4: 15382f53f9e1
   - persona-fan#context-of-use: 38883e5abc09
 ---
 
@@ -19,6 +19,8 @@ artwork, standing in for Star's. -->
 ## Personas
 
 - persona-fan: arrives from a social post, usually on a phone, and decides within seconds whether to keep looking. The dialog's picture is small on a phone, under the title and description. Full screen gives the piece the whole screen, lets them pinch into the detail they came for, and swipe on to the next piece without going back to the gallery.
+
+**Changed 2026-12-28 (design-portfolio-piece-pages, docs/specs/portfolio-piece-pages.md):** a piece now has its own page, and the dialog is gone. Where this design says a piece's dialog, read its page: **Full screen** is a labelled button beside the piece's words, not on the picture; it goes through the folder or subfolder the page shows the piece in, not the row it was chosen from; and leaving returns to the page, or opens the page of the piece last shown, with focus on **Full screen**. Preview doesn't have **Full screen**. Mock-ups 1, 2 and 10 are the dialog, kept as a record. Everything inside full screen is unchanged.
 
 ## Decisions
 

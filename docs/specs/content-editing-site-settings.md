@@ -18,7 +18,7 @@ derived-from:
   - docs-site-settings#before-you-start-check-your-quick-facts: b0697feedfef
   - docs-site-settings#writing-the-text: 835cf6493cc7
   - docs-going-live#after-you-publish: e371c330f270
-  - docs-going-live#where-view-on-site-goes: 5e3ba2185523
+  - docs-going-live#where-view-on-site-goes: 2750f3ed610e
   - story-content-editing-site-settings: bf5491c1a296
 tests-commit:
   - 7336d6d81ceff7eb5e41b287172bd5521099f2f0

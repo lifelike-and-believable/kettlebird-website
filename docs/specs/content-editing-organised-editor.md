@@ -10,14 +10,14 @@ derived-from:
   - design-organised-editor#series-and-chapters: 53250e753b23
   - design-organised-editor#trying-it-with-star: 3ed0ec9fea3f
   - docs-getting-started#using-the-editor: 26de1d8a801b
-  - docs-editing-your-site#art: 8e0398a66773
+  - docs-editing-your-site#art: 4c9f749fc2af
   - docs-editing-your-site#writing: a6f57c8e1c61
   - docs-editing-your-site#shop: b33cdf34e074
   - docs-editing-your-site#commissions: 4fc1781e03fb
   - docs-publishing-comics#start-a-new-comic: 9745edae4ffc
   - docs-editing-your-site#comics: 39304b1656fe
   - docs-publishing-comics#add-a-chapter: 6b9730bd5db8
-  - docs-editing-your-site#if-something-goes-wrong: 44c01a07022b
+  - docs-editing-your-site#if-something-goes-wrong: 8612ecdeb42f
   - docs-publishing-comics#add-pages: 0114dfedb96c
   - story-content-editing-organised-editor: 854514008232
 tests-commit:

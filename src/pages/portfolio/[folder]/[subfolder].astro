@@ -4,16 +4,10 @@
 // /portfolio/ is Page not found.
 import PortfolioPage from '../../../components/pages/PortfolioPage.astro';
 import { folderBySlug, subfolderPaths } from '../../../lib/portfolio/folders';
-import { getAllGalleryItems, getAllSubfolders, type GalleryItem } from '../../../lib/queries';
+import { getPortfolio } from '../../../lib/portfolio/source';
 
 export async function getStaticPaths() {
-  let items: GalleryItem[] = [];
-  let subfolders: Awaited<ReturnType<typeof getAllSubfolders>> = [];
-  try {
-    [items, subfolders] = await Promise.all([getAllGalleryItems(), getAllSubfolders()]);
-  } catch (e) {
-    console.warn('[portfolio] Could not fetch subfolders:', e);
-  }
+  const { items, subfolders } = await getPortfolio();
   return subfolderPaths(items, subfolders).map((params) => {
     const section = folderBySlug(params.folder)!.value;
     const subfolder = subfolders.find((s) => s.section === section && s.slug?.current === params.subfolder)!;

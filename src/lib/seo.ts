@@ -2,7 +2,9 @@
 // sitemap, the site card, the Commissions page's description and structured data.
 // Design: docs/design/site-search.md. Spec: docs/specs/site-search.md. Pure functions only.
 import { chapterLabel as comicChapterLabel, pagePath, seriesPath, showsChapterList, type ComicSeries, type ReaderPage } from './comics/model';
+import { piecePath, type PieceModel } from './portfolio/pieces';
 import { chapterLabel as storyChapterLabel, chapterPath, storyPath, type Story, type StoryChapter } from './stories/model';
+import { oneLine } from './text';
 
 /** The one address at which search engines may list the site (the lead, 2026-11-07). */
 export const LISTED_ORIGIN = 'https://kettlebird.com';
@@ -56,16 +58,18 @@ export function sitemapPaths(built: string[]): string[] {
 const xml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n';
 const SITEMAP_NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+const IMAGE_NS = 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"';
 
 /** AC-3 */
 export function sitemapIndex(site: string): string {
   return `${XML_HEAD}<sitemapindex ${SITEMAP_NS}>\n<sitemap><loc>${xml(canonicalUrl(site, 'sitemap-0.xml'))}</loc></sitemap>\n</sitemapindex>\n`;
 }
 
-/** AC-3: the canonical address of each path, and nothing more. */
-export function sitemapXml(site: string, paths: string[]): string {
-  const urls = paths.map((path) => `<url><loc>${xml(canonicalUrl(site, path))}</loc></url>\n`).join('');
-  return `${XML_HEAD}<urlset ${SITEMAP_NS}>\n${urls}</urlset>\n`;
+/** AC-3: the canonical address of each path, with a piece's picture on its page (portfolio-piece-pages AC-17), and nothing more. */
+export function sitemapXml(site: string, paths: string[], pictures = new Map<string, string>()): string {
+  const picture = (path: string) => (pictures.has(path) ? `<image:image><image:loc>${xml(pictures.get(path)!)}</image:loc></image:image>` : '');
+  const urls = paths.map((path) => `<url><loc>${xml(canonicalUrl(site, path))}</loc>${picture(path)}</url>\n`).join('');
+  return `${XML_HEAD}<urlset ${SITEMAP_NS}${pictures.size ? ` ${IMAGE_NS}` : ''}>\n${urls}</urlset>\n`;
 }
 
 /** AC-6: the site card (docs/design/mockups/site-search/site-card.jpg). */
@@ -203,6 +207,49 @@ export function chapterData(site: string, story: Story, chapter: StoryChapter): 
       [storyChapterLabel(chapter), chapterPath(slug, chapter.number)],
     ]),
   };
+}
+
+/**
+ * A piece's page (portfolio-piece-pages AC-17): the piece, its picture with a credit, and where it is in the
+ * Portfolio. It says nothing of copyright or a licence, which differ for fan art and clients' work.
+ */
+export function pieceData(site: string, { item, slug, picture, home }: PieceModel): Data {
+  const star = { '@type': 'Person', '@id': starId(site), name: 'Star Goldberg' };
+  const steps: [string, string][] = [
+    ['Portfolio', '/portfolio'],
+    [home.folder.title, home.folder.href],
+  ];
+  if (home.subfolder) steps.push([home.subfolder.name, home.subfolder.href]);
+  steps.push([item.title, piecePath(slug)]);
+  return {
+    '@context': CONTEXT,
+    '@graph': [
+      given({
+        '@type': 'VisualArtwork',
+        name: item.title,
+        url: canonicalUrl(site, piecePath(slug)),
+        description: oneLine(item.description ?? '') || undefined,
+        dateCreated: item.date || undefined,
+        keywords: item.tags ?? undefined,
+        creator: star,
+        image: picture && {
+          '@type': 'ImageObject',
+          contentUrl: picture.src,
+          caption: item.altText?.trim() || item.title,
+          creditText: 'Star Goldberg (Kettlebird)',
+          creator: star,
+        },
+      }),
+      breadcrumbs(site, steps),
+    ],
+  };
+}
+
+/** The picture a built piece's page names in its structured data, for the sitemap. */
+export function pagePictureUrl(html: string): string | undefined {
+  const json = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+  const graph = (json ? JSON.parse(json)['@graph'] : undefined) as Data[] | undefined;
+  return graph?.find((d) => d['@type'] === 'VisualArtwork')?.image?.contentUrl;
 }
 
 /** JSON for a script element: `<` escaped, so the text can't close the script. */

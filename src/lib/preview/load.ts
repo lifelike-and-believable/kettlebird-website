@@ -37,7 +37,8 @@ export type PreviewModel =
   | { page: 'home'; settings: Settings }
   | { page: 'series'; series: ComicSeries }
   | { page: 'reader'; entry: ReaderPage }
-  | { page: 'portfolio'; items: GalleryItem[]; subfolders: Subfolder[]; focusId: string; openId?: string; openSubfolder?: string }
+  | { page: 'portfolio'; items: GalleryItem[]; subfolders: Subfolder[]; focusId: string; openSubfolder?: string }
+  | { page: 'piece'; items: GalleryItem[]; subfolders: Subfolder[]; id: string }
   | { page: 'writing'; stories: Story[] }
   | { page: 'story'; story: Story }
   | { page: 'chapter'; story: Story; chapter: StoryChapter }
@@ -71,9 +72,9 @@ function settingsFrom(docs: RawDoc[]): Settings {
   return readSettings(raw, picture);
 }
 
-function outlinedParts(kind: PreviewKind, id: string, changes: PreviewChanges): PreviewInfo['outlined'] {
+function outlinedParts(kind: PreviewKind, id: string, changes: PreviewChanges, opened: boolean): PreviewInfo['outlined'] {
   return changes.outlined.flatMap((field) => {
-    const selector = partSelector(kind, field, id);
+    const selector = partSelector(kind, field, id, opened);
     return selector ? [{ field, selector }] : [];
   });
 }
@@ -184,12 +185,16 @@ export async function loadPreview(
       }
       const sections = ((item.category as string[] | undefined) ?? []).slice(1);
       context = { ...context, otherSections: sections.map((s) => PORTFOLIO_SECTION_TITLES[s] ?? s) };
+      if (opened) {
+        model = { page: 'piece', items, subfolders, id };
+        break;
+      }
       // A piece in a subfolder opens it, in the first of its sections that has one.
       const piece = items.find((i) => i._id === id);
       const holding = FOLDERS.filter((f) => piece?.category?.includes(f.value))
         .map((f) => subfolders.find((s) => s.section === f.value && piece?.subfolders?.includes(s._id)))
         .find(Boolean);
-      model = { page: 'portfolio', items, subfolders, focusId: id, openId: opened ? id : undefined, openSubfolder: holding?._id };
+      model = { page: 'portfolio', items, subfolders, focusId: id, openSubfolder: holding?._id };
       break;
     }
     case 'writtenWork': {
@@ -212,7 +217,7 @@ export async function loadPreview(
       break;
   }
   const changes = previewChanges(published, { ...item, _id: draft?._id ?? id }, context);
-  return { model: model!, info: { ...base, notes: changes.notes, outlined: outlinedParts(kind, id, changes) } };
+  return { model: model!, info: { ...base, notes: changes.notes, outlined: outlinedParts(kind, id, changes, opened) } };
 }
 
 // ── Sanity ─────────────────────────────────────────────────────────────────

@@ -11,7 +11,7 @@ derived-from:
   - design-comic-start-reading#layout: b2ee001b16a0
   - requirements-site#REQ-site-1: 2952fc870a66
   - story-site-shorter-header: 42b29fe4ab9f
-  - docs-viewing-artwork#find-a-piece: d768bb63e241
+  - docs-viewing-artwork#find-a-piece: d2aa626d8af0
   - docs-reading-comics#start-a-comic: 5469a681fb3f
 tests-commit:
   - 3a9b98404db3819c9b4c0a2f3d3fce8273bccead

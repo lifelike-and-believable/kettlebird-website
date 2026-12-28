@@ -1,16 +1,17 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import type { GalleryItem } from '../lib/queries';
 import { urlFor } from '../lib/sanity';
-import { textLines } from '../lib/text';
 import {
-  arrowsUsable, buildFolders, folderBySlug, FOLDERS, folderTurnOrder, gridCells, indexAction, openAnnouncement, pieceWidth,
+  arrowsUsable, buildFolders, folderBySlug, FOLDERS, gridCells, indexAction, openAnnouncement, pieceWidth,
   subfolderLinkName, subfolderPath, tabLabel, type FolderView, type Subfolder,
 } from '../lib/portfolio/folders';
+import { piecePath, pieceSlugs } from '../lib/portfolio/pieces';
+import { leaveForPiece, takePlace } from '../lib/portfolio/place';
 import { watchTabs } from '../lib/portfolio/tab-fit';
 import Arrow from './Arrow';
-import FullScreenView from './FullScreenView';
 
 // The portfolio as folders, with subfolders (docs/specs/portfolio-folders.md; design-portfolio-folders).
+// A piece is a link to its own page, whose More from row is this one (docs/specs/portfolio-piece-pages.md).
 
 type DisplayItem = GalleryItem;
 
@@ -36,11 +37,6 @@ function cellUrl(item: DisplayItem, size: number): string | null {
   return urlFor(item.image).width(side).height(side).fit('crop').auto('format').url();
 }
 
-function fullUrl(item: DisplayItem): string | null {
-  if (item.image?.asset) return urlFor(item.image).width(1200).auto('format').url();
-  return null;
-}
-
 interface GalleryGridProps {
   items: DisplayItem[];
   /** The Portfolio's subfolders (AC-8). */
@@ -49,16 +45,44 @@ interface GalleryGridProps {
   openSubfolder?: string;
   /** Preview only (docs/specs/content-editing-preview.md): move carousels to this piece. */
   focusId?: string;
-  /** Preview only: open this piece, as Show it opened. */
-  openId?: string;
   /** Preview only: never take focus or scroll the page, or change the address. */
   preview?: boolean;
 }
 
-function GalleryCard({ item, onClick, eager }: { item: DisplayItem; onClick: () => void; eager: boolean }) {
+/** Fetches a page ahead of time, once, unless the browser is saving data (portfolio-piece-pages AC-13). */
+function fetchAhead(href: string) {
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  if (Array.from(document.head.querySelectorAll('link[rel="prefetch"]')).some((l) => l.getAttribute('href') === href)) return;
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.href = href;
+  document.head.append(link);
+}
+
+interface GalleryCardProps {
+  item: DisplayItem;
+  /** Its page's address. */
+  href: string;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  eager: boolean;
+  /** Preview, where links don't work: nothing is fetched. */
+  preview?: boolean;
+}
+
+export function GalleryCard({ item, href, onClick, eager, preview = false }: GalleryCardProps) {
   const pic = pieceSources(item);
+  const ahead = preview ? undefined : () => fetchAhead(href);
   return (
-    <button className="gallery-card" onClick={onClick} aria-label={`View ${item.title}`} data-piece={item._id} data-part={`piece-${item._id}`}>
+    <a
+      className="gallery-card"
+      href={href}
+      aria-label={item.title}
+      data-piece={item._id}
+      data-part={`piece-${item._id}`}
+      onClick={onClick}
+      onPointerEnter={ahead}
+      onFocus={ahead}
+    >
       {pic ? (
         <img
           src={pic.src}
@@ -75,11 +99,11 @@ function GalleryCard({ item, onClick, eager }: { item: DisplayItem; onClick: () 
       <div className="gallery-card__overlay">
         <span className="gallery-card__title">{item.title}</span>
       </div>
-    </button>
+    </a>
   );
 }
 
-function SubfolderCard({ subfolder, pieces, onOpen }: { subfolder: Subfolder; pieces: DisplayItem[]; onOpen: (e: MouseEvent<HTMLAnchorElement>) => void }) {
+export function SubfolderCard({ subfolder, pieces, onOpen }: { subfolder: Subfolder; pieces: DisplayItem[]; onOpen?: (e: MouseEvent<HTMLAnchorElement>) => void }) {
   const cells = gridCells(pieces, subfolder.gridSize, false);
   const size = Math.sqrt(cells.length);
   return (
@@ -110,7 +134,7 @@ function SubfolderCard({ subfolder, pieces, onOpen }: { subfolder: Subfolder; pi
 }
 
 /** The row: its pieces (and subfolders) at the row's height, and the arrows (AC-3, AC-5). */
-function FolderRow({ children, focusId, resetKey }: { children: React.ReactNode; focusId?: string; resetKey: string }) {
+export function FolderRow({ children, focusId, resetKey }: { children: React.ReactNode; focusId?: string; resetKey: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   // Before it's measured, as most rows are: at the start, with more to the right.
   const [usable, setUsable] = useState({ left: false, right: true });
@@ -182,11 +206,12 @@ function byData(root: ParentNode | null | undefined, name: string, value: string
   return Array.from(root?.querySelectorAll<HTMLElement>(`[data-${name}]`) ?? []).find((el) => el.getAttribute(`data-${name}`) === value);
 }
 
-const plainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+/** A click that follows a link here, not in another tab or window. */
+export const plainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
-export default function GalleryGrid({ items, subfolders = [], openSubfolder, focusId, openId, preview = false }: GalleryGridProps) {
-  const [lightboxItem, setLightboxItem] = useState<DisplayItem | null>(() => (openId ? items.find((i) => i._id === openId) ?? null : null));
+export default function GalleryGrid({ items, subfolders = [], openSubfolder, focusId, preview = false }: GalleryGridProps) {
   const folders = useMemo(() => buildFolders(items, subfolders), [items, subfolders]);
+  const slugs = useMemo(() => pieceSlugs(items), [items]);
 
   // ---------------------------------------------------------------- subfolders (AC-9 to AC-13)
 
@@ -235,16 +260,14 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
     announce(undefined, viewOf(subId));
   };
 
-  // Back and Forward show what the address says (AC-13). Full screen's own entry is its own.
+  // Back and Forward show what the address says (AC-13).
   useEffect(() => {
     if (preview) return undefined;
     const onPop = () => {
-      if (fullScreenOpen.current) return;
       const next = subfolderAt(window.location.pathname, subfolders);
       const was = openSubRef.current;
       if (next === was) return;
       beforeIsTop.current = false;
-      setLightboxItem(null);
       setOpenSub(next);
       announce(next, viewOf(next ?? was));
     };
@@ -270,99 +293,46 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
     if (pending.kind === 'thumb') target?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   }, [openSub]);
 
-  // ---------------------------------------------------------------- the dialog and full screen
+  // ---------------------------------------------------------------- a piece's page, and coming back
 
-  const lightboxSrc = lightboxItem ? fullUrl(lightboxItem) : null;
-
-  // Full screen (docs/specs/portfolio-full-screen.md): opened from the dialog, turning through the
-  // folder or subfolder the piece was opened from (portfolio-folders AC-15), and closing back to the
-  // dialog of the piece last shown.
-  const [openedFrom, setOpenedFrom] = useState<{ folder: string; sub?: string } | undefined>(undefined);
-  const [fullScreen, setFullScreen] = useState<{ folder: string; sub?: string } | null>(null);
-  const fullScreenOpen = useRef(false);
-  fullScreenOpen.current = fullScreen !== null;
-  const fullScreenButtonRef = useRef<HTMLButtonElement>(null);
-  const returning = useRef(false);
-  const openFullScreen = () => {
-    if (!lightboxItem || !lightboxSrc) return;
-    const folder = openedFrom?.folder ?? folders.find((f) => lightboxItem.category?.includes(f.folder.value))?.folder.value;
-    if (folder) setFullScreen({ folder, sub: openedFrom?.sub });
+  /** Remembers where someone is as they go to a piece's page (portfolio-piece-pages AC-14). */
+  const leave = (section: string, piece: DisplayItem) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (preview || !plainClick(event)) return;
+    const rows = Object.fromEntries(
+      Array.from(document.querySelectorAll<HTMLElement>('section[data-cat]')).map((s) => [s.dataset.cat!, s.querySelector('.carousel__track')?.scrollLeft ?? 0]),
+    );
+    leaveForPiece({ path: window.location.pathname, y: window.scrollY, rows, section, piece: piece._id });
   };
-  const fullScreenView = fullScreen ? folders.find((f) => f.folder.value === fullScreen.folder) : undefined;
-  const fullScreenOrder = fullScreenView ? folderTurnOrder(fullScreenView, fullScreen?.sub) : [];
-  const fullScreenTitle = fullScreenView
-    ? fullScreenView.subfolders.find((s) => s.subfolder._id === fullScreen?.sub)?.subfolder.name ?? fullScreenView.folder.title
-    : undefined;
-  const closeFullScreen = (last: DisplayItem) => {
-    const section = fullScreen?.folder;
-    setFullScreen(null);
-    setLightboxItem(last);
-    returning.current = true;
-    // The gallery's card for the piece last shown gets focus back when the dialog closes.
-    const card = section
-      ? Array.from(document.querySelectorAll<HTMLElement>('section[data-cat] [data-piece]')).find(
-          (el) => el.dataset.piece === last._id && el.closest('section')?.getAttribute('data-cat') === section,
-        )
-      : undefined;
-    if (card) {
-      openerRef.current = card;
-      card.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-    }
-  };
-  useEffect(() => {
-    if (fullScreen === null && returning.current) {
-      returning.current = false;
-      fullScreenButtonRef.current?.focus();
-    }
-  }, [fullScreen, lightboxItem]);
-
-  // The lightbox is a modal dialog: focus moves into it, stays inside it, Escape closes it, and
-  // focus returns to the piece that opened it.
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
-  const isOpen = lightboxItem !== null;
-
-  const openLightbox = (item: DisplayItem, from: { folder: string; sub?: string }) => {
-    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setOpenedFrom(from);
-    setLightboxItem(item);
-  };
-  const closeLightbox = () => setLightboxItem(null);
 
   useEffect(() => {
-    if (!isOpen) return;
-    if (!preview) closeRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      // While full screen is open, it handles the keys (one Escape closes only full screen).
-      if (fullScreenOpen.current) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeLightbox();
-        return;
+    if (preview) return undefined;
+    const restore = () => {
+      const place = takePlace(window.location.pathname);
+      if (!place) return;
+      const trackOf = (section: string) => byData(document, 'cat', section)?.querySelector<HTMLElement>('.carousel__track');
+      for (const [section, left] of Object.entries(place.rows)) {
+        const track = trackOf(section);
+        if (track) track.scrollLeft = left;
       }
-      if (event.key !== 'Tab' || !dialogRef.current) return;
-      const focusable = Array.from(
-        dialogRef.current.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])'),
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const active = document.activeElement;
-      if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (active === last || !dialogRef.current.contains(active))) {
-        event.preventDefault();
-        first.focus();
+      const track = trackOf(place.section);
+      const last = place.last ? byData(track, 'piece', place.last) : undefined;
+      if (track && last) {
+        // The row moves only if the piece last shown isn't wholly in it.
+        const [row, card] = [track.getBoundingClientRect(), last.getBoundingClientRect()];
+        if (card.left < row.left || card.right > row.right) track.scrollLeft += card.left - row.left - (row.width - card.width) / 2;
       }
+      (last ?? byData(track, 'piece', place.piece))?.focus({ preventScroll: true });
+      const down = () => window.scrollTo({ top: place.y, behavior: 'instant' });
+      down();
+      // The page can still be too short to go that far, until everything has loaded.
+      if (document.readyState !== 'complete' && Math.abs(window.scrollY - place.y) > 1) window.addEventListener('load', down, { once: true });
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      if (!preview) openerRef.current?.focus();
-    };
-  }, [isOpen, preview]);
+    restore();
+    // A page the browser kept whole is already in its place, but not at the piece last shown.
+    const onShow = (event: PageTransitionEvent) => event.persisted && restore();
+    window.addEventListener('pageshow', onShow);
+    return () => window.removeEventListener('pageshow', onShow);
+  }, [preview]);
 
   // A subfolder opened in Preview before it has pieces (AC-23).
   const emptyOpen = openSub && !viewOf(openSub)?.subfolders.some((s) => s.subfolder._id === openSub)
@@ -430,11 +400,11 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
                   <FolderRow focusId={focusId} resetKey={openId ?? ''}>
                     {opened
                       ? opened.pieces.map((item) => (
-                          <GalleryCard key={item._id} item={item} eager={eager()} onClick={() => openLightbox(item, { folder: folder.value, sub: opened.subfolder._id })} />
+                          <GalleryCard key={item._id} item={item} href={piecePath(slugs.get(item._id)!)} eager={eager()} preview={preview} onClick={leave(folder.value, item)} />
                         ))
                       : view.entries.map((entry) =>
                           entry.kind === 'piece' ? (
-                            <GalleryCard key={entry.item._id} item={entry.item} eager={eager()} onClick={() => openLightbox(entry.item, { folder: folder.value })} />
+                            <GalleryCard key={entry.item._id} item={entry.item} href={piecePath(slugs.get(entry.item._id)!)} eager={eager()} preview={preview} onClick={leave(folder.value, entry.item)} />
                           ) : (
                             <SubfolderCard key={entry.subfolder._id} subfolder={entry.subfolder} pieces={entry.pieces} onOpen={open(entry.subfolder)} />
                           ),
@@ -446,74 +416,6 @@ export default function GalleryGrid({ items, subfolders = [], openSubfolder, foc
             );
           })}
         </div>
-      )}
-
-      {/* Lightbox */}
-      {lightboxItem && (
-        <div
-          ref={dialogRef}
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.title}
-          onClick={() => !fullScreenOpen.current && closeLightbox()}
-        >
-          <div className="lightbox__inner" onClick={(e) => e.stopPropagation()}>
-            <button
-              ref={closeRef}
-              className="lightbox__close"
-              onClick={closeLightbox}
-              aria-label="Close"
-            >
-              ✕
-            </button>
-            {lightboxSrc && (
-              <div className="lightbox__pic">
-                <img
-                  src={lightboxSrc}
-                  alt={lightboxItem.altText ?? lightboxItem.title}
-                  className="lightbox__img"
-                  onClick={openFullScreen}
-                />
-                <button ref={fullScreenButtonRef} type="button" className="lightbox__full" aria-label="Full screen" onClick={openFullScreen}>
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                  </svg>
-                  <span className="lightbox__full-label">Full screen</span>
-                </button>
-              </div>
-            )}
-            <div className="lightbox__info">
-              <h2 className="lightbox__title">{lightboxItem.title}</h2>
-              {lightboxItem.description && (
-                <p className="lightbox__description">
-                  {textLines(lightboxItem.description).map((line, i) => (
-                    <Fragment key={i}>{i > 0 && <br />}{line}</Fragment>
-                  ))}
-                </p>
-              )}
-              {lightboxItem.tags && lightboxItem.tags.length > 0 && (
-                <ul className="lightbox__tags" aria-label="Tags">
-                  {lightboxItem.tags.map((tag) => (
-                    <li key={tag} className="lightbox__tag">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {fullScreen && lightboxItem && fullScreenOrder.length > 0 && (
-        <FullScreenView
-          order={fullScreenOrder}
-          start={Math.max(0, fullScreenOrder.findIndex((p) => p._id === lightboxItem._id))}
-          sectionTitle={fullScreenTitle}
-          dialogSrc={(p) => fullUrl(p)}
-          onClose={closeFullScreen}
-        />
       )}
     </div>
   );

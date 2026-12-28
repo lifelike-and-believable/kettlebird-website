@@ -111,6 +111,8 @@ export function viewOnSitePath(change: Change): string {
   // A story's page or a chapter's, once it has one (story-reader-pages AC-12).
   if (change._type === 'writtenWork' && change.slug && change.hasPage) return `/writing/${change.slug}`;
   if (change._type === 'storyChapter' && change.storySlug && change.number !== undefined) return `/writing/${change.storySlug}/${change.number}`;
+  // A piece's page (portfolio-piece-pages AC-19); publishing gives it an address.
+  if (change._type === 'galleryItem' && change.slug) return `/portfolio/${change.slug}`;
   return PAGES[change._type] ?? '/';
 }
 

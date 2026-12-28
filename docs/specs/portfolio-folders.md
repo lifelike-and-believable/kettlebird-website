@@ -3,18 +3,18 @@ id: spec-portfolio-folders
 status: implemented
 derived-from:
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
-  - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: d8a24687a575
+  - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 4c7e1c084bc9
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 67e36d32a98f
   - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: d8f06941b3ba
   - design-portfolio-folders#accessibility: 19a2aafa0389
   - design-portfolio-folders#where-it-applies: 949902a35d6b
-  - docs-viewing-artwork#find-a-piece: d768bb63e241
+  - docs-viewing-artwork#find-a-piece: d2aa626d8af0
   - docs-viewing-artwork#open-a-subfolder: 797eded3e6b1
-  - docs-viewing-artwork#see-a-piece-full-screen: 751fc3f3330e
-  - docs-viewing-artwork#go-to-the-next-piece: a46a71bec73e
-  - docs-editing-your-site#art: 8e0398a66773
+  - docs-viewing-artwork#see-a-piece-full-screen: 163c4bc17c0d
+  - docs-viewing-artwork#go-to-the-next-piece: 0c6fa709438e
+  - docs-editing-your-site#art: 4c9f749fc2af
   - docs-editing-your-site#subfolders: 5b9bb3c3e2aa
-  - docs-previewing#which-page-you-see: f87aa1e0aaf4
+  - docs-previewing#which-page-you-see: 6228ebc4a828
   - story-portfolio-folders-browse-the-folders: a8fb25e025c8
   - story-portfolio-folders-open-a-subfolder: 5ed224b1ccb6
   - story-site-search-and-link-previews: dc03a8ed0de2
@@ -75,7 +75,7 @@ Source: the sections of the guides (docs-viewing-artwork, docs-editing-your-site
 | AC-4 | The row's entries are in order of date, newest first; pieces with no date come after the dated ones, in title order; a subfolder takes the place its newest piece would have among the loose pieces. A piece in a subfolder of a folder isn't also loose in that folder. | test: unit "order" | docs-editing-your-site#art, docs-editing-your-site#subfolders |
 | AC-5 | The row has the site's two arrow buttons (design-arrows), over its ends on a computer and under it, at left and right, on a phone. Each scrolls the row by 75% of its width. At the start, "Scroll left" can't be used (`aria-disabled="true"`, dashed, skipped by Tab); at the end, "Scroll right"; a row that fits shows both as can't be used. Clicking one that can't be used does nothing. | test: unit "arrows"; e2e "the row" | docs-viewing-artwork#find-a-piece |
 | AC-6 | A piece's picture is requested at the row's height (twice that on a 2× screen), at its own shape; pictures beyond the first screen load lazily. | test: e2e "pictures" | story-portfolio-folders-browse-the-folders |
-| AC-7 | Choosing a piece opens its dialog, and full screen from there, as today (portfolio-full-screen). | test: e2e "the row" | docs-viewing-artwork#find-a-piece, docs-viewing-artwork#see-a-piece-full-screen |
+| AC-7 | Choosing a piece opens its page, and full screen from there (portfolio-piece-pages AC-11, AC-13; it opened a dialog). | test: e2e "the row" | docs-viewing-artwork#find-a-piece, docs-viewing-artwork#see-a-piece-full-screen |
 
 ### Subfolders on the page (story 2)
 
@@ -86,9 +86,9 @@ Source: the sections of the guides (docs-viewing-artwork, docs-editing-your-site
 | AC-10 | Opening a subfolder announces "Fan Work: Murderbot, 4 pieces." (polite) and moves focus to its first piece. The back tab shows the folder's top level, scrolled to the subfolder's thumbnail, and puts focus on it. At the top level there's no back tab. | test: component "open and close"; e2e "subfolders" | story-portfolio-folders-open-a-subfolder |
 | AC-11 | One subfolder is open at a time: opening one in another folder returns the first folder to its top level. | test: component "open and close" | docs-viewing-artwork#open-a-subfolder |
 | AC-12 | Each subfolder has an address, `/portfolio/<folder part>/<its web address>`, built ahead of time (`subfolderPaths`). It shows the Portfolio with that subfolder open, scrolled to its folder; without scripts, a subfolder's thumbnail is a link to its address and the back tab a link to `/portfolio`. A subfolder with no published pieces, or an address that isn't one, is **Page not found**. | test: unit "addresses"; e2e "addresses" | docs-viewing-artwork#open-a-subfolder, docs-editing-your-site#subfolders |
-| AC-13 | History (`indexAction`, component): opening a subfolder from the page pushes a history entry with its address; the back tab goes back one entry when the entry before is the Portfolio's top level opened in this visit, and otherwise replaces the entry with `/portfolio`. On `popstate` the page shows what the address says (that subfolder open, or every folder at its top level), announcing it as in AC-10 without moving focus, and an open piece dialog closes; full screen's own history entry is its own, as today. In Preview the address never changes. | test: unit "history"; component "history" | docs-viewing-artwork#open-a-subfolder |
+| AC-13 | History (`indexAction`, component): opening a subfolder from the page pushes a history entry with its address; the back tab goes back one entry when the entry before is the Portfolio's top level opened in this visit, and otherwise replaces the entry with `/portfolio`. On `popstate` the page shows what the address says (that subfolder open, or every folder at its top level), announcing it as in AC-10 without moving focus; full screen's own history entry is on the piece's page (portfolio-piece-pages AC-11; an open piece dialog used to close here). In Preview the address never changes. | test: unit "history"; component "history" | docs-viewing-artwork#open-a-subfolder |
 | AC-14 | A subfolder's page has the title "Murderbot · Fan Work · Portfolio • Kettlebird Creations", the description "Star's Murderbot pieces, in Fan Work: 4 pieces." (1 piece: "1 piece"), its own canonical address, and as its link preview its newest piece fitted whole in 1200 × 630 on paper (as the Portfolio's, site-search AC-7), with that piece's alt text. Its address is in the sitemap. | test: unit "subfolder page"; e2e "addresses" | docs-viewing-artwork#open-a-subfolder, story-site-search-and-link-previews |
-| AC-15 | Full screen from a piece in an open subfolder turns through that subfolder's pieces, in its order, and the count reads "3 of 4 · Murderbot"; from a loose piece, through its folder's loose pieces in the row's order, and the count reads "3 of 12 · Fan Work" as today. (Amends portfolio-full-screen AC-8, whose order was every piece in the section.) | test: unit "full screen" | docs-viewing-artwork#see-a-piece-full-screen, docs-viewing-artwork#go-to-the-next-piece |
+| AC-15 | Full screen from the page of a piece shown in a subfolder (portfolio-piece-pages AC-7) turns through that subfolder's pieces, in its order, and the count reads "3 of 4 · Murderbot"; from a loose piece, through its folder's loose pieces in the row's order, and the count reads "3 of 12 · Fan Work" as today. (Amends portfolio-full-screen AC-8, whose order was every piece in the section.) | test: unit "full screen" | docs-viewing-artwork#see-a-piece-full-screen, docs-viewing-artwork#go-to-the-next-piece |
 | AC-16 | Folder tabs and subfolder names wrap rather than overflow; at 320 px wide and with text at 200%, nothing on the page scrolls sideways but the rows; an open tab's words on a phone are 1.15rem. The page passes the axe check, at the top level and with a subfolder open, on a phone and a computer. | test: e2e "reflow and axe" | story-portfolio-folders-browse-the-folders |
 
 ### The editor (story 3)

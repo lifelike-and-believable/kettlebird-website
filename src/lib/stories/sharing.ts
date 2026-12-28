@@ -2,6 +2,7 @@
 // Design: docs/design/story-reader.md (Flow: a fan). Spec: docs/specs/story-reader-pages.md AC-9 to AC-11. Pure.
 import type { ComicSeries } from '../comics/model';
 import { absoluteUrl, comicEntries, FALLBACK_IMAGE_PATH, type ComicEntry, type LinkPreview } from '../comics/sharing';
+import { piecePath } from '../portfolio/pieces';
 import type { NewsPost } from '../queries';
 import { oneLine } from '../text';
 import { chapterLabel, chapterPath, hasPage, shownChapters, storyPath, type Story, type StoryChapter } from './model';
@@ -29,12 +30,16 @@ export function chapterPreview(story: Story, chapter: StoryChapter, site: string
 
 /**
  * AC-10: the news page's entries: posts, with stories linked to their pages, and later chapters on their own;
- * and comics' chapters, by the day they were added (docs/specs/rss-feed.md AC-8).
+ * and comics' chapters, by the day they were added (docs/specs/rss-feed.md AC-8). `pieces` has the address of
+ * each piece's page, by id (docs/specs/portfolio-piece-pages.md AC-18).
  */
-export function newsEntries(posts: NewsPost[], stories: Story[], limit = 20, series: ComicSeries[] = []): NewsEntry[] {
+export function newsEntries(posts: NewsPost[], stories: Story[], limit = 20, series: ComicSeries[] = [], pieces = new Map<string, string>()): NewsEntry[] {
   const byId = new Map(stories.map((s) => [s.id, s]));
   const fromPosts: NewsEntry[] = posts.map((post) => {
-    if (post._type !== 'writtenWork') return { kind: 'post', post, href: '/portfolio', external: false, date: post.publishDate };
+    if (post._type !== 'writtenWork') {
+      const slug = pieces.get(post._id);
+      return { kind: 'post', post, href: slug ? piecePath(slug) : '/portfolio', external: false, date: post.publishDate };
+    }
     const story = byId.get(post._id);
     if (story && hasPage(story)) return { kind: 'post', post, href: storyPath(story.slug!), external: false, date: post.publishDate };
     return post.externalLink

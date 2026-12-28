@@ -23,11 +23,11 @@ Each folder's row scrolls horizontally, its pieces whole at the row's height, wi
 
 ## REQ-portfolio-4: Viewing one piece
 
-Activating a piece opens a dialog with the larger image, title, description, and tags, and a Close button that returns to the gallery.
+Retired (design-portfolio-piece-pages, 2026-12-28): a piece opens its own page, REQ-portfolio-5. It used to open a dialog over the gallery.
 
 ## REQ-portfolio-5: A page for each piece
 
-Each published piece with a picture has its own page, at its own address, showing the whole piece with its title, description, tags and date. A link to it can be shared and opens on that piece; search engines can list it, with the piece as its picture. The address is made from the piece's title without Star filling anything in, and stays the same when the title changes. Choosing a piece in the Portfolio opens its page, and going back returns to the same place. (Unmet today: a piece shows only in the Portfolio's dialog, REQ-portfolio-4, which has no address. The page replaces the dialog when it's built.)
+Each published piece with a picture has its own page, at its own address, showing the whole piece with its title, description, tags and date. A link to it can be shared and opens on that piece; search engines can list it, with the piece as its picture. The address is made from the piece's title without Star filling anything in, and stays the same when the title changes. Choosing a piece in the Portfolio opens its page, and going back returns to the same place.
 
 ## Constraints
 
@@ -36,6 +36,6 @@ Each published piece with a picture has its own page, at its own address, showin
 ## Open questions
 
 1. When the CMS has no gallery items, the page shows 18 hardcoded placeholder items, some titled after other studios' shows. Should production show an empty state instead?
-2. The dialog does not close on Escape, keep focus inside while open, or return focus to the piece afterward. Treat these as bugs against REQ-portfolio-4 (tier:fix), or as new requirements?
+2. Settled: the dialog is gone (REQ-portfolio-4).
 3. The `featured` flag in the schema is not used. Should featured work appear on the home page?
 4. Should visitors be able to filter by tag as well as category?

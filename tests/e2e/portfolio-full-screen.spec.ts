@@ -1,14 +1,13 @@
-// End-to-end tests for full screen in the portfolio. The fixture build's portfolio is empty, so these
-// use the preview of the draft piece (Crooked Moon), which shows the portfolio with the published fixture
-// pieces (tests/fixtures/drafts.ts): Original Work is Night Market (3000 × 2000), Late Night Alibi,
-// Coming Soon (no picture), Jungle Eyes and Crooked Moon; Fan Work is Late Night Alibi. The image CDN is
+// End-to-end tests for full screen, from the pieces' pages (portfolio-piece-pages AC-11), which the
+// fixture build makes from tests/fixtures/pieces.ts: Original Work is Night Market (3000 × 2000), Late Night Alibi,
+// Coming Soon (no picture), Jungle Eyes and Crooked Moon; Late Night Alibi is in Fan Work too. The image CDN is
 // answered from a local picture. Criteria: docs/specs/portfolio-full-screen.md.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { titleSlug } from '../../sanity-studio/lib/piece-address';
 
 const LAPTOP = { width: 1280, height: 800 };
 const PHONE = { width: 390, height: 844 };
-const PORTFOLIO = '/preview/galleryItem/piece-moon?sanity-preview-secret=fixture-preview-key';
 const PICTURE = readFileSync('public/assets/images/bkgd-artwork.jpg');
 
 /** Answers the image CDN, recording each request's asset and width; `fail` names assets that 404. */
@@ -28,21 +27,20 @@ const view = (page: Page) => page.getByRole('dialog', { name: 'Full screen' });
 const bar = (page: Page) => view(page).locator('[data-fs-count]');
 const level = (page: Page) => view(page).locator('[data-fs-level]');
 
-async function open(page: Page, title: string, section = 'Original Work') {
-  await page.goto(PORTFOLIO);
-  await page.getByRole('region', { name: section }).getByRole('button', { name: `View ${title}` }).click();
-  await page.getByRole('dialog', { name: title }).getByRole('button', { name: 'Full screen' }).click();
+const button = (page: Page) => page.getByRole('button', { name: 'Full screen' });
+async function open(page: Page, title: string) {
+  await page.goto(`/portfolio/${titleSlug(title)}`);
+  await button(page).click();
   await expect(view(page)).toBeVisible();
 }
 
 test('portfolio-full-screen#AC-1 AC-2 opening', async ({ page }) => {
   await page.setViewportSize(LAPTOP);
   await cdn(page);
-  await page.goto(PORTFOLIO);
   // A piece without a picture has no Full screen.
-  await page.getByRole('button', { name: 'View Coming Soon' }).click();
-  await expect(page.getByRole('dialog', { name: 'Coming Soon' }).getByRole('button', { name: 'Full screen' })).toHaveCount(0);
-  await page.keyboard.press('Escape');
+  await page.goto('/portfolio/coming-soon');
+  await expect(page.getByRole('heading', { level: 1, name: 'Coming Soon' })).toBeVisible();
+  await expect(button(page)).toHaveCount(0);
   await open(page, 'Night Market');
   await expect.poll(() => page.evaluate(() => document.fullscreenElement?.getAttribute('aria-label'))).toBe('Full screen');
   await expect(bar(page)).toHaveText('1 of 4 · Original Work');
@@ -58,16 +56,16 @@ test('portfolio-full-screen#AC-2 the window-covering view', async ({ page }) => 
   });
   await page.setViewportSize(PHONE);
   await cdn(page);
-  const address = PORTFOLIO;
+  const address = '/portfolio/jungle-eyes';
   await open(page, 'Jungle Eyes');
   const box = (await view(page).boundingBox())!;
   expect(box).toMatchObject({ x: 0, y: 0, width: PHONE.width, height: PHONE.height });
   expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
   expect(page.url()).toContain(address);
-  // Back closes the view, back on the dialog, on the same page.
+  // Back closes the view, on the same page.
   await page.goBack();
   await expect(view(page)).toHaveCount(0);
-  await expect(page.getByRole('dialog', { name: 'Jungle Eyes' })).toBeVisible();
+  await expect(button(page)).toBeFocused();
   expect(page.url()).toContain(address);
 });
 
@@ -173,12 +171,12 @@ test('portfolio-full-screen#AC-10 AC-11 turning', async ({ page }) => {
   await expect(view(page).getByText('Jungle Eyes', { exact: true })).toBeVisible();
   await page.keyboard.press('ArrowLeft');
   await expect(bar(page)).toHaveText('2 of 4 · Original Work');
-  // Opened from Fan Work, it turns through Fan Work.
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
-  await page.getByRole('region', { name: 'Fan Work' }).getByRole('button', { name: 'View Late Night Alibi' }).click();
-  await page.getByRole('dialog', { name: 'Late Night Alibi' }).getByRole('button', { name: 'Full screen' }).click();
-  await expect(bar(page)).toHaveText('1 of 1 · Fan Work');
+  // A piece in two sections turns through its page's own, the first in the Portfolio's order.
+  await open(page, 'Late Night Alibi');
+  await expect(bar(page)).toHaveText('2 of 4 · Original Work');
+  // One in a subfolder turns through the subfolder.
+  await open(page, 'Orchard Cover');
+  await expect(bar(page)).toHaveText('2 of 2 · Book covers');
 });
 
 test('portfolio-full-screen#AC-12 loading', async ({ page }) => {
@@ -202,13 +200,14 @@ test('portfolio-full-screen#AC-3 leaving', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(view(page)).toHaveCount(0);
   expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
-  // One Escape leaves only full screen: the dialog of the piece last shown is open.
-  await expect(page.getByRole('dialog', { name: 'Late Night Alibi' })).toBeVisible();
+  // The page of the piece last shown takes the first one's place.
+  await expect(page).toHaveURL(/\/portfolio\/late-night-alibi$/);
+  await expect(button(page)).toBeFocused();
   // The browser's own exit does the same.
-  await page.getByRole('dialog', { name: 'Late Night Alibi' }).getByRole('button', { name: 'Full screen' }).click();
+  await button(page).click();
   await expect(view(page)).toBeVisible();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
   await page.evaluate(() => document.exitFullscreen());
   await expect(view(page)).toHaveCount(0);
-  await expect(page.getByRole('dialog', { name: 'Late Night Alibi' })).toBeVisible();
+  await expect(button(page)).toBeFocused();
 });

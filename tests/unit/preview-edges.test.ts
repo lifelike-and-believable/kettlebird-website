@@ -121,10 +121,10 @@ describe('content-editing-preview#AC-4 AC-10 targets, edges', () => {
     expect(previewTarget(doc('galleryItem', { image, category: [1, '', 'wip'] })).anchor).toBe('section-wip');
     expect(previewTarget(doc('galleryItem', { image, category: 'original' })).message).toBe('Choose a portfolio section to see where this piece goes.');
     expect(previewTarget(doc('galleryItem', { image: {}, category: ['original'] })).message).toBe('Add the picture to preview it.');
-    expect(previewTarget(doc('galleryItem', { image: {}, category: ['original'] }), { opened: true }).name).toBe('the Portfolio, with this piece opened');
+    expect(previewTarget(doc('galleryItem', { image: {}, category: ['original'] }), { opened: true }).name).toBe("this piece's page");
     expect(previewTarget(doc('galleryItem', { category: [] }), { opened: true })).toEqual({
-      page: 'portfolio',
-      name: 'the Portfolio, with this piece opened',
+      page: 'piece',
+      name: "this piece's page",
       message: 'Choose a portfolio section to see where this piece goes.',
     });
   });

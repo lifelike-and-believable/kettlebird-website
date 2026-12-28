@@ -34,7 +34,7 @@ test('portfolio-size#AC-2 pictures', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   const asked = await cdn(page);
   await page.goto(BOOKS);
-  await expect(region(page, 'Original Work').getByRole('button', { name: 'View Night Market' }).locator('img')).toBeVisible();
+  await expect(region(page, 'Original Work').getByRole('link', { name: 'Night Market' }).locator('img')).toBeVisible();
   const lantern = asked.find((u) => u.pathname.includes('Lantern1'))!;
   expect(Number(lantern.searchParams.get('h'))).toBe(240);
 });

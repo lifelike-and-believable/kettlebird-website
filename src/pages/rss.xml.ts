@@ -2,7 +2,8 @@
 import type { APIRoute } from 'astro';
 import { getComicSeries } from '../lib/comics/source';
 import { feedEntries, rssXml } from '../lib/feed';
-import { getFeedArt, type FeedArtItem } from '../lib/queries';
+import { piecePath, pieceSlugs } from '../lib/portfolio/pieces';
+import { getAllGalleryItems, type GalleryItem } from '../lib/queries';
 import { urlFor } from '../lib/sanity';
 import { siteHref } from '../lib/seo';
 import { getStories } from '../lib/stories/source';
@@ -10,15 +11,17 @@ import { getStories } from '../lib/stories/source';
 const PICTURE_WIDTH = 1000;
 
 export const GET: APIRoute = async ({ site }) => {
-  let items: FeedArtItem[] = [];
+  let items: GalleryItem[] = [];
   try {
-    items = await getFeedArt();
+    items = await getAllGalleryItems();
   } catch (e) {
     console.warn('[rss] Could not fetch art:', e);
   }
+  const slugs = pieceSlugs(items);
   const art = items.map((item) => ({
     id: item._id,
     title: item.title,
+    path: slugs.has(item._id) ? piecePath(slugs.get(item._id)!) : undefined,
     added: item._createdAt,
     date: item.date,
     image: item.image?.asset ? urlFor(item.image).width(PICTURE_WIDTH).fit('max').auto('format').url() : undefined,

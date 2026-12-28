@@ -11,7 +11,7 @@ derived-from:
   - story-site-home-tiles-and-icon: ae1613c4eab6
   - docs-site-settings#the-home-page: 84165fe26b5d
   - docs-site-settings#your-contact-email-and-social-links: b1458ce66451
-  - docs-going-live#in-search-results-and-link-previews: 3f0da32aad7d
+  - docs-going-live#in-search-results-and-link-previews: 511abaeab62a
 tests-commit: 946ff511a60a8a03d00d5dad3f5d134ec2a14096
 ---
 

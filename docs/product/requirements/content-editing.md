@@ -15,7 +15,7 @@ Star can add, edit, and remove gallery items, comic series and pages, written wo
 
 ## REQ-content-editing-2: Alt text
 
-A gallery item's alt text (up to 240 characters) is used as the image's alternative text in the portfolio and its dialog; an item without alt text falls back to its title. Comic pages also have an alt text field, unused until a comic reader exists.
+A gallery item's alt text (up to 240 characters) is used as the image's alternative text in the portfolio and on the piece's page; an item without alt text falls back to its title. Comic pages also have an alt text field, unused until a comic reader exists.
 
 ## REQ-content-editing-3: Site text
 

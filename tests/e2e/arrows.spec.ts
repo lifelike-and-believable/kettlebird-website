@@ -5,6 +5,7 @@
 // Criteria: docs/specs/site-arrows.md.
 import { devices, expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { titleSlug } from '../../sanity-studio/lib/piece-address';
 import { ARROWS } from '../../src/lib/arrows';
 
 const BEIGE = 'rgb(245, 241, 232)';
@@ -48,9 +49,8 @@ async function cdn(page: Page) {
 }
 async function openFullScreen(page: Page, title: string) {
   await cdn(page);
-  await page.goto(PORTFOLIO);
-  await page.getByRole('region', { name: 'Original Work' }).getByRole('button', { name: `View ${title}` }).click();
-  await page.getByRole('dialog', { name: title }).getByRole('button', { name: 'Full screen' }).click();
+  await page.goto(`/portfolio/${titleSlug(title)}`);
+  await page.getByRole('button', { name: 'Full screen' }).click();
   await expect(view(page)).toBeVisible();
 }
 /** Every drawn arrow on the page uses the shared shape. */
@@ -288,10 +288,9 @@ test('site-arrows#AC-10 full screen, enlarged text', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true);
   await page.setViewportSize({ width: 320, height: 640 });
   await cdn(page);
-  await page.goto(PORTFOLIO);
+  await page.goto('/portfolio/late-night-alibi');
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-  await page.getByRole('region', { name: 'Original Work' }).getByRole('button', { name: 'View Late Night Alibi' }).click();
-  await page.getByRole('dialog', { name: 'Late Night Alibi' }).getByRole('button', { name: 'Full screen' }).click();
+  await page.getByRole('button', { name: 'Full screen' }).click();
   await expect(view(page)).toBeVisible();
   [p, z, n] = [await box(previous), await box(zoom), await box(next)];
   for (const [name, b] of [['Previous', previous], ['Next', next]] as const) {

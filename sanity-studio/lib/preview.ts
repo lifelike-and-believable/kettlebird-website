@@ -24,7 +24,7 @@ export const PREVIEW_TEXT = {
   hide: 'Hide preview',
   computer: 'Computer',
   phone: 'Phone',
-  showOpened: 'Show it opened',
+  showOpened: 'Show its page',
   ribbon: "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published.",
   published: 'Published. The site matches this preview once the status at the top right says Live.',
   updated: 'Updated just now',

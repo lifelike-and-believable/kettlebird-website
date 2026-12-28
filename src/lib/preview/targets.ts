@@ -15,7 +15,7 @@ export type PreviewKind =
   | 'product'
   | 'commissionType';
 
-export type PreviewPage = 'portfolio' | 'reader' | 'series' | 'commissions' | 'about' | 'home' | 'writing' | 'story' | 'chapter' | 'shop';
+export type PreviewPage = 'portfolio' | 'piece' | 'reader' | 'series' | 'commissions' | 'about' | 'home' | 'writing' | 'story' | 'chapter' | 'shop';
 
 export const PREVIEW_KINDS: PreviewKind[] = [
   'galleryItem',
@@ -69,7 +69,7 @@ export interface TargetContext {
   series?: RawDoc;
   /** For a chapter: the page number open in the page panel. */
   page?: number;
-  /** For an art piece: whether Show it opened is on. */
+  /** For an art piece: whether Show its page is on (portfolio-piece-pages AC-20). */
   opened?: boolean;
   /** For the about page: the first changed part, to scroll to. */
   firstChanged?: string;
@@ -97,10 +97,10 @@ export function previewTarget(doc: RawDoc, context: TargetContext = {}): Preview
   switch (doc._type) {
     case 'galleryItem': {
       const sections = list(doc.category).map(text).filter(Boolean);
-      const name = context.opened ? 'the Portfolio, with this piece opened' : 'the Portfolio';
-      if (sections.length === 0) return { page: 'portfolio', name, message: PREVIEW_MESSAGES.noSection };
-      if (!hasImage(doc)) return { page: 'portfolio', name, message: PREVIEW_MESSAGES.noPicture };
-      return { page: 'portfolio', name, anchor: `section-${sections[0]}` };
+      const shown = context.opened ? { page: 'piece' as const, name: "this piece's page" } : { page: 'portfolio' as const, name: 'the Portfolio' };
+      if (sections.length === 0) return { ...shown, message: PREVIEW_MESSAGES.noSection };
+      if (!hasImage(doc)) return { ...shown, message: PREVIEW_MESSAGES.noPicture };
+      return context.opened ? shown : { ...shown, anchor: `section-${sections[0]}` };
     }
     // portfolio-folders AC-23: the Portfolio with the subfolder open.
     case 'portfolioSubfolder': {

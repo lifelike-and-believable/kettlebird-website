@@ -2,7 +2,7 @@
 id: epic-portfolio-full-screen
 status: approved
 derived-from:
-  - requirements-portfolio#REQ-portfolio-4: 136ce70ca3a4
+  - requirements-portfolio#REQ-portfolio-4: 15382f53f9e1
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65
   - persona-fan#frustrations: 078d5295ca3a

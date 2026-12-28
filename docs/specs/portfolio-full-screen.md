@@ -6,15 +6,15 @@ derived-from:
   - design-portfolio-full-screen#decisions: f907cb00c8d3
   - design-portfolio-full-screen#accessibility: cfebce56a3e9
   - design-portfolio-full-screen#states-and-errors: ab8f21b8d0b9
-  - story-portfolio-full-screen-view-a-piece-full-screen: 19f9bca00ea0
+  - story-portfolio-full-screen-view-a-piece-full-screen: 1c66c22f239b
   - story-portfolio-full-screen-move-between-pieces-full-screen: 496c24c72cca
-  - docs-viewing-artwork#see-a-piece-full-screen: 751fc3f3330e
+  - docs-viewing-artwork#see-a-piece-full-screen: 163c4bc17c0d
   - docs-viewing-artwork#zoom-in: 5d12df3dcbc0
-  - docs-viewing-artwork#go-to-the-next-piece: a46a71bec73e
+  - docs-viewing-artwork#go-to-the-next-piece: 0c6fa709438e
   - docs-viewing-artwork#hide-the-controls: 544633dc346c
-  - docs-viewing-artwork#leave-full-screen: d74d335970a0
-  - docs-viewing-artwork#using-a-screen-reader-or-a-keyboard: 3e3a2a481749
-  - docs-viewing-artwork#if-something-doesnt-look-right: fd1e8697e5f1
+  - docs-viewing-artwork#leave-full-screen: 23beaa371fcc
+  - docs-viewing-artwork#using-a-screen-reader-or-a-keyboard: cbd4a6602c6b
+  - docs-viewing-artwork#if-something-doesnt-look-right: 5f0e69450996
 tests-commit: 0ed12675670da365fe69644b805879970134fbfa
 unlocks:
   - tests/e2e/portfolio-full-screen.spec.ts: two corrections found by the first run against the build. "the opening" and "turning" looked for the title with a partial match, which also found the screen reader's announcement (it starts with the title); they now match the title exactly. "leaving" used the browser's own exit, and "opening" read the full-screen element, before the browser had finished entering full screen (it does so a moment after the view appears); both now wait for it. The criteria are unchanged.
@@ -49,15 +49,15 @@ Source: the sections of docs-viewing-artwork that describe each behaviour; the s
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-1 | A dialog whose piece has a picture has a **Full screen** button (named "Full screen") at the lower right of its picture: labelled on a wide screen, an icon of four corners on a phone. It, or a click or tap on the dialog's picture, opens the view on that piece. A piece without a picture has no **Full screen**. | test: unit "opening"; e2e "opening" | docs-viewing-artwork#see-a-piece-full-screen |
+| AC-1 | The page of a piece with a picture has a **Full screen** button. It, or a click or tap on the page's picture, opens the view on that piece (portfolio-piece-pages AC-11; it was on the picture in the piece's dialog). A piece without a picture has no **Full screen**. | test: unit "opening"; e2e "opening" | docs-viewing-artwork#see-a-piece-full-screen |
 | AC-2 | Opening asks for the browser's full-screen mode on the view. Where the browser has none or refuses, the view covers the window (fixed, the viewport's full height, clear of safe areas) and pushes one history entry with no change of address; Back then closes the view. Either way the page behind doesn't scroll, and pinching zooms the piece, not the page (`touch-action: none` on the view). | test: unit "opening"; e2e "the window-covering view" | docs-viewing-artwork#see-a-piece-full-screen, docs-viewing-artwork#leave-full-screen |
-| AC-3 | **Close**, Escape, the browser's own exit from full screen, or Back (where the view covers the window) closes the view and shows the dialog of the piece last shown, with focus on its **Full screen**. One Escape closes only the view: while the view is open, the dialog's own Escape, Tab trap and outside click do nothing. The dialog's **Close** then returns focus to that piece's card in the gallery, its section's row scrolled to it. | test: unit "leaving"; e2e "leaving" | docs-viewing-artwork#leave-full-screen, docs-viewing-artwork#using-a-screen-reader-or-a-keyboard |
+| AC-3 | **Close**, Escape, the browser's own exit from full screen, or Back (where the view covers the window) closes the view, on the page of the piece last shown, with focus on its **Full screen** (portfolio-piece-pages AC-11; it was the dialog). | test: unit "leaving"; e2e "leaving" | docs-viewing-artwork#leave-full-screen, docs-viewing-artwork#using-a-screen-reader-or-a-keyboard |
 
 ### The picture and zoom
 
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
-| AC-4 | The view shows the dialog's picture at once, fitted, then a copy from the image CDN at the fitted size times the device's pixel ratio; past 150% zoom, twice that; past 300%, four times. No request is wider than the original, nor longer than 4,000 px on its longer side. The sharper copy replaces the shown one when it has loaded. | test: unit "picture sizes"; e2e "picture sizes" | docs-viewing-artwork#see-a-piece-full-screen |
+| AC-4 | The view shows the page's picture at once, fitted, then a copy from the image CDN at the fitted size times the device's pixel ratio; past 150% zoom, twice that; past 300%, four times. No request is wider than the original, nor longer than 4,000 px on its longer side. The sharper copy replaces the shown one when it has loaded. | test: unit "picture sizes"; e2e "picture sizes" | docs-viewing-artwork#see-a-piece-full-screen |
 | AC-5 | At 100% the piece fits whole and centred: between the bars while they show, in the whole view while they're hidden. The zoom level counts from that fit, and reads "100%". | test: unit "zoom"; e2e "zoom" | docs-viewing-artwork#zoom-in |
 | AC-6 | Zoom is by pinching; by double-click or double-tap (to 250% at that point, or back to 100% when zoomed); by the wheel or trackpad at the pointer; by **+** and **−** (×1.5 a step); by the +, = and − keys (and the number pad's); **Fit** and 0 return to 100%. Zoom stays between 100% and the larger of 200% and the zoom at which one picture pixel covers two device pixels. On a wide screen, while zoomed, a corner map shows the whole piece with the part on screen outlined. | test: unit "zoom"; e2e "zoom" | docs-viewing-artwork#zoom-in |
 | AC-7 | While zoomed, a drag moves the piece, stopping at its edges; Shift with an arrow key, and Up and Down, move it by a tenth of the view. A drag never turns. | test: unit "moving around"; e2e "moving around" | docs-viewing-artwork#zoom-in |
@@ -74,7 +74,7 @@ Source: the sections of docs-viewing-artwork that describe each behaviour; the s
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
 | AC-10 | **Previous**, **Next**, and the Left and Right arrow keys (at any zoom) turn; so does a swipe while the piece fits, if it's mostly sideways, at least 50 px, and doesn't start within 20 px of the view's left edge. Each piece opens at 100%. Under reduced motion, a turn cuts to the next piece. | test: unit "turning"; e2e "turning" | docs-viewing-artwork#go-to-the-next-piece |
-| AC-11 | The order is the pieces of the section the piece was opened from, in their gallery order, leaving out pieces without a picture; a piece the preview opened directly counts from its first section. The count counts only those. **Previous** on the first and **Next** on the last can't be used; there's no wrapping. | test: unit "order"; e2e "turning" | docs-viewing-artwork#go-to-the-next-piece |
+| AC-11 | The order is the pieces of the folder or subfolder the piece's page shows it in, in their order there, leaving out pieces without a picture (portfolio-piece-pages AC-7, AC-11; it was the section the piece was opened from). The count counts only those. **Previous** on the first and **Next** on the last can't be used; there's no wrapping. | test: unit "order"; e2e "turning" | docs-viewing-artwork#go-to-the-next-piece |
 | AC-12 | Once the current piece has loaded, its next and previous pieces are fetched, the one in the direction of the last turn first. A turned-to piece that hasn't loaded shows its title and count at once and, after 300 ms, a loading sign; one that fails shows "This piece couldn't load." | test: unit "loading"; e2e "loading" | docs-viewing-artwork#go-to-the-next-piece, docs-viewing-artwork#if-something-doesnt-look-right |
 
 ### Accessibility
@@ -82,7 +82,7 @@ Source: the sections of docs-viewing-artwork that describe each behaviour; the s
 | # | Criterion | Verified by | Source |
 |---|---|---|---|
 | AC-13 | The view is a modal dialog named "Full screen" that keeps focus inside it; **Close** has focus when it opens. A polite live region says "Night Market, 3 of 12." on opening and each turn, then the picture's alt text when it has one; changing the zoom by a button or key says the new level ("250%"). Controls that can't be used are dashed, `aria-disabled`, and skipped by Tab. | test: unit "accessibility" | docs-viewing-artwork#using-a-screen-reader-or-a-keyboard |
-| AC-14 | The gallery, its cards and the dialog otherwise look, load and behave as before. | manual: review that the existing gallery tests (`gallery-lightbox.test.tsx`, `line-breaks-lightbox.test.tsx`, `portfolio-reflow.spec.ts`) pass with only the reflow check's card count changed | S1.6 |
+| AC-14 | Retired (portfolio-piece-pages AC-13): the gallery's pieces are links and the dialog is gone. It said that the gallery, its cards and the dialog otherwise look, load and behave as before. | manual: review that the existing gallery tests (`gallery-lightbox.test.tsx`, `line-breaks-lightbox.test.tsx`, `portfolio-reflow.spec.ts`) pass with only the reflow check's card count changed | S1.6 |
 
 ## Scope
 

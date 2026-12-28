@@ -11,7 +11,7 @@ derived-from:
   - design-comic-spread-and-flip#how-it-works: c145d0b6b751
   - design-comic-spread-and-flip#the-page-flip: 2ad0e062a153
   - design-comic-publish-pages#flow: 954976ba8278
-  - design-preview#flow: 257ebbac18cb
+  - design-preview#flow: 6016502b9db5
   - persona-fan#context-of-use: 38883e5abc09
   - persona-artist#skills-and-tools: 4e28d5374320
 ---
