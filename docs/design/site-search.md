@@ -118,7 +118,7 @@ The field's help text in the editor gains one sentence, so Star knows when ticki
 
 ## The move to kettlebird.com
 
-**Done 2026-12-28**, up to step 5's checks for a person and step 6. The steps are kept for the record and for going back.
+**Done 2026-12-28**, every check passed and the forward from `newsite` permanent. The steps are kept for the record and for going back.
 
 Not part of the build. Steps for the day, on the lead's go-ahead (`docs/PROJECT_PLAN.md` has them as a launch item, with the exact DNS records). Corrected 2026-12-28, after reading how the domain is set up: it's registered with DreamHost's nameservers, its website there is only a forward to Star's Tumblr, and DreamHost also handles its email, commissions@kettlebird.com among it.
 

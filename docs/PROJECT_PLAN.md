@@ -53,7 +53,7 @@ The newest changes (2026-12-28):
 - **Old Tumblr links still work:** `kettlebird.com` used to forward to Star's Tumblr, so an address starting `/post/` goes to the same post there (docs/specs/site-search.md AC-14).
 
 Earlier (2026-12-26):
-- **A commission request form** (design-commission-request-form, docs/specs/commission-request-form.md): a first version on the live site for Star to react to. It asks for a name, email, what they'd like, the idea and up to 4 pictures, and emails them to commissions@kettlebird.com, a mailbox at DreamHost. It shows while commissions are open, and the site keeps no copy. Each request can also post a short alert in a Discord channel, with none of the client's details; it's off until the channel's webhook is set in Vercel.
+- **A commission request form** (design-commission-request-form, docs/specs/commission-request-form.md): a first version on the live site for Star to react to. It asks for a name, email, what they'd like, the idea and up to 4 pictures, and emails them to commissions@kettlebird.com, a mailbox at DreamHost. It shows while commissions are open, and the site keeps no copy. Each request can also post a short alert in a Discord channel, with none of the client's details; it's on since the channel's webhook was set in Vercel, and was tested at kettlebird.com on 2026-12-28.
 
 Earlier (2026-11-09):
 - **Smaller folders on a computer** (design-portfolio-size, docs/specs/portfolio-size.md), the lead's change request: rows at most 240 pixels tall (half the size) and the phone's tab sizes at every width, so several folders show at once on a large screen; subfolder grids at most 3 × 3 on a computer, with the count under every thumbnail. Phones are unchanged.
@@ -86,19 +86,14 @@ Earlier (2026-11-08):
 
 ### The move to kettlebird.com (launch)
 
-Done on 2026-12-28, on the lead's go-ahead. The steps and the way back are in design-site-search, The move to kettlebird.com. What's left needs a person:
-
-- sign in at `https://kettlebird.com/studio` and open a preview;
-- send a commission request from `https://kettlebird.com/commissions`, and an email to commissions@kettlebird.com from outside, and see both arrive;
-- add the site to Google Search Console and Bing Webmaster Tools, with `https://kettlebird.com/sitemap-index.xml`.
-
-Then the forward from `newsite.kettlebird.com`, temporary (307) for now, becomes permanent (308).
+Done on 2026-12-28, on the lead's go-ahead. The steps and the way back are in design-site-search, The move to kettlebird.com. The checks a person had to do all passed that day: signing in to the editor and opening a preview, email to and from the domain, a commission request (Star got the email and the Discord alert), and adding the site and its sitemap to Google Search Console and Bing Webmaster Tools.
 
 | Record at DreamHost | Before | Now |
 |---|---|---|
 | `kettlebird.com` A | `208.113.158.83` (DreamHost's forward to Tumblr) | `216.150.1.1` and `216.150.16.1` |
 | `www` | A `208.113.158.83` | CNAME `ba1f87d07febd769.vercel-dns-016.com.` |
 | `newsite` CNAME | `ba1f87d07febd769.vercel-dns-016.com.` | Unchanged |
+| Google's ownership TXT (`google-site-verification=…`) and Bing's CNAME to `verify.bing.com` | None | Added; keep both, or Google and Bing stop counting the site as ours |
 | MX, SPF, DKIM, `mail`, `webmail`, `autoconfig` and the other mail records | DreamHost's | Unchanged |
 
 The nameservers stay at DreamHost, whose website for the domain is now **DNS Only**. That also removed the `ssh` and `ftp` records, which the site doesn't use.
