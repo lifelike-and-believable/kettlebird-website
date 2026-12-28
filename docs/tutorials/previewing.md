@@ -29,7 +29,7 @@ You'll preview a Site settings change and an art piece, at computer and phone wi
 4. Choose **Phone**: the page is shown at a phone's width. Choose **Computer** again. Point at a link in the preview: it says "Links don't work in the preview", and choosing it does nothing.
 5. Choose **Hide preview**. The preview closes and the menu and list widen. Choose **Preview** again: it opens at the width you chose last.
 6. Put **Commissions are…** back to **Open**, clear the note, and wait: the outline and the yellow line go.
-7. Open **Art** and any piece, and choose **Preview**. The portfolio is shown, scrolled to the piece's first section with the carousel at the piece, and the piece outlined if you've changed anything. Change its alt text: the yellow line says "Not visible on the page: alt text". If it's in more than one section, the yellow line names the others ("Also in: …"). Choose **Show it opened**: the piece opens as fans see it.
+7. Open **Art** and any piece, and choose **Preview**. The portfolio is shown, scrolled to the piece's first section with the carousel at the piece, and the piece outlined if you've changed anything. Change its alt text: the yellow line says "Not visible on the page: alt text". If it's in more than one section, the yellow line names the others ("Also in: …"). Choose **Show its page**: the piece's own page is shown, with anything you've changed outlined. Choose it again to go back to the portfolio.
 8. Choose **Publish** with the preview open. The top line turns green: "Published. The site matches this preview once the status at the top right says Live." When the status says **Live**, the outlines go.
 9. Put back anything you changed and publish it, so the site is as it was.
 

@@ -4,9 +4,10 @@ status: approved
 summary: "Previewing a change on its page, on a computer and a phone."
 derived-from:
   - design-help-links#the-help-page: 9b6650022c9f
+  - design-portfolio-piece-pages#for-the-guides: bcd181e7257d
   - design-preview#how-it-works: 11a7966f162b
-  - design-preview#flow: 257ebbac18cb
-  - design-preview#which-page-the-preview-shows-and-where-it-scrolls: db9418c19513
+  - design-preview#flow: 6016502b9db5
+  - design-preview#which-page-the-preview-shows-and-where-it-scrolls: 4afc5020100a
   - design-preview#states-and-errors: 1ef10d577e15
   - story-content-editing-preview: be2784e6f165
   - design-organised-editor#sections-and-fields: 20d25885468d
@@ -32,7 +33,7 @@ Above the page you'll see:
 
 - which page it is, and when the preview last caught up, such as "Updated just now";
 - **Computer** and **Phone**, to switch widths;
-- for an art piece, **Show it opened**;
+- for an art piece, **Show its page**;
 - a line that stays put while you scroll: "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published."
 
 To close it, choose **Hide preview**, where **Preview** was. The menu and list widen again.
@@ -58,7 +59,7 @@ Links in the preview don't go anywhere. Pointing at one says "Links don't work i
 
 | What you're editing | What the preview shows |
 |---|---|
-| An art piece | Your portfolio, scrolled to the piece in its first portfolio section. If it's in other sections too, the yellow line names them. **Show it opened** opens the piece the way fans see it when they choose it. |
+| An art piece | Your portfolio, scrolled to the piece in its first portfolio section. If it's in other sections too, the yellow line names them. **Show its page** shows the piece's own page instead, with your changes on it. **Full screen** and **Share this piece** aren't there in the preview. |
 | A chapter | The reader, at the page open in the chapter's page panel, or page 1 if none is open. To check another page, open it in the chapter. If you move the open page, the preview follows it. |
 | A series | The series' page, from the top. |
 | **Site settings**: **Commissions** | The Commissions page, from the top. |

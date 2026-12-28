@@ -3,7 +3,7 @@ id: epic-content-editing
 status: approved
 derived-from:
   - requirements-content-editing#REQ-content-editing-1: dedad51c8978
-  - requirements-content-editing#REQ-content-editing-2: 70bd4a6ac30a
+  - requirements-content-editing#REQ-content-editing-2: 93d5a5ecd1fd
   - requirements-content-editing#REQ-content-editing-3: ff2249e7189e
   - discovery-cms#decision: 889c200357ba
   - persona-artist#goals: f3044c738f84

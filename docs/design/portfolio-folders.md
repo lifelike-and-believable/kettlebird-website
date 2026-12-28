@@ -58,7 +58,7 @@ At the first look at the mock-ups (2026-11-08): the tabs' corners are rounded a 
 - **Arrows:** the site's arrow buttons (design-arrows, 44 pixels, ink on beige), one at each end of the row. On a computer they sit over the row's ends, vertically centred; on a phone they sit under the row, at its left and right, so the pieces keep the full width. Each moves the row by most of its width. Touch, trackpad and the keyboard scroll the row too, as today.
 - **New: the arrows' "can't be used" state.** At the start of the row the left arrow is dashed and out of reach (design-arrows' "can't be used" look, `aria-disabled`, skipped by Tab); at the end, the right one. A row that fits without scrolling shows both as can't be used. This changes design-arrows' "Where it applies" item 3, where the carousel had no such state; the lead's decision to keep the arrows as the site's is unchanged.
 - **Pictures** are fetched at the row's height for the screen (and twice that on sharp screens), and those off screen load as they come near.
-- Choosing a piece opens its dialog, as today, and full screen from there (design-portfolio-full-screen).
+- Choosing a piece opens its own page, and full screen from there (design-portfolio-piece-pages, 2026-12-28; it opened a dialog before).
 
 ### Subfolders (mock-ups 2, 3, 5 and 12)
 
@@ -71,7 +71,7 @@ At the first look at the mock-ups (2026-11-08): the tabs' corners are rounded a 
 - **History:**
   - Opening a subfolder adds a step to the browser's history, with the subfolder's address.
   - **INDEX** goes back one step when the step before is the Portfolio's top level (so Back afterwards doesn't reopen it); otherwise (the page was opened at the subfolder's address) it replaces the step with `/portfolio`.
-  - Back and Forward show what the address says: the subfolder open, or every folder at its top level. If a piece's dialog or full screen is open, Back closes it first, as today; full screen's own step on an iPhone (design-portfolio-full-screen) is unchanged.
+  - Back and Forward show what the address says: the subfolder open, or every folder at its top level. If full screen is open on a piece's page, Back closes it first; full screen's own step on an iPhone (design-portfolio-full-screen) is unchanged.
   - Sharing or bookmarking a subfolder's address opens the Portfolio with that subfolder open, scrolled to its folder.
 - **Its page:** the title is "Murderbot · Fan Work · Portfolio • Kettlebird Creations"; the description, "Star's Murderbot pieces, in Fan Work: 4 pieces."; the link-preview picture is its newest piece, whole, on paper, as a series' cover is (design-site-search). It's in the sitemap.
 - **Full screen** from a piece in an open subfolder turns through that subfolder's pieces, and the count reads "3 of 4 · Murderbot". From a loose piece at a folder's top level, it turns through that folder's loose pieces, in the row's order, and the count reads "3 of 12" as today.

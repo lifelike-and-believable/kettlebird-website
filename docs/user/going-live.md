@@ -3,6 +3,8 @@ id: docs-going-live
 status: approved
 summary: "What the status at the top right means after you publish."
 derived-from:
+  - design-portfolio-piece-pages#in-search-results-and-shared-links-mock-up-6: 08d846590558
+  - design-portfolio-piece-pages#for-the-guides: bcd181e7257d
   - design-help-links#the-help-page: 9b6650022c9f
   - design-know-when-live#how-it-works: 77244fbbe928
   - design-know-when-live#flow: 97e0aab80d39
@@ -38,7 +40,7 @@ It opens the page of your latest change:
 
 - a chapter: its first page in the reader;
 - a comic series: the series' page;
-- a piece of art: your portfolio;
+- a piece of art: its own page;
 - your about text: the about page;
 - commissions and their prices: the commissions page;
 - a product: the shop;
@@ -68,6 +70,7 @@ Saved changes you haven't published are drafts. The item shows the editor's "not
 Search engines can list your site. A new page can take days or weeks to appear in their results.
 
 - A comic or a story shows its title, its short description and its cover, both in search results and when someone shares its link on a social site or in a message. Without a cover, it shows the site's own picture: the Kettlebird logo with "Kettlebird Creations".
+- Each piece of art has its own page. A search shows its title and description, and a shared link shows the whole piece with them. Its alt text helps picture searches find it, so it's worth writing.
 - The main pages (home, Portfolio, Comics, Writing, Shop, Commissions, About and News) have titles and descriptions that are part of the site, not the editor. To change one, ask the lead.
 - A shared Portfolio link shows the newest piece in your **Featured** section.
 - The Commissions page says whether commissions are open.

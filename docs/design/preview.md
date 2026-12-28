@@ -38,7 +38,7 @@ this design places it. -->
 1. While editing an item, Star chooses **Preview**, at the top of the item (mock-up 8). (It isn't beside **Publish**: the editor draws only one button there and puts any others in a menu, where **Preview** would be hidden, or would push **Publish** into it. Lead, 2026-11-03.)
 2. The editor makes room. The menu and list narrow (the editor folds them to thin strips when the window is narrow), the form stays on the left, and the site page appears on the right (mock-ups 1 to 6). Above the page:
    - which page it is, and when the preview last caught up ("Updated just now");
-   - **Computer** and **Phone**, and for an art piece, **Show it opened**;
+   - **Computer** and **Phone**, and for an art piece, **Show its page** (**Show it opened** until 2026-12-28, design-portfolio-piece-pages);
    - a fixed line that doesn't scroll away: "Preview: not on the site yet. This item's unpublished changes are shown, outlined; everything else is as published."
 3. The parts Star has changed are outlined in dashes: a whole part, such as the picture, the title, the bio or the banner, even if only a word in it changed (lead, 2026-11-03). Anything Star changed that the page can't show, or removed, is listed in a yellow line under it. Examples: "Not visible on the page: alt text"; "Removed: Instagram link"; "Removed from the page: How it works".
 4. As Star types, changes a picture, or moves a crop, the preview catches up. Usually that takes a second or two after Star pauses, and "Updated just now" refreshes when it does.
@@ -51,7 +51,7 @@ this design places it. -->
 
 | Item | Page, and where it scrolls | Mock-up |
 |---|---|---|
-| Art piece | The portfolio, scrolled to the piece's first portfolio section, with that section's carousel moved to the piece. The yellow line names any other sections it's also in. **Show it opened** opens the piece as fans see it when they choose it, over the page. This needs a small addition to the portfolio: a way to open a given piece and move to it, used only by the preview. | 1, 2 |
+| Art piece | The portfolio, scrolled to the piece's first portfolio section, with that section's carousel moved to the piece. The yellow line names any other sections it's also in. **Show its page** shows the piece's own page instead, without **Full screen** or **Share this piece**. The portfolio can move to a given piece, only in the preview. | 1, 2 |
 | Chapter | The reader, at the page open in the chapter's page panel. With no page open, page 1. If Star moves the open page, the preview follows it to its new number. | 3 |
 | Series | The series page, from the top. | 4 |
 | Site settings: Commissions | The Commissions page, from the top. | 5 |
@@ -69,7 +69,7 @@ Low-fidelity. The left side is the editor (Sanity Studio), with the forms from d
 | # | Screen | File |
 |---|---|---|
 | 1 | An art piece at computer width, scrolled to the piece | `mockups/preview/1-art-computer.png` |
-| 2 | **Show it opened**, at phone width | `mockups/preview/2-art-opened-phone.png` |
+| 2 | **Show it opened**, at phone width: the dialog that the piece's page replaced (design-portfolio-piece-pages, mock-up 5) | `mockups/preview/2-art-opened-phone.png` |
 | 3 | A chapter, following the page open in the page panel | `mockups/preview/3-chapter-page.png` |
 | 4 | A series | `mockups/preview/4-series.png` |
 | 5 | Site settings, Commissions: closing them, with what's removed listed | `mockups/preview/5-commissions.png` |
@@ -95,7 +95,7 @@ Also:
 
 ## Accessibility
 
-- **Preview**, **Hide preview**, **Computer**, **Phone** and **Show it opened** are buttons, reachable by keyboard; the chosen width is marked as chosen.
+- **Preview**, **Hide preview**, **Computer**, **Phone** and **Show its page** are buttons, reachable by keyboard; the chosen width is marked as chosen.
 - The fixed line says it's a preview in words; the outlines are an extra cue, and changes the page can't show are listed in words.
 - Screen readers hear the preview as a separate region, named "Preview of the Commissions page". "Preview updated" is announced only when Star pauses, never on every keystroke.
 - The preview never takes keyboard focus from the form when it updates.

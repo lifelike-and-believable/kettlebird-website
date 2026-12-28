@@ -10,7 +10,7 @@ derived-from:
   - persona-commission-client#context-of-use: 230296362b05
   - persona-artist#goals: f3044c738f84
   - persona-artist#frustrations: ef88538c418e
-  - design-portfolio-folders#how-it-works: 1ec9999c0023
+  - design-portfolio-folders#how-it-works: 7230fa161e2a
   - design-portfolio-full-screen#how-it-works: a1a71c5c3e3f
   - design-site-search#link-previews: af4dd97483a6
   - design-site-search#structured-data: 0c0296ee2e6c

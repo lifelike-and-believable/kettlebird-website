@@ -5,8 +5,8 @@ derived-from:
   - story-portfolio-folders-browse-the-folders: a8fb25e025c8
   - story-portfolio-folders-open-a-subfolder: 5ed224b1ccb6
   - design-portfolio-folders#the-page-mock-ups-1-and-4: cc447aa2c5ee
-  - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 80db0c42fd05
-  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: d8a24687a575
+  - design-portfolio-folders#the-row-mock-ups-1-2-and-4: 4c7e1c084bc9
+  - design-portfolio-folders#subfolders-mock-ups-2-3-5-and-12: 67e36d32a98f
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#context-of-use: 38883e5abc09
   - persona-artist#goals: f3044c738f84
@@ -25,7 +25,7 @@ Featured folder; on the site Featured comes first. -->
 ## Personas
 
 - persona-fan: on a large screen today, a 480-pixel row and 2.6rem tabs fill the screen with one folder (mock-up 1); a fan sees one row and part of the next. At about half the size, three folders show at once on 1920 × 1200 (mock-up 2), so a fan sees what's in the Portfolio before choosing where to look. Each piece is smaller, about 7 cm tall on the lead's 27-inch screen and about 4.6 cm on a tablet, so lettering in a piece (a comic's caption, a price list) is no longer readable in the row: a fan opens the piece for that, as they do on a phone today.
-- persona-commission-client: compares artists from examples (#goals). Seeing more folders at once helps them scan; judging detail takes a click into the piece's dialog or full screen, which are unchanged.
+- persona-commission-client: compares artists from examples (#goals). Seeing more folders at once helps them scan; judging detail takes a click into the piece's page or full screen.
 - persona-artist: Star's concept had large folders; the lead found them too large on a desktop (2026-11-09). The look stays Star's (kraft, tabs on fixed sides with their slant, pieces whole); only the sizes change, to the ones phones already use. Star hasn't seen this change yet.
 
 ## The change
@@ -39,7 +39,7 @@ This amends design-portfolio-folders, "The page", "The row" and "Subfolders".
 - **Open tab and INDEX:** on a computer the open tab keeps the 1.35rem of a closed tab ("Past Clients: Book covers", mock-up 5; a long name fits on one line, mock-up 11); on a phone it stays 1.15rem, as today. INDEX is 1.1rem with padding 0.35rem 1rem 0.3rem at every width (about 30 pixels tall, above the 24-pixel minimum target).
 - **Subfolder thumbnails:** a square at the row's height, as today, so 240 pixels on a computer. The name under the grid is 0.85rem with the count, "Book covers · 9", at every width (today the count shows only on phones). The grid shows at most **3 × 3** on a computer (below the name, a 4 × 4 cell would be about 52 pixels; a 3 × 3 cell is about 70, mock-up 10) and at most 2 × 2 on a phone, as today. Grid size's help in the editor gains "Computers show at most 3 × 3, phones 2 × 2."
 - **Folders:** padding 1.5rem above the row and 3rem below it on a computer (today 2rem and 4.4rem); the space above the first tab is 3.4rem. Phones keep theirs.
-- **Unchanged:** the arrows (44 pixels, over the row's ends from 640 pixels wide, under it below), the pieces' 3-pixel edge and shadow, the row's side padding, the order, the fixed sides, the colours, full screen and the dialog.
+- **Unchanged:** the arrows (44 pixels, over the row's ends from 640 pixels wide, under it below), the pieces' 3-pixel edge and shadow, the row's side padding, the order, the fixed sides, the colours and full screen. (Pieces opened a dialog then; since design-portfolio-piece-pages, 2026-12-28, they open their own page.)
 - **Pictures:** fetched for the row's height, so a computer asks for about 240 pixels tall (480 on a sharp screen) instead of 480 (960).
 
 **Option B, a middle step (not chosen):** rows at most 320 pixels, tabs 1.75rem, INDEX 1.4rem, tab corners 16 pixels, subfolder names 1rem, on screens 640 pixels and wider; phones unchanged. Two folders at once on 1920 × 1200 (mock-ups 3 and 6). It keeps a step at 640 pixels (a 639-pixel window's row is 359 pixels, a 640-pixel one's 320).

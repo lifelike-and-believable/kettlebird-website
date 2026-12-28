@@ -25,7 +25,7 @@ You'll publish a change, watch the status at the top right until it says Live, o
 1. Open `/studio` and sign in. At the top right of the top bar there's a status, such as **Live · 2:41 pm** with **View on site**. Open another section of the menu: the status is still there.
 2. Under **Art**, choose **New piece**, call it "Live test", add an image and its alt text, and choose **Publish**. A note says "Published. Updating the site; the status at the top right says when it's live." Within 15 seconds the status says **Updating the site…**.
 3. Keep working, or wait. Within about two minutes the status says **Live** with the time the site was updated, and **View on site** appears.
-4. Choose **View on site**. The portfolio opens in a new tab, and "Live test" is on it.
+4. Choose **View on site**. The piece's own page opens in a new tab, with "Live test" as its heading.
 5. Back in the editor, change the title of "Live test" and publish; then, straight away, change it again and publish. The status says **Updating the site… (2 changes)** or **Updating the site…**. Wait until it says **Live**, then reload the portfolio: it shows the second title.
 6. Open the latest chapter of a comic series, make a small change (for example to its title), and publish. When the status says **Live**, choose **View on site**: the chapter's first page opens.
 7. Open "Live test" and choose **Delete**, then confirm. The status says **Updating the site…**, then **Removed from the site** with a time. Reload the portfolio: "Live test" is gone.

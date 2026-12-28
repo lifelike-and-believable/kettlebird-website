@@ -11,6 +11,8 @@ derived-from:
   - design-organised-editor#states-and-errors: 1685ced558b7
   - story-content-editing-organised-editor: 854514008232
   - design-portfolio-folders#what-star-does-in-the-editor-mock-ups-7-8-and-9: d8f06941b3ba
+  - design-portfolio-piece-pages#how-it-works: 85bfd2cda4a6
+  - design-portfolio-piece-pages#for-the-guides: bcd181e7257d
 ---
 
 # Editing your art, writing, shop and commissions
@@ -35,14 +37,21 @@ Your series, newest first, each with its status. Choose a series to see its deta
 
 | Field | What it's for |
 |---|---|
-| **Title** (required) | Shown when someone points at the picture, and as the heading when it's opened. |
+| **Title** (required) | Shown when someone points at the picture, and as the heading on the piece's page. |
+| **Web address** | Made from the title the first time you publish. Leave it as it is once people may have shared links to it. The piece's page is `kettlebird.com/portfolio/` and this. |
 | **Picture** (required) | Upload the original file; the site makes smaller copies. Pieces show whole; in a subfolder's grid they're cropped square. To keep the important part in view there, choose the picture's **Edit** button, then drag the circle over the part that matters. |
 | **Alt text** | What the picture shows, for people using screen readers. If it's empty, they hear only the title. You can publish without it, but the field reminds you. |
 | **Portfolio sections** (choose at least one) | Original Work, Fan Work, Past Clients, Featured, Work in Progress. A piece can be in more than one. The newest piece in Featured is also the picture when someone shares the Portfolio's link. |
 | **Subfolders** | Optional. At most one in each section this piece is in. Left as Loose, the piece shows on its own in that section. |
-| **Description** | Shown when someone opens the picture on your portfolio. |
-| **Tags** | Words shown under the picture when it's opened, like a character's name. Type one, then press Enter. |
+| **Description** | Shown on the piece's page, and in search results and shared links after its title. |
+| **Tags** | Words shown on the piece's page, like a character's name. Type one, then press Enter. |
 | **Date** | When you made it. The portfolio shows newest first, except in a subfolder set to oldest first; pieces without a date come last. |
+
+Each piece has its own page, with its picture, title, description, tags and date, so people can find it in a search, share it and bookmark it. You don't have to make it: publishing the piece does.
+
+- Renaming a piece, or moving it to another section or subfolder, changes what its page shows. Its web address stays, so shared links keep working.
+- If you clear **Web address** and publish, the piece gets a new one from its title. Links to the old one stop working.
+- A piece in more than one section has one page. It shows the piece in its subfolder if it's in one, otherwise in its first section, and names the others. Featured only counts if the piece is in nothing else.
 
 ## Subfolders
 
@@ -132,4 +141,7 @@ It comes off the site with the next update. This can't be undone. The status at 
 |---|---|---|
 | **Publish** is greyed out, with how many things are left beside it, and a box at the top of the item listing them, such as "Add these before publishing: a title; the picture; at least one portfolio section" | Something required is missing. Each field also shows its own message. | Fill in what's listed. Your work is saved as a draft meanwhile. |
 | "Add alt text so people using screen readers can follow it" on a piece | The picture has no alt text. | Add it if you can; you can still publish. |
+| "Another piece already has this web address. Clear it to get a new one when you publish." on a piece | Two pieces can't share an address. A piece you made with **Duplicate** starts like this. | Clear **Web address**, then publish. |
+| "The Portfolio already uses this web address. Clear it to get a new one when you publish." on a piece | The address is the name of one of your portfolio's sections, like `fan-work`. | Clear **Web address**, then publish. |
+| "Use only small letters, numbers and dashes, like night-market." on a piece | The address has a space, a capital or another sign in it. | Take it out, or clear **Web address**, then publish. |
 | "Nothing here yet. Choose the + button above to add one." | Nothing has been added to that section yet. | Choose the + button at the top of the list. |

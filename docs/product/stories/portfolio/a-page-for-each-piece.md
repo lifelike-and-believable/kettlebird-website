@@ -2,7 +2,7 @@
 id: story-portfolio-a-page-for-each-piece
 status: approved
 derived-from:
-  - requirements-portfolio#REQ-portfolio-5: 023a5808ec34
+  - requirements-portfolio#REQ-portfolio-5: 26ac5be1c5ee
   - persona-fan#goals: 2b047e4cae5d
   - persona-fan#skills-and-tools: 6df01b6c2a65
   - persona-commission-client#goals: 94a5f248cb6c
