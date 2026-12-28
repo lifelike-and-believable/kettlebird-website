@@ -7,8 +7,9 @@ const NAMES = ['Bluesky', 'Tumblr', 'Instagram', 'Ko-fi'];
 
 test('content-editing-site-settings#AC-7 commissions open by default', async ({ page }) => {
   await page.goto('/commissions');
-  await expect(page.locator('.status-banner__text')).toHaveText('Commissions are open. Email me to get started.');
-  await expect(page.getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', EMAIL);
+  await expect(page.locator('.status-banner__text')).toHaveText('Commissions are open.');
+  await expect(page.getByRole('link', { name: 'email me' })).toHaveAttribute('href', EMAIL);
+  await expect(page.getByRole('main').locator('a[href^="mailto:"]')).toHaveCount(1);
 });
 
 test('content-editing-site-settings#AC-10 links follow the one list everywhere', async ({ page }) => {

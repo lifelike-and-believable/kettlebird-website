@@ -107,7 +107,7 @@ describe('site-arrows#AC-2 no typed arrows', () => {
     ['src/components/pages/ReaderPage.astro', 'Arrow'],
     ['src/components/comics/ContactSheet.astro', 'Arrow'],
     ['src/components/pages/WritingPage.astro', 'Arrow'],
-    ['src/components/settings/CommissionsContent.astro', 'Arrow'],
+    ['src/components/settings/CommissionForm.astro', 'Arrow'],
     ['src/components/GalleryGrid.tsx', 'Arrow'],
     ['src/components/FullScreenView.tsx', 'Arrow'],
   ])('%s draws its arrows from the shared source', (file, component) => {
@@ -126,12 +126,12 @@ describe('site-arrows#AC-11 words', () => {
     expect(sheet.nextChapter).toEqual({ label: 'Chapter 4', name: 'Next chapter: Chapter 4', path: '/comics/kettle-tales/4/pages' });
     expect(sheet.backToPage).toEqual({ label: 'Back to page 1', path: '/comics/kettle-tales/2/1' });
   });
-  it('Email me to get started ends in a drawn arrow, and is named by its words', async () => {
+  it('Send request ends in a drawn arrow, and is named by its words', async () => {
     const container = await AstroContainer.create();
     const settings = readSettings({ contactSettings: { email: 'star@example.com', links: [] } }, () => ({ src: '', width: 1, height: 1 }));
     const html = await container.renderToString(CommissionsContent, { props: { settings, types: [] } });
-    const cta = html.match(/<a href="mailto:star@example\.com" class="highlighter-btn[^"]*"[^>]*>([\s\S]*?)<\/a>/)![1];
-    expect(cta).toMatch(/^\s*Email me to get started\s*<svg[^>]*data-arrow="next"/);
+    const cta = html.match(/<button type="submit" class="highlighter-btn[^"]*"[^>]*>([\s\S]*?)<\/button>/)![1];
+    expect(cta).toMatch(/^\s*<span[^>]*>Send request<\/span>\s*<svg[^>]*data-arrow="next"/);
     expect(cta).toMatch(/aria-hidden="true"/);
   });
 });

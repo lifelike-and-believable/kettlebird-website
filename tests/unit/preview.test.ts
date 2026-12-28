@@ -187,7 +187,7 @@ describe('content-editing-preview#AC-5 changes', () => {
     const pub = doc('commissionSettings', { status: 'open' });
     expect(previewChanges(pub, { ...pub, status: 'closed' })).toEqual({
       outlined: ['status'],
-      notes: ['Removed from the page: How it works, Ready to order? and the commission email buttons'],
+      notes: ['Removed from the page: How it works, the request form and the email link'],
     });
     expect(previewChanges({ ...pub, status: 'closed' }, pub).notes).toEqual([]);
   });

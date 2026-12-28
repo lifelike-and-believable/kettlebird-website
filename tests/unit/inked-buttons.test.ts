@@ -19,7 +19,6 @@ describe('site-inked-buttons#AC-1 one style', () => {
     ['src/components/pages/ReaderPage.astro', ['reader__size-button', 'reader__panels', 'reader__all', 'reader__share-button', 'reader__control']],
     ['src/components/stories/ChapterNav.astro', ['chapter-nav__link']],
     ['src/components/settings/CommissionForm.astro', ['request__add']],
-    ['src/components/settings/CommissionsContent.astro', ['status-banner__btn']],
     ['src/components/pages/WritingPage.astro', ['work-card__read']],
     ['src/components/pages/ShopPage.astro', ['product-card__buy']],
   ])('%s sets no border, background, colour or shadow of its own', (file, names) => {
