@@ -45,6 +45,32 @@ test('comic-reader-start-and-turn#AC-4 start reading', async ({ page }) => {
   await expect(page).toHaveURL(/\/comics\/kettle-tales\/1\/1$/);
 });
 
+test('comic-reader-start-and-turn#AC-19 the cover starts the comic', async ({ page }) => {
+  for (const size of [{ width: 900, height: 800 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/comics/kettle-tales');
+    const picture = page.locator('.series__cover img, .series__cover-placeholder');
+    const link = page.locator('.series__cover a');
+
+    // Only the picture is the link, not the empty space beside it on a phone.
+    const [pictureBox, linkBox] = [await picture.boundingBox(), await link.boundingBox()];
+    expect(Math.abs(linkBox!.width - pictureBox!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(linkBox!.height - pictureBox!.height)).toBeLessThanOrEqual(1);
+
+    // One way in for keyboards and screen readers: Start reading.
+    await expect(link).toHaveAttribute('tabindex', '-1');
+    await expect(link).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.getByRole('article').locator('a[href="/comics/kettle-tales/1/1"]:not([aria-hidden])', { hasText: 'Start reading' })).toHaveCount(1);
+
+    await picture.click();
+    await expect(page).toHaveURL(/\/comics\/kettle-tales\/1\/1$/);
+  }
+
+  await page.goto('/comics/coming-soon');
+  await expect(page.locator('.series__cover')).toBeVisible();
+  await expect(page.locator('.series__cover a')).toHaveCount(0);
+});
+
 test('comic-reader-start-and-turn#AC-5 one-shot series', async ({ page }) => {
   await page.goto('/comics/one-shot');
   await expect(page.getByRole('link', { name: 'Start reading' })).toBeVisible();
